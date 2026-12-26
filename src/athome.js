@@ -312,6 +312,6 @@ document.addEventListener('click', async (e) => {
     else toast(k === 'good' ? 'Lovely. Tell home?' : 'Go gently today.');
   } else if (a === 'hm-calm') {
     closeModal();
-    nnOpen(b.dataset.id, 'rest');
+    withTap(() => nnOpen(b.dataset.id, 'rest'));
   }
 });

@@ -173,6 +173,7 @@ const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those whose own code is in the last script (they use the town's too).
 const TAP_PAGES = [
+  'guide',
   'choose',
   'budget',
   'duel',
@@ -294,6 +295,12 @@ const TAP_OPENS = [
   'fw-open', // a day at a theme park
   'wg-open', // the wedding
   'wg-fix',
+  'dy-open', // stops and times
+  'dy-idea',
+  'nn-open', // what now?
+  'cz-open', // the cruise
+  'cz-fix',
+  'cz-late', // missed the ship
   'gk-open', // what you tell the group
   'trip-pick', // the quick list of a stop's places
   'qp-back',
@@ -760,6 +767,7 @@ const defaultState = () => ({
   ski: { on: false, first: 0, none: 0, days: {} },
   // A wedding on the trip (src/bigday.js): a date that never moves with the trip's.
   wed: { on: false },
+  cruise: { on: false },
   // A surprise for someone (src/app/09-hush.js): who for, and what is kept with it while put away.
   hush: { on: false },
   lodging: {},
@@ -832,6 +840,7 @@ const PLAN_FIELDS = {
     work: { on: false, days: {}, pays: [] },
     ski: { on: false, first: 0, none: 0, days: {} },
     wed: { on: false },
+    cruise: { on: false },
     hush: { on: false },
     saveup: defaultSaveup(),
   },
@@ -913,6 +922,8 @@ function cleanState(s) {
   d.work = cleanWork(s.work);
   d.ski = cleanSki(s.ski);
   d.wed = cleanWed(s.wed);
+  // Checked in full by src/cruise.js, as soon as it is here.
+  d.cruise = cleanCruise(s.cruise) || (s.cruise?.on === true ? s.cruise : { on: false });
   // null on a plan from before this was kept: the walk's own notes say then.
   d.walks = Array.isArray(s.walks)
     ? s.walks.filter((x) => /^[a-z]{2,12}$/.test(x)).slice(0, 12)
@@ -974,6 +985,7 @@ function planEmpty(s) {
     work: { on: false, days: {}, pays: [] },
     ski: { on: false, first: 0, none: 0, days: {} },
     wed: { on: false },
+    cruise: { on: false },
     hush: { on: false },
     saveup: defaultSaveup(),
   };
@@ -1070,6 +1082,13 @@ function cleanWed(w) {
     spot: normalStay(w.spot),
   };
 }
+// The trip's cities, and those a ship on it calls at: what a page about the trip needs loaded.
+const tripCities = () => [
+  ...S.trip,
+  ...(S.cruise.on && Array.isArray(S.cruise.ports) ? S.cruise.ports : [])
+    .map((x) => x?.go || COSTS.ports?.[x?.p]?.c[0] || COSTS.ports?.[x?.p]?.like)
+    .filter(validCity),
+];
 // The surprise: who it is for and from, whose passport, what goes in the note, and what was saved
 // for it while it is put away.
 function cleanHush(h) {

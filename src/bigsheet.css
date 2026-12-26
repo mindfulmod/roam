@@ -1,24 +1,29 @@
 /* The wedding's sheet (src/bigsheet.js). */
-.wg-sheet {
+.wg-sheet,
+.cz-sheet {
   padding: 22px 22px 26px;
 }
-.wg-sheet .field {
+.wg-sheet .field,
+.cz-sheet .field {
   min-width: 0;
   margin: 0 0 14px;
 }
-.wg-sheet .field input {
+.wg-sheet .field input,
+.cz-sheet .field :is(input, select, textarea) {
   width: 100%;
   min-width: 0;
 }
 .wg-sheet .tk-two {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 }
-.wg-sheet h2 {
+.wg-sheet h2,
+.cz-sheet h2 {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.wg-sheet h3 {
+.wg-sheet h3,
+.cz-sheet h3 {
   margin: 20px 0 8px;
   scroll-margin-top: 16px;
 }

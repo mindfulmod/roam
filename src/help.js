@@ -113,34 +113,6 @@ function hpInsHtml(cid) {
 function hpInsRow() {
   return `<div class="hp-ins-row">${hpInsHtml('')}</div>`;
 }
-function hpInsForm(cid) {
-  const x = hpIns() || {},
-    back = $('.help-sheet') && cid ? 'help' : '';
-  const html = `<div class="help-sheet hp-form"><h2>Your insurer</h2><p class="help-calm">For when you need a doctor. Kept on this phone only.</p><label>Name<input id="hp-name" autocomplete="off" maxlength="40" value="${esc(x.name || '')}" placeholder="e.g. Blue Cross"></label><label>24/7 phone<input id="hp-phone" type="tel" inputmode="tel" maxlength="24" value="${esc(x.phone || '')}" placeholder="On your policy card"></label><label>Policy number<input id="hp-policy" autocomplete="off" maxlength="40" value="${esc(x.policy || '')}"></label><div class="fd-actions"><button class="btn" data-action="hp-ins-save" data-id="${esc(cid)}" data-key="${back}">${icon('check')} Save</button>${x.phone ? `<button class="btn light" data-action="hp-ins-clear" data-id="${esc(cid)}" data-key="${back}">${icon('trash')} Remove</button>` : ''}</div></div>`;
-  const at = $('.help-sheet');
-  if (at) at.outerHTML = html;
-  else showModal(html, 'Your insurer');
-}
-function hpInsSave(cid, back, clear) {
-  const v = (id) => ($(`#${id}`)?.value || '').trim().slice(0, 40);
-  const x = clear ? null : { name: v('hp-name'), phone: v('hp-phone'), policy: v('hp-policy') };
-  if (x && hpTel(x.phone).replace('+', '').length < 5) {
-    $('#hp-phone')?.focus();
-    toast('Add the phone number from your policy');
-    return;
-  }
-  lvSet(HP_INS, x ? JSON.stringify(x) : '');
-  // Saving a number means the insurance is sorted: tick it in Ready to go.
-  if (x && !S.checklist.includes('rd-insurance')) {
-    S.checklist = [...S.checklist, 'rd-insurance'];
-    persist();
-  }
-  if (back === 'help' && cid) return helpOpen(cid);
-  closeModal();
-  if ($('.rd-ready')) route();
-  else hpRedraw();
-  toast(x ? 'Saved on this phone' : 'Removed');
-}
 // Draw the Practical tab's card again, in place.
 function hpRedraw() {
   const card = $('#city-help'),
@@ -154,7 +126,7 @@ document.addEventListener('click', (e) => {
   const a = b.dataset.action,
     id = b.dataset.id;
   if (a === 'hp-feel') hpShow(id, b.dataset.key);
-  else if (a === 'hp-ins') hpInsForm(id);
+  else if (a === 'hp-ins') withTap(() => hpInsForm(id));
   else if (a === 'hp-ins-save') hpInsSave(id, b.dataset.key);
   else if (a === 'hp-ins-clear') hpInsSave(id, b.dataset.key, true);
 });
@@ -243,7 +215,7 @@ function helpBody(c, onBoard = false) {
   // Flight late or bag lost: the rules for a flight home from here, and a bag that flew in (src/delay.js).
   const late = `<div class="help-links"><button type="button" class="btn light small" data-action="dl-open" data-tab="flight" data-from="${c.id}" data-to="">${icon('clock')} Flight late</button><button type="button" class="btn light small" data-action="dl-open" data-tab="bag" data-from="" data-to="${c.id}">${icon('bag')} Bag late or lost</button></div>`;
   const ins = hpInsCall();
-  return `${calls || ins ? `<div class="rd-calls help-calls" aria-label="Emergency numbers in ${esc(c.country)}">${calls}${ins}</div>` : ''}${helpFold('allergy', 'rash', 'Bad allergic reaction', hpAllergy(c), !onBoard && fdTable().allergic.length > 0)}${helpFold('sick', 'health', 'Feeling unwell', sick)}${abroad ? helpFold('passport', 'book', 'Lost passport', passport) : ''}${helpFold('lost', 'card', 'Lost phone or card', lost)}${helpFold('missed', 'train', 'Missed a train or flight', missed)}${btHas(c) ? helpFold('boat', 'ship', 'Boat not sailing', btStuck()) : ''}${helpFold('late', 'plane', 'Flight late, bag lost', `<p class="help-tip">${icon('shield')}You may be owed food, a hotel or money.</p>${late}`)}${helpFold('scam', 'shield', 'Something feels off', scam)}`;
+  return `${calls || ins ? `<div class="rd-calls help-calls" aria-label="Emergency numbers in ${esc(c.country)}">${calls}${ins}</div>` : ''}${helpFold('allergy', 'rash', 'Bad allergic reaction', hpAllergy(c), !onBoard && fdTable().allergic.length > 0)}${helpFold('sick', 'health', 'Feeling unwell', sick)}${abroad ? helpFold('passport', 'book', 'Lost passport', passport) : ''}${helpFold('lost', 'card', 'Lost phone or card', lost)}${helpFold('missed', 'train', 'Missed a train or flight', missed)}${!onBoard && czAt(tlToday()) ? `<button type="button" class="btn light small" data-action="cz-late">${icon('ship')} Missed the ship</button>` : ''}${btHas(c) ? helpFold('boat', 'ship', 'Boat not sailing', btStuck()) : ''}${helpFold('late', 'plane', 'Flight late, bag lost', `<p class="help-tip">${icon('shield')}You may be owed food, a hotel or money.</p>${late}`)}${helpFold('scam', 'shield', 'Something feels off', scam)}`;
 }
 
 // The card on the Practical tab.

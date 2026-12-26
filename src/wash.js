@@ -155,8 +155,8 @@ function cwFact(c) {
 function cwDays() {
   if (!S.trip.length || typeof rdDayList !== 'function') return [];
   const list = rdDayList(),
-    // From hut to hut you wash a pair of socks in the sink and wear the rest again.
-    off = (d) => d.to || d.day?.trail,
+    // From hut to hut you wash a pair of socks in the sink and wear the rest again; a ship has its own laundry.
+    off = (d) => d.to || d.day?.trail || d.day?.cz,
     worn = list.filter((d) => !off(d)).length;
   if (worn <= CW_WEEK + 1) return [];
   // Nights still to come in the same city after each day (-1 on a travel day).

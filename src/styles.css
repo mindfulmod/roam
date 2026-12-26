@@ -184,6 +184,8 @@ small {
   margin: auto;
 }
 .topbar {
+  /* Turned on its side, the tab marker is out past the edge until it is placed again. */
+  overflow-x: clip;
   height: var(--topbar-h);
   background: var(--k-f7f4eef5-s);
   border-bottom: 1px solid var(--line);

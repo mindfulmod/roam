@@ -118,7 +118,7 @@ function rdDates() {
 // copies, since some add to a day.
 function rdDayList() {
   if (!dayMemo) return rdDayListNow();
-  const key = 'days ' + JSON.stringify([S.startDate, S.trip, S.days, S.nights, S.back]);
+  const key = 'days ' + JSON.stringify([S.startDate, S.trip, S.days, S.nights, S.back, S.cruise]);
   if (!dayMemo.has(key)) dayMemo.set(key, rdDayListNow());
   return dayMemo.get(key).map((d) => ({ ...d }));
 }
@@ -126,7 +126,8 @@ function rdDayListNow() {
   const out = [];
   for (let ci = 0; ci < S.trip.length; ci++) {
     const c = C[S.trip[ci]];
-    for (const day of citySchedule(c).bins) out.push({ city: c, items: day.items, day });
+    for (const day of citySchedule(c).bins)
+      out.push({ city: day.cz?.city || c, items: day.items, day });
     const next = C[S.trip[ci + 1]] || tripBack();
     if (!next) continue;
     // By night you are still here all day: `night`, not `to`, is where you wake up tomorrow.
@@ -145,8 +146,7 @@ function rdDayListNow() {
 
 const rdCountries = () => {
   const seen = new Map();
-  for (const id of S.trip) {
-    const c = C[id];
+  for (const c of [...S.trip.map((id) => C[id]), ...czCities()]) {
     if (c?.countryGuide && !seen.has(c.country)) seen.set(c.country, c.countryGuide);
   }
   return seen;
@@ -318,6 +318,8 @@ function rdItems() {
   // A wedding: where it is, the ride back (src/bigday.js).
   const wed = wgReadyRow();
   if (wed) rows.push(wed);
+  const ship = czReadyRow();
+  if (ship) rows.push(ship);
   const slopes = swReadyRow();
   if (slopes) rows.push(slopes);
   // What the parks on the trip charge, or that they are free on its dates (src/roads.js).
@@ -691,11 +693,14 @@ function rdTodayHtml(dates) {
         ? { now: '', more: [] }
         : rdMoment(here, d, i, dates.today, Boolean(arrive), since);
   // Three countries in a week: the one number that works in all of them.
-  const calls = rdCalls(d.day?.trail ? '112' : k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(d.day?.trail ? 'On the trail' : here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops && (d.items?.length || d.day?.miss?.length) ? cgTheirs(dates, d.day) : ''}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${since <= 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
+  const cz = d.day?.cz,
+    // On the ship: no city's numbers, and nothing nearby to eat.
+    sea = cz && czAboard(cz),
+    calls = sea || cz?.lost ? '' : rdCalls(d.day?.trail ? '112' : k.emergency);
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(d.day?.trail ? 'On the trail' : cz ? (cz.kind === 'port' ? 'In port' : 'Your cruise') : here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${czTodayHtml(cz)}${stops && (d.items?.length || d.day?.miss?.length) ? cgTheirs(dates, d.day) : ''}${sea ? '' : stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${since <= 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
     (d.items || []).map((p) => p.id),
-  )}${geTodayHtml()}${air ? '' : rdDockHtml(here, d.to ? [] : d.items || [], d.day?.trail)}${tomorrow}${since <= 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;
+  )}${geTodayHtml()}${air ? '' : rdDockHtml(here, d.to ? [] : d.items || [], d.day?.trail || sea || cz?.like || cz?.lost)}${czTomorrow(dates.today) || tomorrow}${since <= 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;
 }
 
 // Today's small lines, sorted by the hour: mornings get the weather, the crowds and the body
@@ -725,6 +730,32 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     put(uvTodayNow(here, date) || !uvFor(here, date), 'sun', 'Sun', uvTodayHtml(here, date));
     put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
     put(false, 'leaf', 'Pollen', poSeasonToday(here, date));
+    return { now: now.join(''), more };
+  }
+  // On a cruise: the port's own weather, sun and light; nothing about hotels, trains or the night there.
+  const cz = d.day?.cz;
+  if (cz) {
+    const ashore = cz.kind === 'port' && !cz.lost && !cz.like && !czAboard(cz);
+    if (ashore) {
+      put(true, 'lantern', 'Festival', hdFestHtml(here, date));
+      put(
+        true,
+        'calendar',
+        'Shut today',
+        crTodayHtml(
+          (d.items || []).filter((p) => crShutOn(p, date)),
+          date,
+        ),
+      );
+      put(true, 'sun', 'Weather', rdWeatherHtml(here, date));
+      put(uvTodayNow(here, date), 'sun', 'Sun', uvTodayHtml(here, date));
+      put(h < 12, 'shirt', 'Wear today', etTodayHtml(here, d));
+      put(false, 'stairs', 'On foot', ezTodayHtml(here, d.items));
+      put(false, 'receipt', 'Fair prices', frTodayHtml(here));
+      put(false, 'drop', 'Toilets', looTodayHtml(here));
+    }
+    put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
+    put(hmTodayShow(here, i, date), 'home', 'Home', hmTodayHtml(here, i, date));
     return { now: now.join(''), more };
   }
   // A festival held on this very day, in the city you sleep in; from the afternoon, tomorrow's

@@ -92,6 +92,8 @@ test('a day by hand: times, order, moving a place between days, kept after a rel
   assert.match(await page.innerText('#nu'), /9:30 am/, 'Next up has the time');
   assert.match(await page.innerText('.rd-today .rd-stop'), /9:30 am/);
   await tap(page, '.dy-today');
+  // The sheet comes with the last script, which a reload fetches again.
+  await page.waitForSelector('.dy-sheet');
   await tap(page, '[data-action="dy-off"]');
   assert.ok(!(await days(page))[2].includes(moved));
   await page.close();
