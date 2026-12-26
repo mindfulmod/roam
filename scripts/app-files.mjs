@@ -177,6 +177,7 @@ export const FEATURE_FILES = [
   'src/wherestay.js',
   'src/nownear.js',
   'src/pack.js',
+  'src/quicklist.js',
   'src/packsheet.js',
   'src/wx.js',
   'src/wxsheet.js',
@@ -364,6 +365,7 @@ export const OWN_FILES = [
   'src/saved.js',
 ];
 export const TAP_FILES = [
+  'src/quicklist.js',
   'src/packsheet.js',
   'src/savesheet.js',
   'src/pick.js',

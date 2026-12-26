@@ -295,6 +295,8 @@ const TAP_OPENS = [
   'wg-open', // the wedding
   'wg-fix',
   'gk-open', // what you tell the group
+  'trip-pick', // the quick list of a stop's places
+  'qp-back',
   'qt-open', // a surprise
   'qt-find',
   'chg-open', // change the trip

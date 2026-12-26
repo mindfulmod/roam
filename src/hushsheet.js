@@ -70,7 +70,7 @@ function qtNeeds() {
   return out.sort((a, b) => a.by.localeCompare(b.by));
 }
 // Those that say nothing useful until the place is known.
-const QT_PLACE = ['advice', 'law', 'visa', 'papers', 'clinic'];
+const QT_PLACE = ['advice', 'visa', 'papers', 'clinic'];
 const qtFirst = () =>
   S.hush.told.includes('place') ? null : qtNeeds().find((x) => QT_PLACE.includes(x.k));
 
@@ -180,7 +180,7 @@ function qtNoteHtml() {
     place.length
       ? `<section class="qt-must"><h3>Can’t stay a secret</h3><ul class="chg-diff">${place.map((x) => qtLine(x.ico, `Tell ${who} where ${x.by <= tlToday() ? 'now' : `by ${esc(qtDay(x.by))}`}`, esc(x.why))).join('')}</ul>${
           due > tlToday()
-            ? `<button type="button" class="btn light small" data-action="qt-remind">${icon('bell')} Remind me</button>`
+            ? `<button type="button" class="btn light small" data-action="qt-remind">${icon('clock')} Remind me</button>`
             : ''
         }<label class="qt-sw"><span><b>I’ve told ${who} where</b></span><input type="checkbox" data-qt="told"${S.hush.told.includes('place') ? ' checked' : ''}></label></section>`
       : ''
@@ -190,7 +190,7 @@ function qtNoteHtml() {
       lock(
         x.ico,
         QT_SAY[x.k].t(x.m),
-        x.k === 'meds' ? 'So they can ask you in time' : 'For their health',
+        { meds: 'So they can ask you in time', law: 'For their safety' }[x.k] || 'For their health',
       ),
     )
     .join(

@@ -56,7 +56,7 @@ const QT_SAY = {
   },
   high: {
     ico: 'peak',
-    t: (m) => `Part of it is high up${m ? `, about ${num(m)} m` : ''}`,
+    t: (m) => `Part of it is high up${m ? `, about ${num(m)}\u00a0m` : ''}`,
     s: () => 'Heart or lungs, or pregnant? Ask your doctor first.',
   },
 };
