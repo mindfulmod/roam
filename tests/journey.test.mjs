@@ -203,7 +203,7 @@ test('the Camino: pick a way and a day, and it is the trip; Undo takes it off', 
 
 test('the Camino on Today: the day’s walk leads, then tomorrow’s once it is done', async () => {
   const page = await camino('#/trip', '2027-05-05T07:00:00', { walk: WALK, state: SANTIAGO });
-  assert.match(await text(page, '#nu'), /Palas de Rei to Arzúa 28 km · about 6½ h/);
+  assert.match(await text(page, '#nu'), /Palas de Rei to Arzúa 28 km · about 6½\sh/);
   assert.match(await text(page, '.rd-today'), /Camino: Palas de Rei to Arzúa/);
   assert.match(await text(page, '.br'), /Credencial/);
   await page.click('[data-action="nu-done"]');
@@ -215,7 +215,7 @@ test('the Camino on Today: the day’s walk leads, then tomorrow’s once it is 
   );
   assert.equal(days.filter(([r]) => r).length, 5);
   const plan = await page.evaluate(() => buildDaysHtml(C['santiago-de-compostela']));
-  assert.match(plan, /22 km · about 5 h/);
+  assert.match(plan, /22 km · about 5\sh/);
   assert.doesNotMatch(plan, /A free day|Dedicated excursion/, 'a day of walking isn’t empty');
   assert.ok(days[5][1] > 0 && days[6][1] > 0, 'the sights share the days after');
   await page.context().close();
