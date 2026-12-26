@@ -182,6 +182,23 @@ const KIND_ART = {
     scFill('M40 86H76V112H40Z') +
     scLine('M58 112V140', 5) +
     scLine('M48 99H66M60 92L67 99L60 106', 4, 'var(--paper)', scRound),
+  // A van parked for the night under the stars, its window lit, a chair out by the door.
+  van: () =>
+    kaMoon(38, 40) +
+    kaStars('M92 26h.1M126 14h.1M196 20h.1M222 46h.1') +
+    kaHills +
+    scFill('M66 122V62Q66 46 82 46H162Q176 46 184 60L196 82Q208 85 208 98V122Z', 'var(--ink)') +
+    scFill('M86 46V38Q86 32 92 32H136Q144 32 148 46Z') +
+    scFill('M80 60H108V80H80ZM116 60H142V80H116ZM156 60H168Q172 60 175 65L183 80H156Z') +
+    scLine('M66 95H206', 6) +
+    [96, 178]
+      .map(
+        (x) =>
+          `<circle cx="${x}" cy="121" r="13" fill="var(--ink)" stroke="var(--paper)" stroke-width="4"/><circle cx="${x}" cy="121" r="4" fill="var(--orange)"/>`,
+      )
+      .join('') +
+    scLine('M22 98L30 118H50M32 118L26 134M46 118L52 134', 5, 'var(--ink)', scRound) +
+    scLine('M-6 136H246', 5),
   // A white village on its island, a small boat between two of them.
   islands: () =>
     kaSun(40, 40) +
