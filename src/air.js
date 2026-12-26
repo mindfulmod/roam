@@ -129,10 +129,6 @@ function aqScale(n) {
     )}${at >= 0 ? `<b class="aq-pin" style="left:${at.toFixed(1)}%">${n}</b>` : ''}</div><div class="aq-scale-k" aria-hidden="true">${[50, 100, 150, 200, 300].map((v) => `<span style="left:${(v / 3).toFixed(1)}%">${v}</span>`).join('')}</div>`;
 }
 
-function aqIndoor(c) {
-  return typeof wxCoolHtml === 'function' && c ? wxCoolHtml(c, [], 'Good indoors here') : '';
-}
-
 const aqLink = () => external('https://aqicn.org/map/world/', 'Air now, aqicn.org ↗');
 
 function airHtml(c) {
@@ -314,22 +310,6 @@ async function aqFetch(c, today) {
   } catch {
     // Offline or blocked: the season line still stands.
   }
-}
-
-// The sheet: today's number on the scale, the steps, indoor places here.
-function aqOpen(id) {
-  const c = C[id];
-  if (!c) return;
-  const a = aqAlert(c, aqIso(new Date())),
-    all = aqAreas(c),
-    lvl = Math.max(a && a.n > 150 ? 2 : 1, ...all.map((x) => x.lvl));
-  const head = a
-    ? `<p class="aq-now-line"><b class="aq-n ${aqBand(a.n)[2]}">AQI ${a.n}</b><span>${esc(aqBand(a.n)[1])} ${a.today ? 'today' : 'tomorrow'}</span></p>`
-    : all.length
-      ? `<ul class="aq-tiles">${all.map(aqSeasonTile).join('')}</ul>`
-      : '';
-  const html = `<div class="aq-sheet"><h2>Hazy air in ${esc(c.name)}</h2>${head}${aqScale(a?.n)}${aqSteps(lvl)}${aqIndoor(c)}<p class="pk-foot">${a ? `Forecast by ${external('https://open-meteo.com/', 'Open-Meteo ↗')} (CAMS, CC BY 4.0) · ` : ''}${aqLink()}</p></div>`;
-  showModal(html, `Hazy air in ${c.name}`);
 }
 
 document.addEventListener('click', (e) => {
