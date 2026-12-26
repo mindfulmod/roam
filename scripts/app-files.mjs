@@ -105,6 +105,8 @@ export const FEATURE_FILES = [
   'src/meds.js',
   'src/medsheet.js',
   'src/sleep.js',
+  'src/sleepsheet.js',
+  'src/skysheet.js',
   'src/dusk.js',
   'src/winter.js',
   'src/winroads.js',
@@ -365,6 +367,8 @@ export const OWN_FILES = [
   'src/saved.js',
 ];
 export const TAP_FILES = [
+  'src/sleepsheet.js',
+  'src/skysheet.js',
   'src/quicklist.js',
   'src/packsheet.js',
   'src/savesheet.js',

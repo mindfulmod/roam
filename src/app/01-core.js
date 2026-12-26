@@ -301,6 +301,11 @@ const TAP_OPENS = [
   'qt-find',
   'chg-open', // change the trip
   'cg-open', // the days you are there
+  'sl-open', // sleep well
+  'uv-open', // sun, air, pollen, northern lights
+  'aq-open',
+  'po-open',
+  'ln-open',
   'mu-open', // how you all meet on the first day, and part on the last
 ]
   .map((a) => `[data-action="${a}"]`)
