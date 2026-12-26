@@ -98,6 +98,7 @@ const guide = await readJson('data/guide.json'),
   roads = await readJson('data/roads.json'),
   safari = await readJson('data/safari.json'),
   ski = await readJson('data/ski.json'),
+  van = await readJson('data/van.json'),
   cruise = await readJson('data/ports.json'),
   themeParks = await readJson('data/parks.json'),
   connect = await readJson('data/connect.json'),
@@ -398,6 +399,8 @@ for (const c of cities) {
     }
   }
   if (ski.cities[c.id]) c.ski = ski.cities[c.id];
+  // Where a camper van may stand for the night (data/van.json, src/van.js).
+  if (van.stops[c.id]) c.van = van.stops[c.id];
   // The cruise ports people reach it from: how to get to town (data/ports.json, src/cruise.js).
   const ports = Object.entries(cruise.ports).filter(([, p]) => p.go[c.id] || p.like === c.id);
   if (ports.length) c.ports = Object.fromEntries(ports.map(([id, p]) => [id, portFacts(p)]));
@@ -422,6 +425,44 @@ for (const c of cities) {
   for (const k of Object.keys(w)) if (w[k] == null) delete w[k];
   if (Object.keys(w).length) c.wx = w;
 }
+// Roads by camper van in New Zealand (data/van.json, src/van.js): between every two of its cities the
+// quickest way over the roads there, with the towns it goes through and the ferry between the islands.
+// "a|b" in name order: { min, km, via: [[name, note]], over: [point ids], sea }.
+function vanFacts() {
+  const { _note, stops, roads: list, sources, ...facts } = van,
+    ids = Object.keys(stops),
+    legs = {};
+  for (const from of ids) {
+    const best = { [from]: { min: 0, km: 0, path: [] } },
+      left = new Set(list.flatMap((r) => [r[0], r[1]]));
+    while (left.size) {
+      const at = [...left].filter((x) => best[x]).sort((x, y) => best[x].min - best[y].min)[0];
+      if (!at) break;
+      left.delete(at);
+      for (const r of list) {
+        const to = r[0] === at ? r[1] : r[1] === at ? r[0] : '',
+          min = to && best[at].min + r[3];
+        if (to && !(best[to]?.min <= min))
+          best[to] = { min, km: best[at].km + r[2], path: [...best[at].path, [at, to, r]] };
+      }
+    }
+    for (const to of ids)
+      if (from < to && best[to]) {
+        const { min, km, path } = best[to],
+          sea = path.some(([, , r]) => r[4] === 'bluebridge');
+        legs[`${from}|${to}`] = {
+          min,
+          km,
+          via: path.flatMap(([at, , r]) => (at === r[0] ? r[5] : [...r[5]].reverse())),
+          over: path.slice(1).map(([at]) => at),
+          src: [...new Set(path.map(([, , r]) => r[4]))].map((k) => sources[k]),
+          ...(sea && { sea: true }),
+        };
+      }
+  }
+  return { ...facts, ids, legs };
+}
+
 // Winter roads (data/winter-roads.json, src/winroads.js): the region's rules, the mountain parks'
 // over them, then the city's own words.
 const winterRoads = await readJson('data/winter-roads.json');
@@ -620,6 +661,7 @@ const CITY_DETAIL = [
   'walk',
   'circuit',
   'ski',
+  'van',
   'ports',
   // Kept for the data tools only: the app never reads these.
   'wiki',
@@ -774,6 +816,7 @@ function withRides(costs) {
     passes: roads.passes,
     safari: parks,
     ski: slopes,
+    van: vanFacts(),
     // Every cruise port by name, how ships stop there, and the cities people go to from it.
     ports: Object.fromEntries(
       Object.entries(cruise.ports).map(([id, p]) => [
@@ -1232,6 +1275,8 @@ const CSS_FILES = [
   ['src/safari.css', 'town'],
   ['src/ski.css', 'town'],
   ['src/skisheet.css', 'tap'],
+  ['src/van.css', 'town'],
+  ['src/vansheet.css', 'tap'],
   ['src/bigday.css', 'town'],
   ['src/bigsheet.css', 'tap'],
   ['src/cruise.css', 'town'],

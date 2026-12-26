@@ -594,6 +594,8 @@ function searchSuggest(query) {
   if (wed) return wed;
   const sail = czAsk(q);
   if (sail) return sail;
+  const van = vnAsk(q);
+  if (van) return van;
   const fairs = fwAsk(q);
   if (fairs) return fairs;
   const near = gwAsk(q) || wtSaid(q);

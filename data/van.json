@@ -1,0 +1,190 @@
+{
+  "checked": "Dec 2026",
+  "_note": "Camper vans in New Zealand (src/van.js). roads: [a, b, km, minutes, source, stops on the way [name, note]]; 'picton' and 'tekapo' are only points on the way. day, site, fuel: our estimates in NZD. minHire, oneWay: Britz and maui, other firms differ.",
+  "country": "New Zealand",
+  "depots": ["auckland", "christchurch", "queenstown"],
+  "depotSrc": "https://www.discovery-motorhomes.co.nz/catalogue/britz_2627.php",
+  "day": {
+    "low": [60, 110],
+    "mid": [120, 200],
+    "high": [170, 300]
+  },
+  "months": ["high", "high", "mid", "mid", "low", "low", "low", "low", "low", "mid", "mid", "high"],
+  "big": 1.5,
+  "site": [55, 90],
+  "extra": 25,
+  "fuel": 12,
+  "litre": 3.4,
+  "roadCharge": 8.18,
+  "oneWay": {
+    "auckland>christchurch": [200, 300],
+    "auckland>queenstown": [200, 300],
+    "christchurch>auckland": [0, 200],
+    "queenstown>auckland": [0, 200],
+    "christchurch>queenstown": [200, 200],
+    "queenstown>christchurch": [100, 100]
+  },
+  "minHire": {
+    "auckland>christchurch": [7, 10],
+    "auckland>queenstown": [7, 14],
+    "christchurch>queenstown": [7, 14]
+  },
+  "ferry": [310, 550],
+  "roads": [
+    [
+      "auckland",
+      "bay-of-islands",
+      240,
+      215,
+      "nzpocketguide",
+      [["Whangārei", "Groceries and fuel"]]
+    ],
+    ["auckland", "rotorua", 233, 215, "nzpocketguide", [["Matamata", "Groceries, fuel, a break"]]],
+    ["auckland", "wellington", 658, 555, "nzpocketguide", [["Taupō", "Halfway: sleep here"]]],
+    [
+      "rotorua",
+      "wellington",
+      460,
+      390,
+      "nzpocketguide",
+      [
+        ["Taupō", "Lunch by the lake, fuel"],
+        ["Desert Road", "High and bare. It can shut for snow or ice"],
+        ["Bulls", "Fuel, and a last break"]
+      ]
+    ],
+    ["wellington", "picton", 0, 210, "bluebridge", []],
+    ["kaikoura", "picton", 156, 125, "kaikoura", [["Blenheim", "Groceries and fuel"]]],
+    ["christchurch", "kaikoura", 180, 150, "kaikoura", [["Cheviot", "A break halfway"]]],
+    ["christchurch", "picton", 336, 300, "nzpocketguide", [["Kaikōura", "Lunch by the sea"]]],
+    [
+      "christchurch",
+      "franz-josef",
+      383,
+      300,
+      "nzpocketguide",
+      [
+        ["Arthur’s Pass", "Steep and winding. Slow down, let others by"],
+        ["Hokitika", "Groceries and fuel"]
+      ]
+    ],
+    ["franz-josef", "picton", 522, 400, "nzpocketguide", [["Greymouth", "Groceries and fuel"]]],
+    [
+      "christchurch",
+      "queenstown",
+      486,
+      435,
+      "nzpocketguide",
+      [
+        ["Geraldine", "Groceries and fuel"],
+        ["Lake Tekapo", "Lunch by the lake"],
+        ["Cromwell", "Groceries and fuel"]
+      ]
+    ],
+    [
+      "christchurch",
+      "wanaka",
+      420,
+      330,
+      "wanaka",
+      [
+        ["Geraldine", "Groceries and fuel"],
+        ["Lake Tekapo", "Lunch by the lake"],
+        ["Twizel", "Fuel, and a place to empty the tanks"],
+        ["Lindis Pass", "High and winding"]
+      ]
+    ],
+    [
+      "franz-josef",
+      "wanaka",
+      285,
+      270,
+      "wanaka",
+      [
+        ["Haast", "Fuel up: long empty roads"],
+        ["Haast Pass", "Winding. It can shut after heavy rain"]
+      ]
+    ],
+    [
+      "franz-josef",
+      "queenstown",
+      350,
+      330,
+      "nzpocketguide",
+      [
+        ["Haast", "Fuel up: long empty roads"],
+        ["Haast Pass", "Winding. It can shut after heavy rain"]
+      ]
+    ],
+    [
+      "queenstown",
+      "wanaka",
+      113,
+      90,
+      "wanaka",
+      [["Cromwell", "Groceries and fuel. The easy way for vans"]]
+    ]
+  ],
+  "sources": {
+    "nzpocketguide": [
+      "NZ Pocket Guide",
+      "https://nzpocketguide.com/new-zealand-driving-times-you-need-to-know/"
+    ],
+    "bluebridge": ["Bluebridge", "https://www.bluebridge.co.nz/timetable/"],
+    "kaikoura": ["Kaikōura", "https://www.kaikoura.co.nz/about-kaikoura/plan-your-trip"],
+    "wanaka": [
+      "Lake Wānaka",
+      "https://www.wanaka.co.nz/plan-your-trip/getting-to-wanaka/driving-to-wanaka/"
+    ]
+  },
+  "stops": {
+    "auckland": {
+      "say": "Free only with a green warrant, two nights on one road, gone by 9 am. Not in parks or paid car parks.",
+      "short": "Free on some streets",
+      "url": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/freedom-camping-auckland/general-rules-information-freedom-campers-auckland.html"
+    },
+    "bay-of-islands": {
+      "say": "We couldn’t confirm the council’s rules. Book a campsite.",
+      "unsure": true,
+      "url": "https://fndc.govt.nz/District/visiting-the-far-north/Responsible-camping"
+    },
+    "rotorua": {
+      "say": "Free or cheap only in marked spaces at six council sites, two nights at most, with a green warrant.",
+      "short": "Marked spaces only",
+      "url": "https://www.rotorualakescouncil.nz/parks-lakes-recreation/freedom-camping"
+    },
+    "wellington": {
+      "say": "Two council sites, with a green warrant, four nights a month at most. Never in parks or on beaches.",
+      "short": "Two council sites only",
+      "url": "https://wellington.govt.nz/recreation/outdoors/camping-in-wellington"
+    },
+    "kaikoura": {
+      "say": "Not in town or along the coast, but for a few marked spots: one night each, with a green warrant.",
+      "short": "A few marked spots only",
+      "url": "https://www.kaikoura.govt.nz/rules-regs-licenses/responsible-camping"
+    },
+    "christchurch": {
+      "say": "We couldn’t confirm the council’s rules. Book a campsite.",
+      "unsure": true,
+      "url": "https://ccc.govt.nz/freedom-camping-bylaw"
+    },
+    "franz-josef": {
+      "say": "With a green warrant, two nights in one place at most. Not at Fox Glacier or Ōkārito.",
+      "short": "Two nights at most",
+      "url": "https://westlanddc.govt.nz/responsible-camping-bylaw",
+      "doc": "Otto/MacDonalds"
+    },
+    "wanaka": {
+      "say": "Not in town, but for a few council car parks: come after 6 pm, check in with the code there, gone by 8 am.",
+      "short": "Marked car parks only",
+      "url": "https://www.qldc.govt.nz/recreation/responsible-camping-in-the-queenstown-lakes-district",
+      "doc": "Boundary Creek"
+    },
+    "queenstown": {
+      "say": "Not in town, but for a few council car parks: come after 6 pm, check in with the code there, gone by 8 am.",
+      "short": "Marked car parks only",
+      "url": "https://www.qldc.govt.nz/recreation/responsible-camping-in-the-queenstown-lakes-district",
+      "doc": "Twelve Mile Delta"
+    }
+  }
+}

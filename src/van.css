@@ -1,0 +1,148 @@
+/* A camper van (src/vancard.js): our van by the lake, by day and by night. */
+.vn-pic {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 14px 10px 16px 9px;
+  background: #d9ebee;
+}
+.vn-pic.night {
+  background: #232c44;
+}
+.vn-sun {
+  fill: #f2a03d;
+}
+.vn-stars,
+.vn-moon {
+  fill: #f6e7c4;
+}
+.vn-far {
+  fill: #9fb8b4;
+}
+.vn-snow {
+  fill: #fbfdff;
+}
+.vn-lake {
+  fill: #5f9fb0;
+}
+.vn-grass {
+  fill: #7d9b62;
+}
+.night .vn-far {
+  fill: #34415f;
+}
+.night .vn-snow {
+  fill: #7584aa;
+}
+.night .vn-lake {
+  fill: #2c4a66;
+}
+.night .vn-grass {
+  fill: #2b3a3c;
+}
+.vn-tar {
+  fill: none;
+  stroke: #2a2724;
+  stroke-width: 13;
+}
+.vn-mid {
+  fill: none;
+  stroke: #f7e9cf;
+  stroke-width: 1.6;
+  stroke-dasharray: 11 9;
+}
+.vn-body,
+.vn-top {
+  fill: #fffaf1;
+}
+.vn-stripe {
+  fill: none;
+  stroke: #c8501f;
+  stroke-width: 5;
+}
+.vn-glass {
+  fill: #35505a;
+}
+.night .vn-body,
+.night .vn-top {
+  fill: #c9cbd6;
+}
+.night .vn-glass {
+  fill: #f2c14d;
+}
+.vn-tire {
+  fill: #2a2724;
+}
+.vn-hub {
+  fill: #d8c6a8;
+}
+.vn-camp,
+.vn-fern {
+  fill: none;
+  stroke: #f6e7c4;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vn-fern {
+  stroke: #3f6b45;
+}
+.night .vn-fern {
+  stroke: #5b7f69;
+}
+.vn-today {
+  margin: 10px 0;
+}
+.vn-today summary,
+.vn-roads summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+.vn-today summary::-webkit-details-marker,
+.vn-roads summary::-webkit-details-marker {
+  display: none;
+}
+.vn-today summary > span,
+.vn-roads summary > span {
+  flex: 1;
+}
+.vn-today summary small,
+.vn-roads summary small,
+.vn-night small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.vn-roads {
+  display: block;
+}
+.vn-night p {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0;
+}
+.vn-night .icon {
+  flex: none;
+  margin-top: 2px;
+}
+.vn-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.vn-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+.seg-van {
+  background: #8a6f4d;
+}

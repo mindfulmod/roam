@@ -90,6 +90,15 @@ December 2026. It is one share for the whole world, so correct it by city when r
 
 A night train or bus takes one hotel night off and puts its own fare on that hop.
 
+## A camper van
+
+`data/van.json`, New Zealand only (`vnCost`, `vnSite`): the van by the day and season, half as much again
+for more than two people, one van for up to six; fuel and the diesel road charge by the kilometre with a
+quarter more for the days around town; the fee for another city; the ferry for the van and two. Van,
+fuel, campsite and ferry prices are our estimates from rental and comparison sites, and are said to be. The
+road charge and one-way fees are from Britz and maui's 2026-27 price sheets. Nights in the van replace hotel
+nights and hops between cities; the first night stays a hotel.
+
 ## Ski days
 
 `data/ski.json` holds what a resort or a shop published for a day: the lift pass, skis with boots, and a

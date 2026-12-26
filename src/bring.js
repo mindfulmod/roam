@@ -110,7 +110,7 @@ function brNeeds(o) {
     if (kg) add('kg', 'bag', `Bags under ${kg} kg, soft ones`);
     add('charger', 'plug', 'Chargers and cables');
     // Leaving home, there is no room to hand back.
-    if (o.day > (S.startDate || '') && !czAt(o.day))
+    if (o.day > (S.startDate || '') && !czAt(o.day) && !vnTonight(tpShift(o.day, -1)))
       add('roomkey', 'key', 'Room key, to hand back');
     return out;
   }
@@ -129,7 +129,7 @@ function brNeeds(o) {
       if (brBorder(o)) add('passport', 'passport', 'Passport, for the border');
       add('bags', 'bag', 'All your bags');
       if (o.ico !== 'car') add('charger', 'plug', 'Chargers and cables');
-      add('roomkey', 'key', 'Room key, to hand back');
+      if (!vnTonight(tpShift(tlToday(), -1))) add('roomkey', 'key', 'Room key, to hand back');
     } else if (o.ico !== 'key') later();
     return out.slice(0, BR_MAX);
   }

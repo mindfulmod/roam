@@ -354,8 +354,9 @@ function lmAsk(q) {
   };
 }
 function lmGo(id) {
-  const x = new URLSearchParams(id),
-    c = C[x.get('c')],
+  const x = new URLSearchParams(id);
+  if (x.get('v')) return vnGo(x);
+  const c = C[x.get('c')],
     day = x.get('on') || '',
     wed = x.get('g') === '1',
     sail = x.get('z'),

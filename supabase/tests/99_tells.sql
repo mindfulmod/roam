@@ -57,6 +57,10 @@ select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"cruise
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"cruise":{"day":"2027-05-08"}}')$$, :'trip'), 'it calls somewhere');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"cruise":{"ports":["marseille"]}}')$$, :'trip'), 'a port has its own shape');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"cruise":{"ports":[{"p":"marseille","at":"early"}]}}')$$, :'trip'), 'its hours are times');
+select public.set_trip_route(:'trip', '[{"city":"auckland","days":2},{"city":"rotorua","days":1}]', current_date + 10, '{"van":{"bed":true,"last":false}}');
+select t.is(public.trip_plan(:'trip') -> 'ways' -> 'van' ->> 'bed', 'true', 'a camper van goes with the route');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"van":{"bed":"yes"}}')$$, :'trip'), '...a night is in a bed or not');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"van":{"plate":"ABC123"}}')$$, :'trip'), '...and nothing else is said of it');
 select t.as('maya');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{}')$$, :'trip'), 'a viewer changes nothing');
 select t.refused(format($$select private.set_trip_route_before_ways(%L, '[]', null)$$, :'trip'), '...by no other door');

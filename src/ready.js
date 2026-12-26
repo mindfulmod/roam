@@ -118,7 +118,8 @@ function rdDates() {
 // copies, since some add to a day.
 function rdDayList() {
   if (!dayMemo) return rdDayListNow();
-  const key = 'days ' + JSON.stringify([S.startDate, S.trip, S.days, S.nights, S.back, S.cruise]);
+  const key =
+    'days ' + JSON.stringify([S.startDate, S.trip, S.days, S.nights, S.back, S.cruise, S.van]);
   if (!dayMemo.has(key)) dayMemo.set(key, rdDayListNow());
   return dayMemo.get(key).map((d) => ({ ...d }));
 }
@@ -286,11 +287,11 @@ function rdItems() {
       `<ul class="rd-beds">${beds
         .map(
           (id) =>
-            `<li>${tkBed(id) ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${tkBed(id) ? `<span>${esc(tkBed(id))}</span>` : `${STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}" aria-label="Which area in ${esc(C[id].name)}?">Areas</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}" aria-label="Add my stay in ${esc(C[id].name)}">${icon('plus')}Add</button>`}</li>`,
+            `<li>${tkBed(id) ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${tkBed(id) ? `<span>${esc(tkBed(id))}</span>` : `${vnIn(id) ? external(vnParksUrl(C[id]), 'Campsites ↗') : ''}${!vnIn(id) && STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}" aria-label="Which area in ${esc(C[id].name)}?">Areas</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}" aria-label="Add my stay in ${esc(C[id].name)}">${icon('plus')}Add</button>`}</li>`,
         )
         .join(
           '',
-        )}</ul>${booked.length < beds.length ? (S.chair ? whRoomHtml() : gnRoomHtml()) : ''}`,
+        )}</ul>${booked.length < beds.length && !beds.every(vnIn) ? (S.chair ? whRoomHtml() : gnRoomHtml()) : ''}`,
     );
   const places = rdDayList().flatMap((d) => d.items || []),
     all = places.filter((p) => rdMust(p) || p.reservation === 'Recommended'),
@@ -326,6 +327,8 @@ function rdItems() {
   if (wed) rows.push(wed);
   const ship = czReadyRow();
   if (ship) rows.push(ship);
+  const van = vnReadyRow();
+  if (van) rows.push(van);
   const slopes = swReadyRow();
   if (slopes) rows.push(slopes);
   // What the parks on the trip charge, or that they are free on its dates (src/roads.js).
@@ -769,7 +772,9 @@ function rdMoment(here, d, i, date, arriving, since = i) {
   put(true, 'lantern', 'Festival', hdFestHtml(here, date));
   put(h >= 15, 'lantern', 'Tomorrow', hdFestTomorrow(rdDayList()[i + 1]?.city, date));
   // Winter roads before a drive, and the evening before (src/winroads.js).
-  put(h < 15, 'car', 'Roads', wnRoadHtml(here, d, date));
+  put(h < 15, 'car', 'Roads', wnRoadHtml(here, d, date) || vnRoadsHtml(d));
+  // The day you fetch the van or give it back, and where to stand tonight (src/vancard.js).
+  put(true, 'camper', 'Camper van', vnTodayHtml(here, d, date, h));
   if (!travel) {
     // A shut stop matters all day; beating the crowds only before they come.
     const shut = crTodayHtml(
