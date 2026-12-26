@@ -1111,9 +1111,11 @@ function intlFmt(kind, locale, opts) {
   if (!f) INTL_FMTS.set(k, (f = new Intl[kind](locale, opts)));
   return f;
 }
+// Safari writes "Sat, 10 Jul" where others write "Sat 10 Jul": one way everywhere.
+const dayPlain = (t) => t.replace(/^([A-Z][a-z]+),/, '$1');
 // A date in British order ("12 Jun 2027") as toLocaleDateString('en-GB') gives it, on a kept formatter.
 function dateGB(d, opts) {
-  return isNaN(d) ? 'Invalid Date' : intlFmt('DateTimeFormat', 'en-GB', opts).format(d);
+  return isNaN(d) ? 'Invalid Date' : dayPlain(intlFmt('DateTimeFormat', 'en-GB', opts).format(d));
 }
 function num(n) {
   return NUM_FMT.format(Number(n));

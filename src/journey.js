@@ -60,19 +60,7 @@ function jnAll() {
 // is ticked and picked for one stays on the phone, but another plan with the same city is not that
 // walk: a ski week in Chamonix is not the Tour du Mont Blanc. A plan from before S.walks (null) goes by
 // the journey's own `on`.
-const WK_IDS = ['journey', 'buddha', 'camino', 'kumano', 'shikoku', 'tmb'];
 const wkOn = (id, on) => (S.walks ? S.walks.includes(id) : Boolean(on));
-function wkSet(id, on) {
-  const was = WK_IDS.filter((k) => {
-    try {
-      return JSON.parse(lvGet('tr-' + k)).on;
-    } catch {
-      return false;
-    }
-  });
-  for (const p of [S, ...S.aside]) p.walks ??= was;
-  S.walks = [...S.walks.filter((x) => x !== id), ...(on ? [id] : [])];
-}
 // The journey the plan is for, 'hajj' or 'umrah', or ''.
 const jnOn = () => (wkOn('journey', jnAll().on) ? jnAll().on : '');
 const jnWrite = (a) => lvSet(JN_KEY, JSON.stringify(a));

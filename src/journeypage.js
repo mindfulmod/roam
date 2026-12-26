@@ -376,6 +376,19 @@ function jnMakeRoom() {
   const names = S.trip.length ? clNames(S.trip) : '';
   return asPut() ? ` ${names} waits in Your trips.` : '';
 }
+// The open plan is for this journey, or not any more (wkOn in src/journey.js).
+const WK_IDS = ['journey', 'buddha', 'camino', 'kumano', 'shikoku', 'tmb'];
+function wkSet(id, on) {
+  const was = WK_IDS.filter((k) => {
+    try {
+      return JSON.parse(lvGet('tr-' + k)).on;
+    } catch {
+      return false;
+    }
+  });
+  for (const p of [S, ...S.aside]) p.walks ??= was;
+  S.walks = [...S.walks.filter((x) => x !== id), ...(on ? [id] : [])];
+}
 function jnPlan(id) {
   const st = jnState(id),
     t = jnTrip(st);

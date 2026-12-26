@@ -40,7 +40,6 @@ function crcAll() {
   crcMemo = [text, out];
   return out;
 }
-const crcSave = (x) => lvSet(CRC_KEY, JSON.stringify({ ...crcAll(), ...x }));
 function crcState() {
   const a = crcAll(),
     d = crcData(),

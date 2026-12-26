@@ -157,10 +157,6 @@ function fwPic(look, mins = 660) {
 // ---------------------------------------------------------------- what it costs, and when to buy
 // Tickets for a visit: "Opens 10 May at 1 am (2 pm in Japan)", or '' where no day is known.
 const fwOpens = (p, date) => (date && bwOpens(p.id, date)) || null;
-const fwSpan = ([a, b], cur, from) =>
-  a === b
-    ? `${from ? 'from ' : ''}${priceFmt(a, cur)}`
-    : `${priceFmt(a, cur)} to ${priceFmt(b, cur)}`;
 // On the place's own page: the ticket, and the way to a day.
 function fwPlaceHtml(p) {
   if (!fwIs(p) || !p.fw) return '';
@@ -263,26 +259,4 @@ function fwBack(city, was) {
   if (trip) dyQueue(trip, city, [...days].map(Number));
   dyRedraw();
   plChanged(S.with);
-}
-function fwOff(id) {
-  const c = C[P[id].cityId],
-    was = { set: S.agreed[c.id] && structuredClone(S.agreed[c.id]), saved: [...S.saved] },
-    set = S.agreed[c.id] || {},
-    loose = !dyShared() && Object.values(set).every((l) => l.every(([x]) => fwIs(P[x])));
-  S.saved = S.saved.filter((x) => x !== id);
-  for (const [n, l] of Object.entries(set)) {
-    if (!l.some(([x]) => x === id)) continue;
-    if (loose) delete set[n];
-    else
-      dySet(
-        c.id,
-        Number(n),
-        l.filter(([x]) => x !== id),
-      );
-  }
-  if (loose && !Object.keys(set).length) delete S.agreed[c.id];
-  persist();
-  dyRedraw();
-  plChanged(S.with);
-  toast(`${P[id].name} is off your days.`, { label: 'Undo', run: () => fwBack(c.id, was) });
 }

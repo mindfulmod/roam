@@ -113,6 +113,7 @@ function renderCircuit(params, keep = null) {
   const step = !keep && params?.get('step');
   if (step) crcSheet(step);
 }
+const crcSave = (x) => lvSet(CRC_KEY, JSON.stringify({ ...crcAll(), ...x }));
 function crcPlan() {
   const st = crcState(),
     t = crcTrip(st),
