@@ -369,25 +369,42 @@ function swTime(c) {
   return !m || swOf(c).m.includes(m);
 }
 const swHere = (c) => S.ski.on && S.trip.includes(c?.id) && Boolean(swOf(c)) && swTime(c);
+// How many ski for the first time and how many don't, never more than travel: one may have dropped out.
+function swWho(people = S.people) {
+  const first = Math.min(S.ski.first, people);
+  return { first, none: Math.min(S.ski.none, people - first) };
+}
 // Its ski days, by number: all but the one you land and the one you leave, with an easy day after
-// three, so a beginner's three lessons run on and tired legs get a rest. None while you work.
+// three, so a beginner's three lessons run on and tired legs get a rest. None while you work, nor on the day of a wedding
+// (src/bigday.js) or the slow one after it.
 function swNums(c, total = S.days[c.id] || c.days) {
   if (!swHere(c)) return [];
   const mine = S.ski.days[c.id];
   if (mine) return mine.filter((n) => n <= total);
   const from = c.id === S.trip[0] && total > 1 ? 2 : 1,
     to = c.id === S.trip.at(-1) && !tripBack() && total > 2 ? total - 1 : total,
-    all = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+    all = Array.from({ length: to - from + 1 }, (_, i) => from + i),
+    wed = swWed(c);
   return (all.length < 5 ? all : all.filter((_, i) => i % 4 !== 3)).filter(
-    (n) => !S.work.on || !S.startDate || !bzOn(tpShift(tkFirstDay(c.id), n - 1)),
+    (n) =>
+      !wed.includes(n) && (!S.work.on || !S.startDate || !bzOn(tpShift(tkFirstDay(c.id), n - 1))),
   );
+}
+// The numbers of the wedding's day and the one after it, in this city's stay.
+function swWed(c) {
+  if (!S.wed.on || !S.wed.day || !S.startDate) return [];
+  const n = tpDays(tkFirstDay(c.id), S.wed.day) + 1;
+  return [n, n + 1];
 }
 // The other days of the stay that have a shape of their own: the one you get in, kept for keys, passes
 // and boots, and the easy one, together on snow without skis. Day number -> 'in' or 'easy'.
 function swRest(c, ski, set) {
   const out = new Map(),
     total = S.days[c.id] || c.days,
-    easy = ski.length > 2 && ski.find((n) => n > 1 && n + 1 < total && !ski.includes(n + 1));
+    wed = swWed(c),
+    easy =
+      ski.length > 2 &&
+      ski.find((n) => n > 1 && n + 1 < total && !ski.includes(n + 1) && !wed.includes(n + 1));
   if (c.id === S.trip[0] && ski.length && !ski.includes(1) && !set[1]) out.set(1, 'in');
   if (easy && c.ski?.easy && !set[easy + 1] && !hasSaved(c)) out.set(easy + 1, 'easy');
   return out;
@@ -411,7 +428,8 @@ function cityPlan(c) {
     ski = swNums(c).filter((n) => !set[n]),
     rested = swRest(c, ski, set);
   if (!S.agreed[c.id] && !swHere(c)) return cityAuto(c, total);
-  const on = (n) => (set[n] || []).filter(([id]) => S.with || !hasSaved(c) || saved(id)),
+  // A place this version doesn't know (a friend's is newer) is left out, also before that is checked.
+  const on = (n) => (set[n] || []).filter(([id]) => P[id] && (S.with || !hasSaved(c) || saved(id))),
     fixed = Array.from({ length: total }, (_, i) => i + 1).filter((n) => set[n]),
     placed = new Set([
       ...fixed.flatMap((n) => on(n).map(([id]) => id)),

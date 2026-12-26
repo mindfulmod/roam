@@ -125,3 +125,29 @@ document.addEventListener('click', (e) => {
     fwKeep(id);
   }
 });
+const fwSpan = ([a, b], cur, from) =>
+  a === b
+    ? `${from ? 'from ' : ''}${priceFmt(a, cur)}`
+    : `${priceFmt(a, cur)} to ${priceFmt(b, cur)}`;
+function fwOff(id) {
+  const c = C[P[id].cityId],
+    was = { set: S.agreed[c.id] && structuredClone(S.agreed[c.id]), saved: [...S.saved] },
+    set = S.agreed[c.id] || {},
+    loose = !dyShared() && Object.values(set).every((l) => l.every(([x]) => fwIs(P[x])));
+  S.saved = S.saved.filter((x) => x !== id);
+  for (const [n, l] of Object.entries(set)) {
+    if (!l.some(([x]) => x === id)) continue;
+    if (loose) delete set[n];
+    else
+      dySet(
+        c.id,
+        Number(n),
+        l.filter(([x]) => x !== id),
+      );
+  }
+  if (loose && !Object.keys(set).length) delete S.agreed[c.id];
+  persist();
+  dyRedraw();
+  plChanged(S.with);
+  toast(`${P[id].name} is off your days.`, { label: 'Undo', run: () => fwBack(c.id, was) });
+}

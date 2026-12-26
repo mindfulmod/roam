@@ -4,7 +4,7 @@
 
 function swSheetHtml() {
   const towns = S.trip.map((id) => C[id]).filter((c) => swOf(c) && swTime(c)),
-    { first, none } = S.ski,
+    { first, none } = swWho(),
     good = Math.max(0, S.people - first - none);
   const who = (mark, name, n, key) =>
     `<li>${swMark(mark)}<span>${name}</span>${
@@ -46,7 +46,7 @@ function swTownHtml(c, many) {
       k.pass &&
         `${k.pass.say}${k.pass.sure ? '' : ' Price not confirmed: the resort shows it for your dates.'}`,
     ),
-    S.ski.first &&
+    swWho().first &&
       row(
         'ski',
         'Beginner lessons',
@@ -60,7 +60,7 @@ function swTownHtml(c, many) {
   ].filter(Boolean);
   const missing = [
     !k.pass && 'passes',
-    S.ski.first && !k.lesson?.cost && 'lessons',
+    swWho().first && !k.lesson?.cost && 'lessons',
     !k.rent && 'ski rental',
   ].filter(Boolean);
   const page = P[swOf(c).p]?.sourceUrls?.[0],
@@ -93,9 +93,10 @@ document.addEventListener('click', (e) => {
     showModal(swSheetHtml(), 'Ski days');
   } else if (a === 'sw-who') {
     const { key, dir } = b.dataset,
-      n = S.ski[key] + Number(dir);
-    if (n < 0 || (Number(dir) > 0 && S.ski.first + S.ski.none >= S.people)) return;
-    S.ski = { ...S.ski, [key]: n };
+      who = swWho(),
+      n = who[key] + Number(dir);
+    if (n < 0 || (Number(dir) > 0 && who.first + who.none >= S.people)) return;
+    S.ski = { ...S.ski, ...who, [key]: n };
     swKeep(`[data-key="${key}"][data-dir="${dir}"]`);
   } else if (a === 'sw-day') {
     const c = C[b.dataset.id],

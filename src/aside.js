@@ -23,16 +23,24 @@ const asEnd = (p) =>
 // Everything a change of plan touches, for Undo.
 const asSnap = () =>
   JSON.parse(JSON.stringify({ ...S, old: undefined, saved: undefined, past: undefined }));
-function asUndo(was) {
+function asBack(was) {
+  // A surprise that stepped aside took its saved places along.
+  for (const p of S.aside)
+    if (p.hush.on && !was.aside.some((x) => x.id === p.id)) qtUnpack(p.hush.kept);
   for (const k of [...AS_FIELDS, 'aside']) S[k] = was[k];
   persist();
+}
+function asUndo(was) {
+  asBack(was);
   route();
 }
 // The open plan steps aside. True when there was one worth keeping.
 function asPut() {
-  const p = planOf(S),
+  const p = S.hush.on ? qtPack() : planOf(S),
     over = p.trip.length && asEnd(p) && asEnd(p) < tlToday();
   Object.assign(S, planEmpty(S));
+  // Its page goes too: the next plan's cities may take a moment, and it must not stand in for them.
+  $('.trippage')?.remove();
   if (!p.trip.length || over) return false;
   // The same trip with friends is one plan, wherever it waited before.
   S.aside = [...S.aside.filter((x) => !p.with || x.with !== p.with), { id: asId(), ...p }].slice(
@@ -52,17 +60,20 @@ function asTake(id) {
   if (S.with && bkSignedIn()) plCameBack(S.with, null);
   return true;
 }
+// Where the open plan goes when it steps aside. A surprise is not in Your trips, nor named here.
+const asWaits = () =>
+  S.hush.on ? 'Your other plan is put away.' : `${clNames(S.trip)} waits in Your trips.`;
 // Starts a new plan. The one that was open waits, and the toast says so.
 function asStart(plan, said) {
   const was = asSnap(),
-    waits = S.trip.length ? clNames(S.trip) : '',
+    waits = asWaits(),
     kept = asPut();
   Object.assign(S, plan, { days: { ...S.days, ...plan.days } });
   persist();
   tripTab = 'plan';
   if (location.hash === '#/trip') route();
   else location.hash = '#/trip';
-  toast(kept ? `${said} ${waits} waits in Your trips.` : said, {
+  toast(kept ? `${said} ${waits}` : said, {
     label: 'Undo',
     run: () => asUndo(was),
   });
@@ -149,6 +160,11 @@ function qtAwayTicket(t) {
   );
 }
 
+// The places saved for it, back on the Saved page.
+function qtUnpack({ saved = [], shops = [] } = {}) {
+  S.saved = [...new Set([...S.saved, ...saved])];
+  S.shops = [...new Set([...S.shops, ...shops])];
+}
 // Away from the page that shows it, to a home that says nothing of it.
 function qtPutAway() {
   if (!qtShut()) return;

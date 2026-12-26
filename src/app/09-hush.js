@@ -20,17 +20,21 @@ let qtMaySend = false; // said yes once, until it is put away
 const qtAway = () => S.aside.filter((p) => p.hush?.on);
 const qtAwayCity = (id) => qtAway().some((p) => p.trip.includes(id));
 const qtCityOf = (id) => P[id]?.cityId || SHOPS[id]?.cityId || '';
+// The open surprise as it is put away: what was saved for it goes along, out of the Saved page.
+function qtPack() {
+  const own = (id) => S.trip.includes(qtCityOf(id)),
+    kept = { saved: S.saved.filter(own), shops: S.shops.filter(own) },
+    plan = planOf({ ...S, hush: { ...S.hush, was: '', kept } });
+  S.saved = S.saved.filter((id) => !kept.saved.includes(id));
+  S.shops = S.shops.filter((id) => !kept.shops.includes(id));
+  return plan;
+}
 // Puts the open surprise away, and brings back the plan that was open before it.
 function qtShut() {
   if (!S.hush.on || !S.trip.length) return false;
-  const own = (id) => S.trip.includes(qtCityOf(id)),
-    { was, ...hush } = S.hush,
-    kept = { saved: S.saved.filter(own), shops: S.shops.filter(own) },
-    plan = planOf({ ...S, hush: { ...hush, kept } });
-  Object.assign(S, planEmpty(S), {
-    saved: S.saved.filter((id) => !kept.saved.includes(id)),
-    shops: S.shops.filter((id) => !kept.shops.includes(id)),
-  });
+  const { was } = S.hush,
+    plan = qtPack();
+  Object.assign(S, planEmpty(S));
   const back = S.aside.find((p) => p.id === was);
   S.aside = [
     ...S.aside.filter((p) => p !== back),

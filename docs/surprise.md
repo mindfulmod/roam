@@ -8,6 +8,7 @@ Code: `src/app/09-hush.js` (staying out of sight), `src/hushsheet.js` (the plann
 
 - "Put away" is in the top bar of every page while the surprise is open. It moves the plan, and the
   places saved in its cities, to `S.aside`, and brings back the plan that was open before it.
+- Starting another plan while it is open puts it away the same way (`asPut` in `src/aside.js`), saved places too.
 - It puts itself away when the app opens and after two minutes away, until the first day of the trip.
 - The way back is at the foot of the Trip page: type one of its cities. A country, a name or the
   first letters say nothing. "needs a look" is there when something has to be told soon.
