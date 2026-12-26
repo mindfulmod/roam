@@ -600,8 +600,8 @@ function rdCalls(text) {
 // One-handed reach: on phones "What now?" rides just above the tab bar while the top of Today is
 // read, with "I'm here" and Help beside it, then settles into its place in the card (position:
 // sticky, src/reach.css). Desktop shows the plain row.
-function rdDockHtml(here, stops) {
-  return `<div class="rd-dock">${nnTodayHtml(here, stops)}<div class="rd-dock-more" aria-label="Quick"><a class="rd-dock-btn" href="${esc(snShared() ? `#/log?trip=${snShared()}` : tpPhoneLog())}">${icon('pin')}<span>I'm here</span></a><button type="button" class="rd-dock-btn rd-dock-help" data-action="help" data-id="${here.id}" aria-label="Something wrong?">${icon('shield')}<span>Help</span></button></div></div>`;
+function rdDockHtml(here, stops, trail) {
+  return `<div class="rd-dock">${trail ? '' : nnTodayHtml(here, stops)}<div class="rd-dock-more" aria-label="Quick"><a class="rd-dock-btn" href="${esc(snShared() ? `#/log?trip=${snShared()}` : tpPhoneLog())}">${icon('pin')}<span>I'm here</span></a><button type="button" class="rd-dock-btn rd-dock-help" data-action="help" data-id="${here.id}" aria-label="Something wrong?">${icon('shield')}<span>Help</span></button></div></div>`;
 }
 function rdTodayHtml(dates) {
   const list = rdDayList(),
@@ -673,11 +673,12 @@ function rdTodayHtml(dates) {
       : air
         ? { now: '', more: [] }
         : rdMoment(here, d, i, dates.today, Boolean(arrive), since);
-  const calls = rdCalls(k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops && (d.items?.length || d.day?.miss?.length) ? cgTheirs(dates, d.day) : ''}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${since <= 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
+  // Three countries in a week: the one number that works in all of them.
+  const calls = rdCalls(d.day?.trail ? '112' : k.emergency);
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(d.day?.trail ? 'On the trail' : here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops && (d.items?.length || d.day?.miss?.length) ? cgTheirs(dates, d.day) : ''}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${since <= 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
     (d.items || []).map((p) => p.id),
-  )}${geTodayHtml()}${air ? '' : rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${since <= 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;
+  )}${geTodayHtml()}${air ? '' : rdDockHtml(here, d.to ? [] : d.items || [], d.day?.trail)}${tomorrow}${since <= 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;
 }
 
 // Today's small lines, sorted by the hour: mornings get the weather, the crowds and the body
@@ -699,6 +700,16 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     if (show) now.push(html);
     else more.push([ico, label, html]);
   };
+  // From hut to hut the city is behind you (src/walks.js).
+  if (d.day?.trail && cmnTrail(date)) {
+    put(true, 'home', 'Tonight', cmnTodayHtml(date, h));
+    put(hmTodayShow(here, i, date), 'home', 'Home', hmTodayHtml(here, i, date));
+    put(true, 'cloud', 'Weather', wxFcHtml(here, date));
+    put(uvTodayNow(here, date) || !uvFor(here, date), 'sun', 'Sun', uvTodayHtml(here, date));
+    put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
+    put(false, 'leaf', 'Pollen', poSeasonToday(here, date));
+    return { now: now.join(''), more };
+  }
   // A festival held on this very day, in the city you sleep in; from the afternoon, tomorrow's
   // (src/holidays.js). A parade closes streets and starts early: worth more than the weather.
   put(true, 'lantern', 'Festival', hdFestHtml(here, date));

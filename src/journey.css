@@ -622,3 +622,101 @@
 .jn-when + p {
   margin-top: 14px;
 }
+
+/* Hut to hut (the Tour du Mont Blanc): the way by height, and a bed for each night. */
+.cmn-rise {
+  margin: 22px 0 0;
+}
+.cmn-rise .hi-road {
+  max-width: 560px;
+}
+.cmn-rise .cmn-hut {
+  fill: var(--teal-fill);
+  stroke: var(--paper);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.cmn-rise figcaption,
+.cmn-facts li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+.cmn-rise figcaption {
+  justify-content: center;
+}
+.cmn-rise figcaption .icon,
+.cmn-facts .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.cmn-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmn-facts b {
+  white-space: nowrap;
+  color: var(--ink);
+}
+.jn-day li small.cmn-bed {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--teal);
+}
+.jn-day li small.cmn-bed.ok {
+  color: var(--ink);
+}
+.cmn-bed .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.cmn-send {
+  margin-top: 12px;
+}
+.cmn-own {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+.cmn-own span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.cmn-own input {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+.cmn-ok {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 6px;
+}
+.cmn-book {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 8px;
+}
+.cmn-book small {
+  color: var(--muted);
+  font-size: 14px;
+}
