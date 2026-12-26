@@ -64,10 +64,7 @@
       "Province of Belluno: official guide",
       "https://visitdolomitibellunesi.com/imports/documenti-brochures/alta-via-n-1-4513d842-de1b-4e5f-822b-3641ebea8996/documents-1-trn-a7db5f21-84b6-4915-9936-36624761a644-file.pdf"
     ],
-    "badia": [
-      "Alta Badia tourist office: the stages",
-      "https://altabadia.org/en/summer-holidays/trekking-hiking/doolomites-high-route-1.html"
-    ],
+    "stages": ["Italian Alpine Club: the stages", "https://prenotarifugi.cai.it/en/?p=3769"],
     "c4": [
       "Cortina tourist office: day 4",
       "https://www.dolomiti.org/en/cortina/experiences/trekking/day-4-rifugio-lagazuoi-rifugio-nuvolau/"
@@ -112,9 +109,9 @@
       "https://dolomitibus.it/files/orari/estivi/Linea52_E26_v1.pdf"
     ],
     "b25": ["Bus 25: Zoldo to Belluno, 2026", "https://rifugioaquileia.it/Linea25_E_v2-2026.pdf"],
-    "b72": [
-      "Bus 72: Cortina to Venice, 2026",
-      "https://dolomitibus.it/files/orari/estivi/extra/Linea72_E_v1.pdf"
+    "venice": [
+      "Cortina Express: Cortina to Venice",
+      "https://www.cortinaexpress.it/en/timetable/cortina-treviso-venice-hours-june-19-2026-to-june-9-2027/"
     ],
     "cable": ["Lagazuoi cable car", "https://lagazuoi.it/index_en.php"],
     "lift": [
@@ -152,6 +149,10 @@
     "hiker": [
       "The Hiking Life: signal and water",
       "https://www.thehikinglife.com/2020/01/a-quick-dirty-guide-to-italys-alta-via-1/"
+    ],
+    "moon": [
+      "Moon & Honey Travel: day by day",
+      "https://www.moonhoneytravel.com/europe/italy/dolomites/alta-via-1-hike/"
     ],
     "storm": [
       "Zermatt: safe in the mountains",
@@ -193,7 +194,7 @@
       "out": "Go back down the way you came. Bus 442 leaves from the lake.",
       "bring": ["food"],
       "q": "Rifugio Biella, Seekofelhütte, Italy",
-      "src": ["prov", "badia", "prags", "gard"],
+      "src": ["prov", "stages", "prags", "gard"],
       "beds": "biella"
     },
     "d-fanes": {
@@ -213,7 +214,7 @@
       "do": ["A long way down to Pederü, then back up the other side. Lunch is at the bottom."],
       "out": "Pederü has a road and a summer bus down the valley.",
       "q": "Rifugio Fanes, Italy",
-      "src": ["prov", "badia"],
+      "src": ["prov", "stages"],
       "beds": "fanes"
     },
     "d-lagazuoi": {
@@ -236,7 +237,7 @@
       "out": "Rifugio Scotoni is a few minutes off the path, before the last climb. From Lagazuoi a cable car goes down to Passo Falzarego.",
       "bring": ["food"],
       "q": "Rifugio Lagazuoi, Cortina d’Ampezzo, Italy",
-      "src": ["prov", "badia", "split", "cable"],
+      "src": ["prov", "stages", "split", "cable"],
       "beds": "lagazuoi"
     },
     "d-nuvolau": {
@@ -303,7 +304,7 @@
       "do": ["An easier day. The distance and climb are our own estimate."],
       "out": "Before the pass, go back to Croda da Lago. Passo Staulanza is on a road, with few buses.",
       "q": "Passo Staulanza, Italy",
-      "src": ["prov", "badia", "b72"],
+      "src": ["prov", "stages"],
       "beds": "staulanza"
     },
     "d-tissi": {
@@ -327,7 +328,7 @@
       "out": "From Rifugio Coldai a path goes down to Palafavera, where bus 25 stops.",
       "bring": ["food"],
       "q": "Rifugio Tissi, Alleghe, Italy",
-      "src": ["prov", "c7", "badia", "b25"],
+      "src": ["prov", "c7", "stages", "b25"],
       "beds": "tissi"
     },
     "d-carestiato": {
@@ -350,7 +351,7 @@
       ],
       "out": "At Rifugio Vazzoler, a gravel road goes down to Listolade, on the valley road.",
       "q": "Rifugio Carestiato, Italy",
-      "src": ["prov", "badia"],
+      "src": ["prov", "stages", "moon"],
       "beds": "carestiato"
     },
     "d-pramperet": {
@@ -363,11 +364,11 @@
       "h": 5,
       "high": ["Forcella del Moschesin", 1940],
       "see": ["The last wild valleys", "Coffee at Passo Duran", "A small, quiet hut"],
-      "do": ["Some of the path has a drop beside it, but it is well marked."],
+      "do": ["Parts of the path may have a drop beside them, but it is well marked."],
       "out": "Passo Duran is on a road, with huts but no bus. They can call you a taxi.",
       "bring": ["food"],
       "q": "Rifugio Sommariva al Pramperet, Italy",
-      "src": ["prov", "badia", "split"],
+      "src": ["prov", "stages", "split"],
       "beds": "pramperet"
     },
     "d-forno": {
@@ -777,9 +778,9 @@
       "way": ["half"],
       "p": [
         "Walk down to the top of the Cinque Torri chairlift. Take it down to the road, then bus 52 to Cortina, about half an hour.",
-        "From Cortina, bus 72 goes to Venice: book your seat. For Ortisei, go by Corvara and change there."
+        "From Cortina, a bus goes to Venice: book your seat. For Ortisei, go by Corvara and change there."
       ],
-      "src": ["lift", "b52", "b72", "gard"]
+      "src": ["lift", "b52", "venice", "gard"]
     },
     {
       "id": "back-week",

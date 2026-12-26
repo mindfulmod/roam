@@ -83,7 +83,7 @@ in the file turns on what a hut walk needs:
 Look again each year:
 
 - Alta Via 1: the two rockfall closures (Val Travenanzes beside day 4, and the Bianchet road), the huts'
-  seasons, prices and booking days, the summer rules for Lago di Braies (spring), buses 442, 52, 25 and 72,
+  seasons, prices and booking days, the summer rules for Lago di Braies (spring), buses 442, 52 and 25 and the Cortina to Venice bus,
   the Lagazuoi cable car and the Cinque Torri chairlift, and what a rescue costs in Veneto.
 - Tour du Mont Blanc: the French rules (booking every night, no wild camping, bags carried between huts;
   in force from 1 June 2027 once local orders are signed), when huts open their bookings, their
