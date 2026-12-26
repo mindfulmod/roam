@@ -54,8 +54,10 @@ test('asked for in one line: a plan with ski days, and no town that has no lifts
   const [plan] = await ask('ski whistler feb 6 week for 4 with two beginners and one non skier');
   assert.equal(plan.label, 'Plan Whistler: Sat 6 Feb, 7 days');
   assert.match((await ask('whistler february 7 days'))[0].label, /Sat 6 Feb, 7 days/);
-  assert.match((await ask('ski japan'))[0].label, /No ski towns in Japan here yet/);
-  assert.match((await ask('niseko'))[0].label, /Niseko isn’t here yet/);
+  const japan = (await ask('ski japan')).map((x) => x.label).join();
+  for (const town of ['Niseko', 'Hakuba', 'Nozawa Onsen']) assert.ok(japan.includes(town));
+  assert.equal((await ask('niseko'))[0].id, 'niseko');
+  for (const q of ['aspen', 'ski furano']) assert.match((await ask(q))[0].label, /isn’t here yet/);
   const canada = (await ask('ski canada')).map((x) => x.label).join();
   for (const town of ['Whistler', 'Banff', 'Mont-Tremblant']) assert.ok(canada.includes(town));
   assert.equal((await ask('learn to ski'))[0].label, 'Skiing');
@@ -196,4 +198,58 @@ test('days set by hand keep skiing on every ski day, also after a reload', async
   await drawn(page);
   assert.deepEqual(await days(), want);
   await done(page);
+});
+
+// Four from Toronto again, a few days in Tokyo first, then Hakuba.
+test('Tokyo and a week in the Japanese Alps, asked for in one line', async () => {
+  const page = await phone(NOW, { ...HOME, state: {}, hash: '#/' });
+  const [plan] = await page.evaluate(() =>
+    searchSuggest('tokyo and hakuba feb 3 11 days for 4 with two beginners and one non skier'),
+  );
+  assert.equal(plan.label, 'Plan Tokyo and Hakuba: Wed 3 Feb, 11 days');
+  await page.evaluate((id) => lmGo(id), plan.id);
+  await drawn(page);
+  // Eleven days with the one between: nobody is on the lifts while the train still runs.
+  assert.deepEqual(await page.evaluate(() => [S.trip, S.days.tokyo, S.days.hakuba, S.ski]), [
+    ['tokyo', 'hakuba'],
+    4,
+    6,
+    { on: true, first: 2, none: 1, days: {} },
+  ]);
+  assert.equal(await page.evaluate(() => tkFirstDay('hakuba')), '2027-02-08');
+  const days = await page.evaluate(() => [1, 2, 3].map((n) => swTracks(C.hakuba, n)));
+  assert.equal(days[0][0].say, 'Lifts 8 am to 4 pm');
+  assert.equal(days[0][0].sub, 'Night skiing at Goryu until 9:30 pm');
+  // A start time nobody published is not made up; far away is said to be far.
+  assert.equal(days[0][1].say, 'Lesson, day 1');
+  assert.equal(days[1][2].sub, 'A day out: back for dinner');
+  const row = await page.evaluate(() => rdItems().find((r) => r.id === 'ski').short);
+  assert.equal(row, 'Book lessons now: they fill up');
+  await done(page);
+});
+
+test('Nozawa Onsen: lit lifts on Saturdays only, and a summer with no snow in it', async () => {
+  const page = await phone(NOW, {
+    ...HOME,
+    state: {
+      ...PLAN,
+      trip: ['nozawa-onsen'],
+      days: { 'nozawa-onsen': 9 },
+      startDate: '2027-02-04',
+    },
+  });
+  const night = await page.evaluate(() =>
+    ['2027-02-05', '2027-02-06', '2027-01-15'].map((d) => swNight(C['nozawa-onsen'], d)),
+  );
+  assert.deepEqual(night, ['', 'Night skiing until 8 pm', '']);
+  await done(page);
+  for (const id of ['niseko', 'hakuba', 'nozawa-onsen']) {
+    const july = await phone(NOW, {
+      ...HOME,
+      state: { ...PLAN, trip: [id], days: { [id]: 4 }, startDate: '2027-07-10', ski: undefined },
+    });
+    const all = (await names(july, id)).flat().join();
+    assert.ok(all.length > 20 && !/skiing|hanazono|food-trucks|yamaki/.test(all), all);
+    await done(july);
+  }
 });

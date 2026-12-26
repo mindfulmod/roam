@@ -184,6 +184,9 @@ const IS_ACTS = [
       'banff-skiing',
       'zermatt-skiing',
       'chamonix-skiing',
+      'niseko-skiing',
+      'hakuba-skiing',
+      'nozawa-onsen-skiing',
     ],
   },
   {
