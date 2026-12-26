@@ -606,7 +606,7 @@ function tvTomorrowHtml(a, b, date) {
     wind = btWindHtml(a, b, date);
   // Only where bags land the next day (Swiss stations take two: the card says so).
   if (!k.send || (k.send.days || 1) !== 1 || !tvLeg(a, b)) return wind;
-  return `<p class="rd-line tv-send">${icon('bag')}<span>Send big bags today? ${esc(tvNb(mnRange(k.send.cost, a.currency)))} a bag at the front desk; they wait for you in ${esc(b.name)}</span></p>`;
+  return `<p class="rd-line tv-send">${icon('bag')}<span>Send big bags today? ${esc(tvNb(mnRange(k.send.cost, a.currency)))} a bag, at the front desk</span></p>`;
 }
 
 // Ready to go: the moves that need a seat booked, each with the day it opens.

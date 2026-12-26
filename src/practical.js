@@ -54,9 +54,12 @@ function prNow(c) {
   return 'days';
 }
 
-// The card's own subtitle ("Getting into Japan"), shown on the open tile's bar.
-const prSub = (html) =>
-  html.match(/^<section[^>]*><header[^>]*>[\s\S]*?<\/h3><p[^>]*>(.*?)<\/p>/)?.[1] || '';
+// The open tile's bar says its card's subtitle only where that is a fact: the currency's name. The
+// rest ("Getting into Japan" under At the border) said the title twice.
+const prSub = (x) =>
+  x.key === 'money'
+    ? x.html.match(/^<section[^>]*><header[^>]*>[\s\S]*?<\/h3><p[^>]*>(.*?)<\/p>/)?.[1] || ''
+    : '';
 // Short facts, one a line (a "· x" left at a line start reads as a stray dot).
 const prLines = (...xs) =>
   xs
@@ -206,7 +209,7 @@ function prTiles(c) {
     : '';
   if (wx) wx = wx.replace(/<p class="mv-fine">/, `${when}<p class="mv-fine">`);
   else if (when) wx = `<section class="infocard pr-legacy">${when}</section>`;
-  const m = budgetMonth(),
+  const m = cityMonth(c),
     hi = m ? c.climate?.hi?.[m - 1] : null;
   add(
     'wx',
@@ -225,7 +228,11 @@ function prTiles(c) {
     'before',
     'Money',
     cityMoney(c),
-    c.dailyBudget ? `${mnRange(c.dailyBudget, c.currency)} a day` : '',
+    // What a day costs stands above the tabs; here, how you pay and whether you tip.
+    prLines(
+      ['', 'Card is fine', 'Card and cash', 'Mostly cash'][k.pay?.[0]],
+      c.money?.tip && (c.money.tip[0] ? `Tip: ${c.money.tip[1]}` : c.money.tip[1]),
+    ) || (c.dailyBudget ? `${mnRange(c.dailyBudget, c.currency)} a day` : ''),
     icon('wallet'),
   );
   // Phone and power: the adapter to pack is the fact; at home, how easy free wifi is.
@@ -292,7 +299,8 @@ function prTiles(c) {
     'days',
     'Getting around',
     aroundHtml(c),
-    g.transit ? QG_SHORT.transit[g.transit[0]] : '',
+    // How good it is stands above the tabs; here, what to pay with.
+    c.around?.pay?.[0] ? esc(c.around.pay[0][1]) : g.transit ? QG_SHORT.transit[g.transit[0]] : '',
     icon('route'),
   );
   const food = c.items
@@ -458,7 +466,7 @@ function prTiles(c) {
 }
 
 function prTileHtml(x, open) {
-  const sub = prSub(x.html);
+  const sub = prSub(x);
   return `<details class="pr-tile pr-${x.key}" id="pr-${x.key}" data-key="${x.key}"${open ? ' open' : ''}><summary><span class="pr-pic${/<img|<svg class="art/.test(x.pic) ? ' photo' : ''}" aria-hidden="true">${x.pic}</span><span class="pr-words"><b>${esc(x.title)}</b>${x.fact ? `<small class="pr-fact">${x.fact}</small>` : ''}${sub ? `<small class="pr-sub">${sub}</small>` : ''}</span>${icon('down')}</summary><div class="pr-body">${x.html}</div></details>`;
 }
 

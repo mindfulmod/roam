@@ -2003,7 +2003,7 @@ test('your trip: the Trip tab opens it at its stage, and the bar moves between p
   assert.equal(await stages(page), 'Plan*+ Log Story');
   assert.match(
     await page.$eval('.tripcover .eyebrow', (e) => e.textContent),
-    /^10 Jul to \d+ Jul 2027$/,
+    /^10 to \d+ Jul 2027$/,
   );
   // The log and the story are one tap away, each with its own stage lit.
   await page.click('.tp-bar a[href="#/log"]');

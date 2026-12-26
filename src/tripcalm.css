@@ -478,3 +478,33 @@ div.rd-row.tip {
     display: none;
   }
 }
+/* On a trip day the route, its map and its cities are one quiet line, like the days behind you. */
+.route-fold {
+  margin-top: 14px;
+}
+.route-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--muted);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.route-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.route-fold > summary .icon {
+  width: 18px;
+  height: 18px;
+}
+.route-fold > summary .icon:last-child {
+  margin-left: auto;
+}
+.route-fold[open] > summary .icon:last-child {
+  transform: rotate(180deg);
+}
+.trippage.on .route-fold > .tripplan {
+  margin-top: 8px;
+}

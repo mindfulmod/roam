@@ -33,24 +33,31 @@ function placeGlance(p) {
     score = popularityScore(p),
     crowd =
       p.crowd || score === null ? 0 : score >= 0.75 ? 4 : score >= 0.5 ? 3 : score >= 0.25 ? 2 : 1,
-    hours = p.duration > 16 ? 'Multi-day' : `${p.duration} hour${p.duration === 1 ? '' : 's'}`;
-  return `<div class="glance"><div class="g-tile g-wide"><label>Best time</label>${parts ? `<div class="dayparts" role="img" aria-label="${esc(p.bestTime)}">${['Morning', 'Midday', 'Afternoon', 'Evening'].map((l, i) => `<span class="${parts[i] ? 'on' : ''}">${l}</span>`).join('')}</div>` : ''}<small>${esc(p.bestTime)}</small></div>${crowd ? `<div class="g-tile"><label>Crowds</label><div class="meter" role="img" aria-label="${['', 'Lighter', 'Moderate', 'Busy', 'Very busy'][crowd]}">${[1, 2, 3, 4].map((i) => `<i class="${i <= crowd ? 'on' : ''}"></i>`).join('')}</div><strong>${['', 'Lighter', 'Moderate', 'Busy', 'Very busy'][crowd]}</strong></div>` : ''}${crTilesHtml(p) || ''}<div class="g-tile"><label>Time needed</label><div class="g-bar"><i style="width:${Math.min(100, Math.round((p.duration / 8) * 100))}%"></i></div><strong>${hours}</strong></div><div class="g-tile"><label>Cost</label><strong class="g-cost">${priceLabel(p)}</strong></div>${p.roof ? `<div class="g-tile"><label>In rain</label><strong class="g-roof">${icon('umbrella')}${{ in: 'Indoors', out: 'Outdoors', mix: 'Some cover' }[p.roof]}</strong></div>` : ''}<div class="g-tile"><label>Booking</label><strong class="g-book">${esc(p.reservation)}</strong></div></div>`;
+    hours = p.duration > 16 ? 'Multi-day' : hoursTag(p.duration),
+    // "Morning" under a lit Morning says it twice.
+    lit = ['morning', 'midday', 'afternoon', 'evening'].filter((_, i) => parts?.[i]),
+    more =
+      !parts ||
+      p.bestTime
+        .toLowerCase()
+        .split(/\s*(?:,|\/|\bor\b|\band\b)\s*/)
+        .some((x) => !lit.includes(x));
+  return `<div class="glance"><div class="g-tile g-wide"><label>Best time</label>${parts ? `<div class="dayparts" role="img" aria-label="${esc(p.bestTime)}">${['Morning', 'Midday', 'Afternoon', 'Evening'].map((l, i) => `<span class="${parts[i] ? 'on' : ''}">${l}</span>`).join('')}</div>` : ''}${more ? `<small>${esc(p.bestTime)}</small>` : ''}</div>${crowd ? `<div class="g-tile"><label>Crowds</label><div class="meter" role="img" aria-label="${['', 'Lighter', 'Moderate', 'Busy', 'Very busy'][crowd]}">${[1, 2, 3, 4].map((i) => `<i class="${i <= crowd ? 'on' : ''}"></i>`).join('')}</div><strong>${['', 'Lighter', 'Moderate', 'Busy', 'Very busy'][crowd]}</strong></div>` : ''}${crTilesHtml(p) || ''}<div class="g-tile"><label>Time needed</label><div class="g-bar"><i style="width:${Math.min(100, Math.round((p.duration / 8) * 100))}%"></i></div><strong>${hours}</strong></div><div class="g-tile"><label>Cost</label><strong class="g-cost">${priceLabel(p)}</strong></div>${p.roof ? `<div class="g-tile"><label>In rain</label><strong class="g-roof">${icon('umbrella')}${{ in: 'Indoors', out: 'Outdoors', mix: 'Some cover' }[p.roof]}</strong></div>` : ''}<div class="g-tile"><label>Booking</label><strong class="g-book">${esc(p.reservation === 'Usually not needed' ? 'Rarely needed' : p.reservation)}</strong></div></div>`;
 }
 // "Why it ranks here": one verdict line, then one chip per source. The whole chip is the link.
 function rankChips(p) {
   const sigs = placeSignals(p),
-    c = C[p.cityId],
     t = tier(p),
     cat = rankCategory(p).replace('listed ', '');
   if (!sigs.length)
-    return `<p class="verdict"><b class="tierword t-pick">${t.label}</b> Picked by our editors. No figure to compare yet.</p>${michelinRow(p)}`;
+    return `<p class="verdict">Picked by our editors. No figure to compare yet.</p>${michelinRow(p)}`;
   const line =
     t.key === 'must'
-      ? `Among the most popular ${cat} in ${esc(c.name)}.`
+      ? `Among the most popular ${cat} here.`
       : t.key === 'worth'
-        ? `Well liked, in the middle of ${esc(c.name)}’s ${cat}.`
-        : `Less visited than most ${cat} in ${esc(c.name)}.`;
-  return `<p class="verdict"><b class="tierword t-${t.key}">${t.label}</b> ${line}</p><div class="srcchips">${sigs
+        ? `Well liked, in the middle of the ${cat} here.`
+        : `Less visited than most ${cat} here.`;
+  return `<p class="verdict">${line}</p><div class="srcchips">${sigs
     .map((x) => {
       const inner = `<b class="src-logo src-${x.key}" aria-hidden="true">${x.label[0]}</b><span><strong>${esc(x.display(p))}</strong><small>${esc(x.short.replace(/ (reviews|readers)$/, ''))} · #${x.place} of ${x.of}</small></span>`;
       return x.url(p)

@@ -36,7 +36,7 @@ test('Hajj goes on the trip with its days, and Undo brings the old plan back', a
   const page = await open('#/journey/hajj', '2026-12-23T10:00:00', {
     state: { trip: ['tokyo'], days: { tokyo: 3 }, startDate: '2027-07-10' },
   });
-  assert.match(await text(page, '.jn-hero'), /14 May to 19 May 2027, 1448 AH/);
+  assert.match(await text(page, '.jn-hero'), /14 to 19 May 2027, 1448 AH/);
   assert.match(await text(page, '.jn-hero'), /Expected dates/);
   await page.click('[data-action="jn-plan"]');
   assert.match(await text(page, '#modal-heading'), /Tokyo/, 'says whose place it takes');
@@ -117,7 +117,7 @@ test('Today on the day of Arafat: the rite leads, with its own things to bring',
 test('the moon was seen a day later: every rite moves with it', async () => {
   const page = await open('#/journey/hajj', '2027-05-08T10:00:00', { journey: HAJJ, state: TRIP });
   await page.click('[data-k="moon"][data-v="1"]');
-  assert.match(await text(page, '.jn-hero'), /15 May to 20 May 2027/);
+  assert.match(await text(page, '.jn-hero'), /15 to 20 May 2027/);
   await go(page, '#/trip');
   const label = await page.evaluate(() => rdDayList().map((d) => d.day?.label || ''));
   assert.equal(label[6], 'Hajj: Arafat', '16 May, the seventh day');

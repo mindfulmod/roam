@@ -73,7 +73,7 @@ function alsoFromHere(c) {
       return `<article class="alsocard"><a class="alsoimage" href="#/city/${o.id}">${photoTag(o.id)}</a><div class="alsobody"><span class="eyebrow">${l ? `${esc(l.mode)} · about ${travelLabel(l.minutes)}` : `${esc(o.country)} · ${distanceText(hav(c, o))} away`}</span><h3><a href="#/city/${o.id}">${esc(o.name)}</a></h3><p>${esc(o.tagline || o.summary)}</p>${top ? `<ul>${top}</ul>` : placesDone ? '' : `<ul data-near="${o.id}" hidden></ul>`}</div></article>`;
     })
     .join('');
-  return `<section class="alsofrom"><div class="rowhead"><h2>Make more of ${esc(c.name)}</h2></div>${trips.length ? `<h3 class="alsoh">Day trips and excursions from ${esc(c.name)}</h3><div class="alsotrips">${trips.map((p) => `<button class="alsotrip" data-action="place" data-id="${p.id}"><strong>${esc(p.name)}</strong><small>${p.duration > 16 ? 'Multi-day' : p.duration + ' h'} · ${esc(rankReason(p))}</small></button>`).join('')}</div>` : ''}${cities.length ? `<h3 class="alsoh">Easy to add nearby</h3><div class="alsogrid">${cityHtml}</div>` : ''}</section>`;
+  return `<section class="alsofrom"><div class="rowhead"><h2>Near ${esc(c.name)}</h2></div>${trips.length ? `<h3 class="alsoh">Day trips</h3><div class="alsotrips">${trips.map((p) => `<button class="alsotrip" data-action="place" data-id="${p.id}"><strong>${esc(p.name)}</strong><small>${p.duration > 16 ? 'Multi-day' : hoursTag(p.duration)}</small></button>`).join('')}</div>` : ''}${cities.length ? `<h3 class="alsoh">Easy to add</h3><div class="alsogrid">${cityHtml}</div>` : ''}</section>`;
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action]');
@@ -149,7 +149,7 @@ const REGIONS = ['Asia', 'Europe', 'Africa', 'South America', 'North America', '
     Oceania: 'sydney',
   };
 function continents() {
-  return `<section class="continents"><div class="rowhead"><h2>Around the world</h2></div><div class="contgrid">${REGIONS.map((r) => `<button class="cont" data-action="region" data-id="${r}" data-jump>${photoTag(REGION_PIC[r], '', true, true)}<span><strong>${r}</strong><small>${CITIES.filter((c) => c.region === r).length} cities</small></span></button>`).join('')}</div></section>`;
+  return `<section class="continents"><div class="rowhead"><h2>Around the world</h2></div><div class="contgrid">${REGIONS.map((r) => `<button class="cont" data-action="region" data-id="${r}" data-jump>${photoTag(REGION_PIC[r], '', true, true)}<span><strong>${r}</strong></span></button>`).join('')}</div></section>`;
 }
 // "When can I go?": one menu of months. The pick also prices every estimate for that month.
 function monthPick() {
@@ -177,11 +177,13 @@ function cityTopFive(c) {
 function cityGlance(c) {
   const f = flightHours(c),
     o = budgetOrigin(),
+    // The trip price beside it says how many days, with buttons to change them.
+    said = budgetReady() && !(typeof prHere === 'function' && prHere(c)),
     dots = Array.from(
       { length: Math.min(10, Math.max(c.days, 7)) },
       (_, i) => `<i class="${i < c.days ? 'on' : ''}"></i>`,
     ).join('');
-  return `<section class="cityglance"><div class="glance"><div class="g-tile"><label>${icon('calendar')}Days</label><div class="daydots">${dots}</div><strong>${c.days} days</strong></div>${f ? `<div class="g-tile"><label>${icon('globe')}From ${esc(o.name)}</label><div class="g-bar"><i style="width:${f.ground ? 6 : Math.min(100, Math.round((f.h / 24) * 100))}%"></i></div><strong>${f.label}${f.ground ? '' : f.hop ? ' with a connection' : ' in the air'}</strong></div>` : ''}<div class="g-tile"><label>${icon('wallet')}A day, each</label><strong class="g-cost" title="Food, local travel and sights">${esc(mnRange(c.dailyBudget, c.currency))}</strong>${mnGlanceHome(c)}</div></div></section>`;
+  return `<section class="cityglance"><div class="glance">${said ? '' : `<div class="g-tile"><label>${icon('calendar')}Days</label><div class="daydots">${dots}</div><strong>${c.days} days</strong></div>`}${f ? `<div class="g-tile"><label>${icon('globe')}From ${esc(o.name)}</label><div class="g-bar"><i style="width:${f.ground ? 6 : Math.min(100, Math.round((f.h / 24) * 100))}%"></i></div><strong>${f.label}${f.ground ? '' : f.hop ? ' with a connection' : ' in the air'}</strong></div>` : ''}<div class="g-tile"><label>${icon('wallet')}A day, each</label><strong class="g-cost" title="Food, local travel and sights">${esc(mnRange(c.dailyBudget, c.currency))}</strong>${mnGlanceHome(c)}</div></div></section>`;
 }
 // A row stops at 20 cards, so home stays small; the full list is a grid (below).
 const GRID_STEP = 24;

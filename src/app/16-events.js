@@ -227,6 +227,7 @@ document.addEventListener('click', (e) => {
     afterPaint(() => {
       if (tripTab !== id || !$('.trippage')) return;
       rerenderTrip();
+      if (b.classList.contains('pl-routebox')) $('.route-fold')?.setAttribute('open', '');
       if ($('.triptabs').getBoundingClientRect().top < 0 || b.classList.contains('tc-total'))
         $('.triptabs').scrollIntoView({ block: 'start' });
     });
