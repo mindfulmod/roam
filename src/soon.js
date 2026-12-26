@@ -204,6 +204,9 @@ function lmKids(t) {
     said: !/^(kids?|child|children)$/.test(m[4] || ''),
   };
 }
+// "Vienna with my parents", "lisbon 5 days with older parents": gentle days (src/gentle.js).
+const LM_SLOW =
+  / with (?:(?:my|our|the|two|both|older|elderly|aging|ageing) )*(?:parents|grandparents|mom|mum|dad|mother|father|grandma|grandpa|seniors)(?: and (?:mom|mum|dad))?(?= )/;
 let lmNames = null;
 function lmAsk(q) {
   if (
@@ -211,7 +214,8 @@ function lmAsk(q) {
     !LM_WORK.test(` ${q} `) &&
     !LM_SKI.test(` ${q} `) &&
     !LM_KIDS.test(` ${q} `) &&
-    !LM_WED.test(` ${q} `)
+    !LM_WED.test(` ${q} `) &&
+    !LM_SLOW.test(` ${q} `)
   )
     return null;
   lmNames ??= CITIES.flatMap((c) =>
@@ -223,7 +227,8 @@ function lmAsk(q) {
     people = 0,
     ski = null,
     wed = LM_WED.test(t),
-    work = false;
+    work = false,
+    slow = false;
   const take = (re, f) => {
       const was = t;
       t = t.replace(re, (...m) => (f(...m), ' '));
@@ -257,6 +262,7 @@ function lmAsk(q) {
   if (to.length !== 1 && !both) return null;
   t = t.replace(/ +/g, ' ');
   take(LM_WORK, () => (work = true));
+  take(LM_SLOW, () => (slow = true));
   // Before the length: "a 10 month old" is not ten months away.
   const { kids, rest } = lmKids(t);
   t = rest;
@@ -312,10 +318,10 @@ function lmAsk(q) {
     () => (people = 2),
   );
   while (LM_FILL.test(t)) t = t.replace(LM_FILL, ' ');
-  if (t.trim() || !(on || days || work || kids || ski || wed) || days > 30 || people > 12)
+  if (t.trim() || !(on || days || work || kids || ski || wed || slow) || days > 30 || people > 12)
     return null;
   // A length alone, for a city that is a country too, stays the country's own plan.
-  if (!on && !work && countryNames().has(plain(c.name))) return null;
+  if (!on && !work && !slow && countryNames().has(plain(c.name))) return null;
   // Out of season it is a summer in the mountains.
   if (ski && on && !swOf(c).m.includes(Number(on.slice(5, 7)))) ski = null;
   if (ski) people = Math.max(people, ski.f + ski.x);
@@ -334,6 +340,7 @@ function lmAsk(q) {
     ...(wed && { g: 1 }),
     ...(ski && { s: 1, ...(ski.f && { f: ski.f }), ...(ski.x && { x: ski.x }) }),
     ...(kids && { k: kids }),
+    ...(slow && { n: 1 }),
   });
   return {
     kind: 'soon',
@@ -350,7 +357,9 @@ function lmAsk(q) {
             ? 'Slow days with a baby, easy to change'
             : kids
               ? 'Lighter days with kids, easy to change'
-              : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
+              : slow
+                ? 'Gentle days with a rest after lunch, easy to change'
+                : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
   };
 }
 function lmGo(id) {
@@ -365,6 +374,7 @@ function lmGo(id) {
     on = early ? (early < tlToday() ? tlToday() : early) : day;
   if (!c) return;
   const plus = C[x.get('t')];
+  if (x.get('n')) ezSetEasy(true);
   asStart(
     {
       trip: !plus ? [c.id] : x.get('tf') ? [plus.id, c.id] : [c.id, plus.id],
@@ -391,6 +401,10 @@ function lmGo(id) {
           day,
         }),
       }),
+      // Older or slower walkers, and a wheelchair; a night train between the two cities.
+      ...(x.get('n') && { gentle: true }),
+      ...(x.get('h') && { chair: true }),
+      ...(plus && x.get('y') && { nights: [x.get('tf') ? nightKey(plus, c) : nightKey(c, plus)] }),
       ...(x.get('w') && { work: { on: true, days: {}, pays: ['travel', 'stay'] } }),
     },
     `${shortName(c)}${on ? `, from ${psDay(on)}` : ''}.`,
