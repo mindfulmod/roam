@@ -17,14 +17,14 @@
 //      "named": [placeId, ...] is for long lists of small venues: one search each, and only photos
 //      whose own title, description, categories or tags name the venue and its city are drawn.
 //      Places with no such photo are left off the sheets.
-//      "more": { placeId: { ov?, inat?, street? } } looks past Commons, in collections whose licences
+//      "more": { placeId: { ov?, flickr?, inat? } } looks past Commons, in collections whose licences
 //      allow reuse and changes, and draws only what it finds there:
 //        ov: [query, ...]          Openverse (Flickr, museums)
 //        flickr: [page, ...]       Flickr pages found by hand ("<user>/<photo id>"); Flickr itself
 //                                  says who took each and under which licence
 //        inat: { taxon?, km? }     iNaturalist: what people saw within km of the pin
-//      Picks from these are "ov:<id>", "fl:<user>/<photo id>" and "inat:<photo id>", and are
-//      always saved as local copies.
+//      Picks from these are "ov:<id>", "fl:<user>/<photo id>" and "inat:<photo id>" (repeat the
+//      "inat" the search used beside the pick), and are always saved as local copies.
 //   3. "look": [placeId, ...] draws the photos those places have now, 72 to a sheet
 //      (seeds/photos/hand/sheets/look*.jpg), framed 3:2 as the app shows them, so a person can
 //      check by eye that each one is the right place. Hotlinked photos can't be seen elsewhere.
@@ -348,17 +348,13 @@ async function inatSearch(p, { taxon, km = 5 }, n = 20) {
   return out.slice(0, n);
 }
 
-async function otherInfo(file) {
+async function otherInfo(file, p, near) {
   if (info.get(file)) return;
   if (file.startsWith('ov:')) return ovInfo(file);
   const id = file.slice(file.indexOf(':') + 1);
-  const ask = async (url) =>
-    (await (await get(url).catch(() => null))?.json().catch(() => null)) || {};
-  if (file.startsWith('inat:')) {
-    const o = (await ask(`${INAT}?photo_id=${id}`)).results?.[0];
-    const ph = o?.photos.find((x) => String(x.id) === id);
-    info.set(file, ph ? inatRow(o, ph) : null);
-  } else info.set(file, await flickrRow(id));
+  // iNaturalist can't be asked for one photo by its id, so look again where it was found.
+  if (file.startsWith('inat:')) await inatSearch(p, near || {});
+  else info.set(file, await flickrRow(id));
 }
 
 const meta = await readJson('data/meta.json');
@@ -415,7 +411,7 @@ for (const [id, pk] of Object.entries(picks)) {
     continue;
   }
   if (other(pk.file)) {
-    await otherInfo(pk.file);
+    await otherInfo(pk.file, p, pk.inat);
     pk.local = true;
   } else await imageInfo([pk.file]);
   const r = info.get(pk.file);

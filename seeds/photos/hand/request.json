@@ -1,156 +1,545 @@
 {
- "candidates": [
-  "meteora-met-hike",
-  "colonia-col-ferrando",
-  "zakopane-zak-termy",
-  "mancora-man-mud",
-  "luang-namtha-lnt-namdee",
-  "labuan-bajo-lab-sylvia",
-  "maldives-mle-biolum",
-  "holbox-hol-murals",
-  "franz-josef-fj-pools",
-  "stratford-ontario-perth-museum",
-  "jeddah-hayy-jameel"
- ],
- "quick": true,
- "handOnly": true,
- "queries": {
-  "meteora-met-hike": [
-   "cat:Ypapanti Monastery (Meteora)",
-   "cat:Ypapanti Monastery, Meteora",
-   "Ypapanti Meteora",
-   "Ypapante monastery Meteora"
-  ],
-  "colonia-col-ferrando": [
-   "cat:Basílica del Santísimo Sacramento (Colonia del Sacramento)",
-   "Basílica del Santísimo Sacramento Colonia",
-   "cat:Museo Portugués (Colonia del Sacramento)",
-   "Museo Portugués Colonia del Sacramento"
-  ],
-  "zakopane-zak-termy": [
-   "cat:Cmentarz Zasłużonych na Pęksowym Brzyzku",
-   "cat:Pęksowy Brzyzek",
-   "Pęksowy Brzyzek Zakopane cemetery"
-  ],
-  "mancora-man-mud": [
-   "cat:Punta Sal",
-   "Punta Sal Tumbes beach",
-   "Punta Sal playa Peru"
-  ],
-  "luang-namtha-lnt-namdee": [
-   "cat:Muang Sing",
-   "cat:Muang Sing District",
-   "Muang Sing market",
-   "Muang Sing Laos"
-  ],
-  "labuan-bajo-lab-sylvia": [
-   "cat:Batu Cermin Cave",
-   "cat:Gua Batu Cermin",
-   "Batu Cermin Labuan Bajo"
-  ],
-  "maldives-mle-biolum": [
-   "whale shark Maldives South Ari",
-   "cat:Rhincodon typus in the Maldives",
-   "whale shark Maldives"
-  ],
-  "holbox-hol-murals": [
-   "cat:Holbox Island",
-   "cat:Holbox",
-   "Holbox calle arena",
-   "Holbox street mural"
-  ],
-  "franz-josef-fj-pools": [
-   "cat:Lake Mapourika",
-   "Lake Mapourika"
-  ],
-  "stratford-ontario-perth-museum": [
-   "cat:Gallery Stratford",
-   "Gallery Stratford Ontario",
-   "cat:Perth County Court House",
-   "Perth County Court House Stratford"
-  ],
-  "jeddah-hayy-jameel": [
-   "cat:Al Tayebat International City",
-   "Tayebat museum Jeddah",
-   "cat:Abdul Raouf Khalil Museum"
-  ]
- },
+ "candidates": [],
  "picks": {
-  "bora-bora-bob-coral": {
-   "file": "inat:644468461",
-   "context": true,
-   "note": "A reef in Bora Bora's lagoon; not verified as the Coral Gardens.",
-   "caption": "Bora Bora's reef"
+  "meteora-met-hike": {
+   "file": "J26 462 Kloster Ypapantís.jpg",
+   "caption": "Ypapanti Monastery in its cave",
+   "alt": "Ypapanti Monastery in its cave"
+  },
+  "colonia-col-ferrando": {
+   "file": "Uruguay - Colonia del Sacramento 05.jpg",
+   "caption": "Basílica del Santísimo Sacramento",
+   "alt": "Basílica del Santísimo Sacramento"
+  },
+  "mancora-man-mud": {
+   "file": "Punta Sal, Peru.jpg",
+   "caption": "The beach at Punta Sal",
+   "alt": "The beach at Punta Sal"
+  },
+  "luang-namtha-lnt-namdee": {
+   "file": "Muang Sing, Laos1.jpg",
+   "caption": "The main street of Muang Sing",
+   "alt": "The main street of Muang Sing"
+  },
+  "labuan-bajo-lab-sylvia": {
+   "file": "Mirror Stone Cave, Flores, Indonesia, 20250827 0928 3845.jpg",
+   "caption": "Batu Cermin, the Mirror Stone Cave",
+   "alt": "Batu Cermin, the Mirror Stone Cave"
+  },
+  "maldives-mle-biolum": {
+   "file": "Whale Shark (15398850071).jpg",
+   "caption": "A whale shark in the Maldives",
+   "alt": "A whale shark in the Maldives"
   },
   "rarotonga-rar-aroa": {
-   "file": "inat:432205932"
+   "file": "inat:432205932",
+   "caption": "Bream at the Aroa Marine Reserve",
+   "alt": "Bream at the Aroa Marine Reserve",
+   "inat": {
+    "km": 0.8
+   }
   },
   "san-pedro-belize-spb-mexicorocks": {
-   "file": "inat:179500204"
+   "file": "inat:179500204",
+   "caption": "A queen angelfish near Mexico Rocks",
+   "alt": "A queen angelfish near Mexico Rocks",
+   "inat": {
+    "km": 1.5
+   }
   },
   "mancora-man-whales": {
-   "file": "inat:220844735"
+   "file": "inat:220844735",
+   "caption": "A humpback whale off Máncora",
+   "alt": "A humpback whale off Máncora",
+   "inat": {
+    "taxon": "Megaptera novaeangliae",
+    "km": 40
+   }
   },
   "holbox-hol-whaleshark": {
-   "file": "inat:263899684"
-  },
-  "key-west-kw-reef": {
-   "file": "fl:snorkelingdives/13966065568",
-   "alt": "The reef at Sand Key, Key West"
+   "file": "inat:263899684",
+   "caption": "A whale shark off Holbox",
+   "alt": "A whale shark off Holbox",
+   "inat": {
+    "taxon": "Rhincodon typus",
+    "km": 50
+   }
   },
   "apollo-bay-apo-koalas": {
-   "file": "inat:108784368"
+   "file": "inat:108784368",
+   "caption": "A wild koala near Apollo Bay",
+   "alt": "A wild koala near Apollo Bay",
+   "inat": {
+    "taxon": "Phascolarctos cinereus",
+    "km": 4
+   }
   },
   "wolfville-irving-gardens": {
    "file": "inat:569728393",
-   "alt": "Canada anemones in Wolfville"
+   "caption": "Canada anemone in the Harriet Irving Botanical Gardens",
+   "alt": "Canada anemone in the Harriet Irving Botanical Gardens",
+   "inat": {
+    "km": 0.2
+   }
+  }
+ },
+ "more": {
+  "london-dishoom-covent-garden": {
+   "flickr": [
+    "wallyg/54462940303",
+    "wallyg/54462939868",
+    "91873384@N04/53586755255",
+    "kake_pugh/5142223119",
+    "shaamilsedani/7274744500",
+    "su-lin/5402022954"
+   ]
   },
-  "antigua-guatemala-ant-coffee": {
-   "file": "fl:elisfanclub/23056996991",
-   "alt": "Coffee growing under shade trees at Finca Filadelfia, Antigua Guatemala"
+  "london-padella-borough-market": {
+   "flickr": [
+    "su-lin/30638959440"
+   ]
   },
-  "kruger-kru-walk": {
-   "file": "fl:21604043@N05/2447520235",
-   "alt": "A ranger on foot in Kruger National Park"
+  "cairo-koshary-abou-tarek": {
+   "flickr": [
+    "vasenka/4676586997",
+    "mrcorum/4607058059",
+    "modenadude/4947153201",
+    "h-bomb/4356577541"
+   ]
   },
-  "maasai-mara-mar-walk": {
-   "file": "fl:makeitkenya/20935639582",
-   "alt": "Walking with a Maasai guide in the Mara North Conservancy"
+  "cairo-naguib-mahfouz-cafe": {
+   "flickr": [
+    "estermeerman/5901323120"
+   ]
   },
-  "mariposa-art": {
-   "file": "fl:kenlund/69154188",
-   "alt": "Mariposa's main street"
+  "istanbul-ciya-sofrasi": {
+   "flickr": [
+    "tobin/4888709019",
+    "contexttravel/4401380875"
+   ]
   },
-  "nara-higashimuki-shopping-arcade": {
-   "file": "fl:shankaronline/49556879602"
+  "naples-l-antica-pizzeria-da-michele": {
+   "flickr": [
+    "62064876@N07/6905982538",
+    "gleap76/7342962646",
+    "tikichris/3991633808",
+    "bexwalton/48224713787",
+    "kanoa/273477376"
+   ]
   },
-  "salento-sal-tejo": {
-   "file": "fl:elisfanclub/6844612339",
-   "alt": "The gunpowder targets in a tejo game in Salento"
+  "bangkok-thipsamai-maha-chai-road": {
+   "flickr": [
+    "dicksonyue/8709948635",
+    "54182020@N07/5021728771"
+   ]
   },
-  "arequipa-alpaca": {
-   "file": "fl:jrthibault/9471746341",
-   "alt": "A weaver at Mundo Alpaca, Arequipa"
+  "hong-kong-tim-ho-wan-sham-shui-po": {
+   "flickr": [
+    "roannev/15755680591",
+    "seeminglee/7885037806",
+    "seeminglee/7884987988",
+    "seeminglee/7885027768"
+   ]
   },
-  "tobermory-lookout-tower": {
-   "file": "fl:daveynin/48455761942",
-   "alt": "The view from the lookout tower, Bruce Peninsula National Park"
+  "seoul-myeongdong-kyoja": {
+   "flickr": [
+    "saucesupreme/6847175027",
+    "bionicgrrl/6892754613",
+    "73479994@N00/52129063329"
+   ]
   },
-  "bwindi-bwi-batwa": {
-   "file": "fl:129936023@N02/21909467180"
+  "osaka-551-horai-namba": {
+   "flickr": [
+    "wallyg/5846585830",
+    "nakashi/46583845994",
+    "wallyg/5846031807",
+    "crumbs/49958996552"
+   ]
   },
-  "lalibela-lalibela-asheton": {
-   "file": "ov:2bcd2a99-ebb1-4185-8480-d62976b28ea7",
-   "alt": "A doorway of Asheton Maryam, Lalibela"
+  "osaka-mizuno": {
+   "flickr": [
+    "jpellgen/53239992838",
+    "jpellgen/53240058989",
+    "jpellgen/53240059844"
+   ]
   },
-  "bocas-del-toro-bdt-surf": {
-   "file": "fl:9508280@N07/41155284544",
-   "alt": "The beach at Paki Point, Isla Colón",
-   "caption": "Surfing at Paki Point"
+  "kyoto-nishiki-warai-nishiki-honten": {
+   "flickr": [
+    "jpellgen/49125322128"
+   ]
   },
-  "colombo-cmb-bawa": {
-   "file": "fl:cerno/6951806333",
-   "alt": "The view from the roof terrace of Geoffrey Bawa's house, Colombo"
+  "hanoi-bun-cha-huong-lien": {
+   "flickr": [
+    "travfotos/27810436538",
+    "26203807@N00/46629988351"
+   ]
+  },
+  "rio-de-janeiro-colombo": {
+   "flickr": [
+    "rafaelpimenta/4373398340",
+    "jan_vogel/473850730",
+    "s1995lc/3981571709"
+   ]
+  },
+  "zanzibar-emerson-spice-tea-house": {
+   "flickr": [
+    "carlitos/49795682717"
+   ]
+  },
+  "dubai-arabian-tea-house-al-fahidi": {
+   "flickr": [
+    "tiigra/49946338823",
+    "arabianteahouse/47741959052"
+   ]
+  },
+  "dubai-ravi-restaurant-satwa": {
+   "flickr": [
+    "petemacleod/3144027897"
+   ]
+  },
+  "milan-luini": {
+   "flickr": [
+    "52744840@N06/5482194115",
+    "gilmoth/7635927838",
+    "perfectmorsel/10852191735",
+    "25455214@N08/5487603578"
+   ]
+  },
+  "barcelona-cal-pep": {
+   "flickr": [
+    "riceyrice/2484282655",
+    "alexias/17008217995",
+    "ricard67/3562729092",
+    "richardgiles/8054800666"
+   ]
+  },
+  "amsterdam-cafe-t-smalle": {
+   "flickr": [
+    "27416923@N06/48592674877",
+    "danburgmurmur/2901201",
+    "iam_sterdam/3454477261"
+   ]
+  },
+  "berlin-curry-36": {
+   "flickr": [
+    "tossmeanote/2423325773",
+    "30668552@N06/27298211429",
+    "auntiep/4109064339",
+    "tommy_is/3351896247",
+    "touncertaintyandbeyond/4927498563",
+    "emamartins/15748608821"
+   ]
+  },
+  "dubrovnik-buza-bar": {
+   "flickr": [
+    "voltrader/18226041673",
+    "voltrader/8098207467",
+    "ehales/21710929700",
+    "chocolatedisco/3854194162",
+    "papaija2008/21671870962",
+    "buzztrips/9365100926"
+   ]
+  },
+  "reykjavik-saegreifinn": {
+   "flickr": [
+    "txikita69/51671532332",
+    "bumbyfoto/5922095426",
+    "bokchoyboy/1323013600",
+    "baobee/3687940133"
+   ]
+  },
+  "amalfi-pasticceria-pansa": {
+   "flickr": [
+    "a-culinary-photo-journal/8106851031",
+    "blackrockphoto/43681974351",
+    "kburgin/17082403917",
+    "foodiebaker/21967976766"
+   ]
+  },
+  "copenhagen-schonnemann": {
+   "flickr": [
+    "virt_/16320453269",
+    "mmm-yoso/30785074537",
+    "39077397@N07/9940618665"
+   ]
+  },
+  "porto-cafe-santiago": {
+   "flickr": [
+    "kaszeta/45770955841"
+   ]
+  },
+  "kyoto-hirobun-nagashi-somen": {
+   "flickr": [
+    "31555532@N06/5469442363",
+    "31555532@N06/5469442809"
+   ]
+  },
+  "amritsar-amritsar-kesar-da-dhaba": {
+   "flickr": [
+    "shankaronline/39089536611",
+    "fotosingh/17012072932",
+    "shankaronline/25067429928"
+   ]
+  },
+  "venice-osteria-la-zucca": {
+   "flickr": [
+    "vt_professor/2585116326",
+    "drlickies/7911666548",
+    "bubbalouie/14320863743"
+   ]
+  },
+  "santorini-metaxi-mas": {
+   "flickr": [
+    "blueyeda73/4148406659"
+   ]
+  },
+  "luxor-sofra-restaurant-and-cafe": {
+   "flickr": [
+    "eliasroviello/31706800778",
+    "eliasroviello/30638102497",
+    "eliasroviello/31706795858",
+    "eliasroviello/44665229615"
+   ]
+  },
+  "luxor-al-sahaby-lane-restaurant": {
+   "flickr": [
+    "eliasroviello/31345686038",
+    "eliasroviello/45222256081",
+    "eliasroviello/30873991337",
+    "eliasroviello/44496968524"
+   ]
+  },
+  "fez-cafe-clock-fez": {
+   "flickr": [
+    "99026116@N04/16032175473"
+   ]
+  },
+  "cape-town-kalky-s": {
+   "flickr": [
+    "cucinacarolina/11745770954",
+    "mallix/4025098051",
+    "pix_elate/2715708671"
+   ]
+  },
+  "nairobi-carnivore": {
+   "flickr": [
+    "dhaug/6490012919",
+    "bucibolebo/4862007309",
+    "25802865@N08/51781599700"
+   ]
+  },
+  "prague-lokal-dlouhaaa": {
+   "flickr": [
+    "23713037@N07/32303689830"
+   ]
+  },
+  "granada-bodegas-castaneda": {
+   "flickr": [
+    "24032245@N06/2684209543",
+    "amanderson/23023793210",
+    "weemerism/15490933836",
+    "landahlauts/2906891658"
+   ]
+  },
+  "granada-bar-los-diamantes": {
+   "flickr": [
+    "jccsvq/11007880403"
+   ]
+  },
+  "san-sebastian-gandarias": {
+   "flickr": [
+    "whatatrip/53757096546",
+    "cathydanhphotography/4694221122"
+   ]
+  },
+  "tel-aviv-abu-hassan": {
+   "flickr": [
+    "carolinebach/4508961780",
+    "orenrosenfeld/29788040211"
+   ]
+  },
+  "seattle-seattle-ivars": {
+   "flickr": [
+    "russelocsan/5186021860",
+    "camknows/15311472547",
+    "poocher7/43094476845"
+   ]
+  },
+  "lake-district-lak-gingerbread": {
+   "flickr": [
+    "httpwwwflickrcomphotosbobrad/52900778650",
+    "offertonhatter/14021530815",
+    "143004305@N07/54872017448",
+    "hilton-t/3479910941"
+   ]
+  },
+  "swakopmund-swa-tug": {
+   "flickr": [
+    "8140177@N08/5254055440",
+    "131256186@N04/33810705356"
+   ]
+  },
+  "las-vegas-lotus-siam": {
+   "flickr": [
+    "muyyum/4339905479",
+    "mmm-yoso/8025468380",
+    "beanspix/2142395323"
+   ]
+  },
+  "fukuoka-ichiran-honten": {
+   "flickr": [
+    "alfred-lin/53604087455"
+   ]
+  },
+  "riyadh-najd-village": {
+   "flickr": [
+    "29903349@N00/51065340716",
+    "martinawaytravelblog/53526829440",
+    "29903349@N00/8453248753",
+    "29903349@N00/14607045920"
+   ]
+  },
+  "kanazawa-mori-mori-sushi-omicho": {
+   "flickr": [
+    "mmm-yoso/40949372121"
+   ]
+  },
+  "kanazawa-hakuichi-gold-leaf-ice-cream": {
+   "flickr": [
+    "sousui/31312182322"
+   ]
+  },
+  "osaka-endo-sushi-osaka-central-market": {
+   "flickr": [
+    "bonequinha_sf/5735539023",
+    "132457446@N07/31044924042",
+    "felixgein/34319382835"
+   ]
+  },
+  "jiufen-jiu-agan": {
+   "flickr": [
+    "jaclynchen/31868763817",
+    "jaclynchen/31869149317"
+   ]
+  },
+  "shanghai-yangs-fry-dumpling-wujiang-road": {
+   "flickr": [
+    "garysoup/349131666"
+   ]
+  },
+  "luang-prabang-tamarind": {
+   "flickr": [
+    "mmm-yoso/8511221125"
+   ]
+  },
+  "luang-prabang-le-banneton": {
+   "flickr": [
+    "canadagood/48505527987",
+    "biron-philippe/7172962656",
+    "la_tete_en_bas/18961123070"
+   ]
+  },
+  "udaipur-udaipur-ambrai": {
+   "flickr": [
+    "parikhphotos/53823739952",
+    "kittell/6221266973"
+   ]
+  },
+  "rishikesh-rishikesh-chotiwala": {
+   "flickr": [
+    "jitendraapi/3512431140",
+    "pankajanand18/5478605446"
+   ]
+  },
+  "victoria-falls-the-boma": {
+   "flickr": [
+    "48398148@N05/4458991375",
+    "briancassidy/2821399040",
+    "9160970@N04/638332231"
+   ]
+  },
+  "zanzibar-lukmaan-restaurant": {
+   "flickr": [
+    "crsland/49791971716",
+    "73931918@N00/2284701316"
+   ]
+  },
+  "hermanus-her-pinot": {
+   "flickr": [
+    "24314126@N05/2308226291"
+   ]
+  },
+  "queenstown-amisfield": {
+   "flickr": [
+    "41217839@N04/3797888028"
+   ]
+  },
+  "kingston-ontario-pan-chancho": {
+   "flickr": [
+    "onasill/50581395682"
+   ]
+  },
+  "charlottetown-gahan": {
+   "flickr": [
+    "time-to-look/36957164063",
+    "andreelau/1520648041"
+   ]
+  },
+  "niagara-on-the-lake-trius": {
+   "flickr": [
+    "127549241@N05/54408355861"
+   ]
+  },
+  "mont-tremblant-la-diable": {
+   "flickr": [
+    "alain_quevillon/6559494633"
+   ]
+  },
+  "nuremberg-nue-altstadthof": {
+   "flickr": [
+    "brostad/8071291326",
+    "brostad/8071297719"
+   ]
+  },
+  "cesky-krumlov-ckr-krcma": {
+   "flickr": [
+    "dgmckelvey/40381707400"
+   ]
+  },
+  "utrecht-utr-ledigerf": {
+   "flickr": [
+    "bartvandijk/6856673504"
+   ]
+  },
+  "dubrovnik-lokanda-peskarija": {
+   "flickr": [
+    "24271543@N03/7365263964",
+    "24271543@N03/7365267402"
+   ]
+  },
+  "arequipa-nueva-palomino": {
+   "flickr": [
+    "interactivista/6370213265"
+   ]
+  },
+  "cali-cli-alameda": {
+   "flickr": [
+    "alveart/8617345439",
+    "christaw/53037921811"
+   ]
+  },
+  "cape-coast-cc-redred": {
+   "flickr": [
+    "fhcommsbureau/14973259559",
+    "fhcommsbureau/15160000085"
+   ]
+  },
+  "uluru-ulu-bushfood": {
+   "flickr": [
+    "aussiewig/14993221102",
+    "aussiewig/14993203842",
+    "subiyurek/2233075338"
+   ]
   }
  }
 }
