@@ -312,7 +312,7 @@ the days.
 - **The ferry** is a leg in `data/moves.json` like any boat, with `cars`: on the Wellington side each boat's
   minutes hold the drive after it, on the other side `ride` is the drive before it. A leg with `van` is
   only taken in a van.
-- **Nights**: each city's council rule with its page. `unsure` = we could not read it (Christchurch, Bay of
+- **Nights**: each city's council rule with its page. `unsure` = we could not read it (Christchurch, Franz Josef, Bay of
   Islands), and the app says so. A campsite is always the sure choice.
 - **Warnings** (`vnWarn`): where vans start and end, Britz and maui's shortest hire, 25 December, a flight
   home before the depot can take the van back. At most one tap each to fix.
