@@ -224,8 +224,11 @@ function enTripCountries() {
         first: i,
         last: i,
         at: new Set(),
+        ship: true,
       };
       x.at.add(i);
+      // Only ever called at by ship: the forms for people who fly in may not be asked of you.
+      x.ship &&= d.day?.cz?.kind === 'port';
       x.last = i;
       out.set(c.country, x);
     }
@@ -404,7 +407,12 @@ function enReadyRows() {
     soon: now.length > 0,
   });
   // Arrival forms: the online ones some countries want before you land.
-  const forms = list.flatMap((x) => enForms(x.e).map((form) => ({ name: x.name, form })));
+  const forms = list.flatMap((x) =>
+    enForms(x.e).map((form) => ({
+      name: x.name,
+      form: x.ship ? { ...form, when: 'Ask your cruise line if you need it' } : form,
+    })),
+  );
   if (forms.length)
     rows.push({
       id: 'forms',

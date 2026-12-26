@@ -868,7 +868,7 @@ function tripCost() {
         own
           ? 'your own hotel amount'
           : x.huts?.cz
-            ? `${nights - x.huts.n} night${nights - x.huts.n === 1 ? '' : 's'} in a hotel · on board, about €${CZ_TIPS} each a night (MSC)`
+            ? `${nights - x.huts.n} night${nights - x.huts.n === 1 ? '' : 's'} in a hotel · on board, about ${czUs() ? `US$${CZ_TIPS_US} each a night (Holland America)` : `€${CZ_TIPS} each a night (MSC)`}`
             : x.huts
               ? `${x.huts.n} nights in huts, dinner and breakfast in · ${nights - x.huts.n} in town`
               : x.dorm

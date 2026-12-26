@@ -279,10 +279,19 @@ route (`ways.cruise`) without the fare, and never in a shared link.
 - **At sea** nothing nearby, no emergency numbers of a city, no hotel lines.
 - **Costs**: no hotel on board, the line's nightly charge (MSC, Mediterranean), half a day's spending in each
   port (our guess), and the fare once typed.
-- **A new port**: add it to `data/ports.json`. A port with no city here takes `like`, a city whose country
-  help is right. Any other port can be typed by name.
-- **Not done**: a cruise that ends in another port than it starts from.
-- **Look again every spring**: port shuttles, minutes, Greece's landing fee, the example week.
+- **A new port**: add it to `data/ports.json`. `go` is the way to a city of ours. A port with no city takes
+  `like`, a city whose country help is right, or `advice`, Canada's page, where we don't have the country;
+  `town` is then the way into the town by the dock and `see` what is there. `how: 'either'` where lines list
+  the port as dock or small boat. Any other port can be typed by name.
+- **`min`** only if it holds at every dock of that port: Skagway and Ketchikan have a far one, so they say
+  "not confirmed".
+- **Glacier days** (`views`) are days at sea with a name, kept as `{ sea: true, p }`.
+- **`weeks`** are real sailings from Barcelona, Vancouver, Seattle and Miami, offered as "Try a real week".
+- **Papers**: Canadians need a passport for a cruise from the US; from Vancouver the US border is in the
+  terminal. A country only called at by ship says "ask your cruise line" for its arrival form.
+- **Not done**: a cruise that ends in another port than it starts from, as many between Vancouver and Seward do.
+- **Look again every spring**: port shuttles, minutes, Greece's landing fee, nightly charges, piers on
+  the lines' own islands, the example weeks.
 
 ## A ski week
 

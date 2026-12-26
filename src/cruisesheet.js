@@ -3,11 +3,11 @@
 // script (TAP_FILES).
 
 // A port by the name on a booking: "Rome (Civitavecchia), Italy", "Palma de Mallorca".
-function czFind(text) {
+function czFind(text, from = COSTS.ports) {
   const t = ` ${plain(text)} `;
   let best = null;
-  for (const [id, p] of Object.entries(COSTS.ports))
-    for (const [i, n] of [p.n, ...(p.a || [])].entries()) {
+  for (const [id, p] of Object.entries(from))
+    for (const [i, n] of [p.n || p.name, ...(p.a || p.alias || [])].entries()) {
       const at = t.includes(` ${plain(n)} `);
       // The port's own name wins over the city it stands in for.
       if (at && (!best || (i ? 0 : 1) > best.own || (!i === !!best.own && n.length > best.len)))
@@ -41,8 +41,10 @@ function czRead(text) {
         if (half) n = (n % 12) + (/p/i.test(half) ? 12 : 0);
         return `${String(n).padStart(2, '0')}:${m || m2 || '00'}`;
       }),
-      sea = CZ_SEA.test(line),
-      p = sea ? '' : czFind(line);
+      // "Cruising Glacier Bay" is a day at sea with something to see.
+      view = czFind(line, COSTS.cruise.views),
+      sea = Boolean(view) || CZ_SEA.test(line),
+      p = sea ? view : czFind(line);
     day ||= czReadDay(line);
     if (!sea && !p) {
       // Hours on the line under the port's name.
@@ -71,7 +73,7 @@ function czRead(text) {
     last = days.at(-1),
     mid = days.slice(1, -1).map((x) =>
       x.sea
-        ? { sea: true }
+        ? { sea: true, p: x.p }
         : {
             ...(x.p ? czNewPort(x.p) : { p: '', n: x.n, go: czCityOf(x.n), back: '' }),
             at: x.times[0] || '',
@@ -113,9 +115,16 @@ function czRowHtml(x, i) {
       ? stDate(tpShift(S.cruise.day, i + 1), { weekday: 'short', day: 'numeric', month: 'short' })
       : `Day ${i + 2}`,
     port = czPort(x.p),
-    known = x.sea ? 'sea' : x.p || 'other',
+    known = x.sea ? x.p || 'sea' : x.p || 'other',
     d = czDay(i + 1);
-  return `<li class="cz-row"><div class="cz-row-top"><b>${esc(date)}</b><button type="button" class="iconbtn" data-action="cz-del" data-n="${i}" aria-label="Remove ${esc(date)}">${icon('close')}</button></div><div class="field"><select data-cz="p" data-n="${i}" id="cz-p-${i}" aria-label="${esc(date)}, where"><option value="sea" ${known === 'sea' ? 'selected' : ''}>At sea</option>${czPorts()
+  return `<li class="cz-row"><div class="cz-row-top"><b>${esc(date)}</b><button type="button" class="iconbtn" data-action="cz-del" data-n="${i}" aria-label="Remove ${esc(date)}">${icon('close')}</button></div><div class="field"><select data-cz="p" data-n="${i}" id="cz-p-${i}" aria-label="${esc(date)}, where"><option value="sea" ${known === 'sea' ? 'selected' : ''}>At sea</option>${Object.entries(
+    COSTS.cruise.views,
+  )
+    .map(
+      ([id, v]) =>
+        `<option value="${id}" ${known === id ? 'selected' : ''}>${esc(v.name)}, from the ship</option>`,
+    )
+    .join('')}${czPorts()
     .map(
       ([id, p]) => `<option value="${id}" ${known === id ? 'selected' : ''}>${esc(p.n)}</option>`,
     )
@@ -136,7 +145,7 @@ function czRowHtml(x, i) {
                 )
                 .join('')}</div>`
             : ''
-        }${d?.kind === 'port' && x.go && x.to ? `<small class="cz-by">${icon('route')}Turn back by ${esc(lvClock(d.by))}${d.known ? '' : ', a guess: ride time not confirmed'}</small>` : ''}`
+        }${d?.kind === 'port' && d.say && x.to ? `<small class="cz-by">${icon('route')}Turn back by ${esc(lvClock(d.by))}${d.known ? '' : ', a guess: ride time not confirmed'}</small>` : ''}`
   }</li>`;
 }
 const czListHtml = () =>
@@ -144,11 +153,11 @@ const czListHtml = () =>
 function czSheetHtml() {
   const z = S.cruise,
     from = [...new Set(S.trip)].filter((id) => C[id]),
-    week = COSTS.cruise.week;
+    week = czWeekOf(z.p);
   return `<div class="cz-sheet"><h2 tabindex="-1">${icon('ship')} Your cruise</h2>${
     z.ports.length
       ? ''
-      : `<p>Copy the day list from your booking. The rest fills itself in.</p><div class="field"><label for="cz-paste">Day list</label><textarea id="cz-paste" rows="4" placeholder="Sat 8 May  Barcelona  17:00&#10;Sun 9 May  Marseille  09:00  19:00&#10;Mon 10 May  At sea"></textarea></div><div class="actions"><button type="button" class="btn" data-action="cz-read">${icon('check')} Fill it in</button>${COSTS.ports[z.p]?.w ? `<button type="button" class="btn light" data-action="cz-week">${icon('ship')} Try a real week</button>` : ''}</div><p class="muted cz-said" role="status">${COSTS.ports[z.p]?.w ? `${esc(week.ship)}, 7 nights in May 2027. Change anything.` : ''}</p>`
+      : `<p>Copy the day list from your booking. The rest fills itself in.</p><div class="field"><label for="cz-paste">Day list</label><textarea id="cz-paste" rows="4" placeholder="Sat 8 May  Barcelona  17:00&#10;Sun 9 May  Marseille  09:00  19:00&#10;Mon 10 May  At sea"></textarea></div><div class="actions"><button type="button" class="btn" data-action="cz-read">${icon('check')} Fill it in</button>${week ? `<button type="button" class="btn light" data-action="cz-week">${icon('ship')} Try a real week</button>` : ''}</div><p class="muted cz-said" role="status">${week ? `${esc(week.ship)}, 7 nights in ${esc(stDate(week.from, { month: 'long', year: 'numeric' }))}. Change anything.` : ''}</p>`
   }<div class="field"><label for="cz-ship">Ship</label><input id="cz-ship" data-cz="ship" maxlength="40" autocomplete="off" value="${esc(z.ship)}"></div><div class="tk-two"><div class="field"><label for="cz-city">Sails from</label><select id="cz-city" data-cz="city">${from.map((id) => `<option value="${id}" ${id === z.city ? 'selected' : ''}>${esc(shortName(C[id]))}</option>`).join('')}</select></div><div class="field"><label for="cz-day">Day</label><input id="cz-day" type="date" data-cz="day" min="${tlToday()}" value="${esc(z.day)}"></div></div><div class="cz-hours">${czClock('board', '', 'Boarding', z.board)}${czClock('sail', '', 'Leaves', z.sail)}${czClock('off', '', 'Back in', z.off)}</div><h3>Each day</h3><div class="cz-list">${czListHtml()}</div><div class="field"><label for="cz-fare">Paid for everyone (${esc(budgetCurrency())})</label><input id="cz-fare" type="number" inputmode="numeric" min="0" data-cz="fare" value="${z.fare || ''}"><small>For your costs. Stays on this phone.</small></div><div class="actions"><button type="button" class="btn" data-action="close-modal">Done</button><button type="button" class="btn text" data-action="cz-off">No cruise</button></div></div>`;
 }
 // The trip made to hold the cruise: a night in port before it, and the day it comes home.
@@ -205,9 +214,10 @@ const czAgain = (focus = 'h2') => {
   at.outerHTML = czSheetHtml();
   $(`.cz-sheet ${focus}`)?.focus({ preventScroll: true });
 };
-// The week in data/ports.json, from the port you leave from.
+// A real week from the port you leave from (data/ports.json).
+const czWeekOf = (p) => COSTS.cruise.weeks[COSTS.ports[p]?.w];
 function czWeek() {
-  const { week } = COSTS.cruise,
+  const week = czWeekOf(S.cruise.p),
     days = week.days.slice(0, -1),
     i = days.findIndex(([p]) => p === S.cruise.p),
     loop = [...days.slice(i), ...days.slice(0, i)],
@@ -216,7 +226,7 @@ function czWeek() {
     ship: week.ship,
     sail: end[2],
     off: end[1] || week.days.at(-1)[1],
-    ports: loop.slice(1).map(([p, at, to]) => (p ? czNewPort(p, at, to) : { sea: true })),
+    ports: loop.slice(1).map(([p, at, to]) => (at ? czNewPort(p, at, to) : { sea: true, p })),
     day: S.cruise.day || tpShift(week.from, i),
   };
 }
@@ -314,8 +324,8 @@ document.addEventListener('change', (e) => {
     x = ports[i];
   if (k === 'p')
     ports[i] =
-      t.value === 'sea'
-        ? { sea: true }
+      t.value === 'sea' || COSTS.cruise.views[t.value]
+        ? { sea: true, p: t.value }
         : t.value === 'other'
           ? { p: '', n: '', go: '', at: x.at, to: x.to, back: x.back }
           : { ...czNewPort(t.value), at: x.at, to: x.to, back: x.back };
