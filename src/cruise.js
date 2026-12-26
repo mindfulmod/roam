@@ -22,6 +22,40 @@ const CZ_BACK = 60, // minutes before sailing everyone has to be on board
   CZ_BOARD = 180, // before sailing, while you have no boarding time
   CZ_FLY = 300, // from the ship getting in to a flight home
   CZ_NEAR = 60; // this close to turning back, it leads over the next sight
+// The cruise: the port and city it sails from, its day, and where it calls (src/cruise.js). `gap` is
+// how many days into the stay it sails, while there are no dates. The fare stays on this phone.
+function cleanCruise(z) {
+  if (z?.on !== true) return { on: false };
+  const time = (t) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(t) ? t : ''),
+    name = (t) => (typeof t === 'string' ? t.trim().slice(0, 40) : ''),
+    slug = (t) => (/^[a-z-]{2,30}$/.test(t) ? t : ''),
+    whole = (n, most) => Math.min(most, Math.max(0, Math.round(Number(n)) || 0));
+  return {
+    on: true,
+    ship: name(z.ship),
+    city: validCity(z.city) ? z.city : '',
+    p: slug(z.p),
+    day: validDate(z.day) ? z.day : '',
+    gap: whole(z.gap ?? 1, 30),
+    board: time(z.board),
+    sail: time(z.sail),
+    off: time(z.off),
+    fare: whole(z.fare, 1e7),
+    ports: (Array.isArray(z.ports) ? z.ports : []).slice(0, 40).map((x) =>
+      x?.sea === true
+        ? { sea: true }
+        : {
+            p: slug(x?.p),
+            n: name(x?.n),
+            go: validCity(x?.go) ? x.go : '',
+            at: time(x?.at),
+            to: time(x?.to),
+            back: time(x?.back),
+          },
+    ),
+  };
+}
+S.cruise = cleanCruise(S.cruise);
 const czOn = () =>
   S.cruise.on && S.trip.includes(S.cruise.city) && S.cruise.ports.length ? S.cruise : null;
 const czPort = (id) => COSTS.ports?.[id] || null;

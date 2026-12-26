@@ -102,20 +102,6 @@ function tkSave(form) {
   tkPouch();
   tkChanged();
 }
-// A train ticket on a travel day also sets that day's "My train", when it has no time yet or still
-// has this ticket's old one.
-function tkTrain(t, was) {
-  const dates = rdDates();
-  if (t.kind !== 'train' || !t.day || !t.at || !dates) return;
-  const d = rdDayList()[tpDays(dates.first, t.day)];
-  const to = d?.to || d?.night;
-  if (!to) return;
-  // An evening ticket where a night ride goes is that ride.
-  if (d.to && t.at >= '17:00') tvNightSet(nightKey(d.city, to), true);
-  const key = tvTimeKey(t.day, d.city, to),
-    now = lvGet(key);
-  if (!now || (was?.day === t.day && now === was.at)) lvSet(key, t.at);
-}
 
 // ---------------------------------------------------------------- where it is
 // A table or a show the guide does not know has no road to it, so no "leave by". Its address, found

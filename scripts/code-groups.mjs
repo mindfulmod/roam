@@ -15,14 +15,7 @@ const need = createRequire(createRequire(import.meta.url).resolve('eslint/packag
 const SHARED = ['updateCounts', 'updateMiniCart', 'pageSettled', 'headerActive', 'tpFirst'];
 // Which script each kind of page draws without, where its drawing starts, and where to stop: at
 // the drawing of other pages, which wait for their own code.
-const TOWN_DRAW = [
-  'renderExplore',
-  'renderCity',
-  'renderMap',
-  'renderTrip',
-  'renderGuide',
-  'renderShared',
-];
+const TOWN_DRAW = ['renderExplore', 'renderCity', 'renderMap', 'renderTrip', 'renderShared'];
 const OWN_DRAW = [
   'renderStory',
   'renderMyStory',
@@ -37,6 +30,7 @@ const OWN_DRAW = [
 ];
 // These wait for the last script and the town's.
 const TAP_DRAW = [
+  'renderGuide',
   'renderBudget',
   'renderChoose',
   'renderBigView',

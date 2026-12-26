@@ -173,6 +173,7 @@ const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those whose own code is in the last script (they use the town's too).
 const TAP_PAGES = [
+  'guide',
   'choose',
   'budget',
   'duel',
@@ -307,6 +308,11 @@ const TAP_OPENS = [
   'qt-find',
   'chg-open', // change the trip
   'cg-open', // the days you are there
+  'sl-open', // sleep well
+  'uv-open', // sun, air, pollen, northern lights
+  'aq-open',
+  'po-open',
+  'ln-open',
   'mu-open', // how you all meet on the first day, and part on the last
 ]
   .map((a) => `[data-action="${a}"]`)
@@ -908,7 +914,8 @@ function cleanState(s) {
   d.work = cleanWork(s.work);
   d.ski = cleanSki(s.ski);
   d.wed = cleanWed(s.wed);
-  d.cruise = cleanCruise(s.cruise);
+  // Checked in full by src/cruise.js, as soon as it is here.
+  d.cruise = cleanCruise(s.cruise) || (s.cruise?.on === true ? s.cruise : { on: false });
   d.hush = cleanHush(s.hush);
   d.back = d.trip.includes(s.back) ? s.back : '';
   d.firm = d.trip.includes(s.firm) ? s.firm : '';
@@ -1060,44 +1067,11 @@ function cleanWed(w) {
     spot: normalStay(w.spot),
   };
 }
-// The cruise: the port and city it sails from, its day, and where it calls (src/cruise.js). `gap` is
-// how many days into the stay it sails, while there are no dates. The fare stays on this phone.
-function cleanCruise(z) {
-  if (z?.on !== true) return { on: false };
-  const time = (t) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(t) ? t : ''),
-    name = (t) => (typeof t === 'string' ? t.trim().slice(0, 40) : ''),
-    slug = (t) => (/^[a-z-]{2,30}$/.test(t) ? t : ''),
-    whole = (n, most) => Math.min(most, Math.max(0, Math.round(Number(n)) || 0));
-  return {
-    on: true,
-    ship: name(z.ship),
-    city: validCity(z.city) ? z.city : '',
-    p: slug(z.p),
-    day: validDate(z.day) ? z.day : '',
-    gap: whole(z.gap ?? 1, 30),
-    board: time(z.board),
-    sail: time(z.sail),
-    off: time(z.off),
-    fare: whole(z.fare, 1e7),
-    ports: (Array.isArray(z.ports) ? z.ports : []).slice(0, 40).map((x) =>
-      x?.sea === true
-        ? { sea: true }
-        : {
-            p: slug(x?.p),
-            n: name(x?.n),
-            go: validCity(x?.go) ? x.go : '',
-            at: time(x?.at),
-            to: time(x?.to),
-            back: time(x?.back),
-          },
-    ),
-  };
-}
 // The trip's cities, and those a ship on it calls at: what a page about the trip needs loaded.
 const tripCities = () => [
   ...S.trip,
-  ...(S.cruise.on ? S.cruise.ports : [])
-    .map((x) => x.go || COSTS.ports?.[x.p]?.c[0] || COSTS.ports?.[x.p]?.like)
+  ...(S.cruise.on && Array.isArray(S.cruise.ports) ? S.cruise.ports : [])
+    .map((x) => x?.go || COSTS.ports?.[x?.p]?.c[0] || COSTS.ports?.[x?.p]?.like)
     .filter(validCity),
 ];
 // The surprise: who it is for and from, whose passport, what goes in the note, and what was saved
