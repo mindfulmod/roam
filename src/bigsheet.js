@@ -21,7 +21,7 @@ function wgRideSay() {
   const n = wgOn() ? wgHeads() : S.people,
     italy = S.trip.some((id) => C[id].country === 'Italy');
   return {
-    '': 'Few taxis work in the countryside at night. Ask the couple first: there is often a bus.',
+    '': 'Taxis can be hard to find in the countryside at night. Ask the couple first: there may be a bus.',
     bus: 'Ask when the last one leaves, and where it stops.',
     taxi: `Book it before you fly, for the way there and back.${wgCars(n)}`,
     own: `One of you drinks nothing.${italy ? ' In Italy new drivers may not have any.' : ''}`,

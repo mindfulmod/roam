@@ -3,7 +3,8 @@
 // Run `npm run build` first; `npm test` does both.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp, drawn } from './helpers.mjs';
+import { chromium, serveDist, openApp, drawn, PHONE } from './helpers.mjs';
+import { fakeBackend } from './fake-backend.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -190,4 +191,69 @@ test('the group has it, a shared link does not', async () => {
   assert.ok(!/Anna|Villa/.test(link));
   assert.deepEqual([junk.day, junk.at, junk.ride, junk.spot], ['', '', '', null]);
   await done(page);
+});
+
+test('friends on other dates: the wedding reaches every phone, and who lands too late is said', async () => {
+  const t0 = Date.now(),
+    fake = fakeBackend({ at: () => Date.parse(NOW) + (Date.now() - t0) }),
+    ids = ['Alex', 'Sam', 'Noor'].map((n) => fake.member(n));
+  for (const id of ids.slice(1)) fake.befriend(ids[0], id);
+  const trip = fake.trip('Italy', '2027-06-17', '2027-06-25', ids),
+    row = { arrives_at: null, leaves_on: null, leaves_at: null, adults: 0, kids: 0 };
+  // Sam brings a partner and lands on the day; Noor is home before it.
+  fake.parties.push(
+    { trip_id: trip, account_id: ids[1], ...row, arrives_on: '2027-06-19', adults: 1 },
+    { trip_id: trip, account_id: ids[2], ...row, arrives_on: null, leaves_on: '2027-06-18' },
+  );
+  const open = async (who, state) => {
+    const page = await openApp(browser, origin, {
+      backend: fake,
+      session: {
+        ...fake.sessionFor(ids[who]),
+        expires_at: Math.floor(Date.parse('2031-01-01') / 1000),
+      },
+      state: { ...state, with: trip },
+      hash: '#/trip',
+      tz: 'America/Toronto',
+      viewport: PHONE,
+    });
+    await page.clock.install({ time: new Date(NOW) });
+    await page.reload();
+    await sync(page);
+    return page;
+  };
+  const sync = async (page) => {
+    await drawn(page);
+    await page.evaluate(async () => {
+      await loadMore();
+      await tsPullTrips();
+      await plPull(S.with);
+      persist();
+      for (let i = 0; i < 60 && tsStore().outbox.length; i++) {
+        tsKick();
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      await plPull(S.with);
+      route();
+    });
+    await drawn(page);
+  };
+  const alex = await open(0, PLAN);
+  assert.ok((await alex.evaluate(() => wgWarn())).some((x) => x.say === 'Sam lands that day'));
+  // Alex, Sam and Sam's partner need the way back.
+  assert.equal(await alex.evaluate(() => wgHeads()), 3);
+  await alex.evaluate(() => {
+    S.wed = { ...S.wed, ride: 'bus' };
+    persist();
+  });
+  await sync(alex);
+  const sam = await open(1, { trip: ['siena'], budget: PLAN.budget });
+  assert.deepEqual(await sam.evaluate(() => [S.wed.on, S.wed.day, S.wed.ride]), [
+    true,
+    '2027-06-19',
+    'bus',
+  ]);
+  assert.match((await sam.evaluate(() => wgWarn()))[0].say, /You land on the day itself/);
+  await done(alex);
+  await done(sam);
 });
