@@ -66,6 +66,8 @@ function chDiff(patch) {
     ]);
   if (gain.length) rows.push(['star', `You catch ${some(gain)}`, '']);
   if (miss.length) rows.push(['calendar', `You miss ${some(miss)}`, '']);
+  // The one date that doesn't move with the others (src/bigday.js).
+  if (chTry(patch, wgOut) && !wgOut()) rows.unshift(['rings', `You miss ${wgName()}`, '']);
   if (off.length)
     rows.push(['pin', `${off.length} place${off.length > 1 ? 's' : ''} won’t fit`, some(off)]);
   if (loose)

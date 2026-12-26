@@ -1,0 +1,209 @@
+/* A wedding on the trip (src/bigday.js, src/bigcard.js): the day as one road, under a string of lamps. */
+.wg-warn {
+  display: grid;
+  gap: 8px;
+  margin: -4px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.wg-warn li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 15px;
+}
+.wg-warn li > span {
+  flex: 1 1 180px;
+}
+.wg-warn .icon,
+.wg-say > .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.wg-day,
+.wg-today {
+  margin: 10px 0 14px;
+}
+.wg-road {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.wg-road::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 15px;
+  border-left: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.wg-road li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 74px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 15px;
+}
+.wg-road i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 46% 52% 48%;
+  background: var(--k-fff-s);
+}
+.wg-road .icon {
+  width: 21px;
+  height: 21px;
+}
+.wg-road time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.wg-road .past {
+  color: var(--muted);
+}
+.wg-road .past .icon {
+  opacity: 0.55;
+}
+.wg-road .open span {
+  color: var(--teal);
+  font-weight: 650;
+}
+.wg-say {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+.wg-say small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.wg-pic {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 14px 10px 16px 9px;
+  background: #f6dfc2;
+}
+.wg-pic.night {
+  background: #262c47;
+}
+.wg-sun {
+  fill: #ee9a45;
+}
+.wg-stars,
+.wg-moon {
+  fill: #f6e7c4;
+}
+.wg-far {
+  fill: #d9c59a;
+}
+.wg-hill {
+  fill: #a9b57c;
+}
+.night .wg-far {
+  fill: #323a5a;
+}
+.night .wg-hill {
+  fill: #424d56;
+}
+.wg-tree {
+  fill: #4f6b4a;
+}
+.night .wg-tree {
+  fill: #1c2638;
+}
+.wg-house {
+  fill: #e8c08f;
+}
+.wg-roof {
+  fill: none;
+  stroke: #b5532f;
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.wg-win {
+  fill: #8a5a3a;
+}
+.lit .wg-win {
+  fill: #f7cf6a;
+}
+.wg-post,
+.wg-string,
+.wg-table,
+.wg-cup,
+.wg-bike,
+.wg-tow {
+  fill: none;
+  stroke: #2a2724;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.night :is(.wg-post, .wg-string, .wg-table, .wg-cup, .wg-bike, .wg-tow) {
+  stroke: #f3e8d6;
+}
+.wg-table {
+  stroke-width: 2.4;
+}
+.wg-lamps {
+  fill: #fff6e2;
+  stroke: #2a2724;
+  stroke-width: 0.8;
+}
+.lit .wg-lamps {
+  fill: #f9cf62;
+  stroke: none;
+  filter: drop-shadow(0 0 3px #f9cf62);
+}
+.wg-arch {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 3;
+}
+.wg-bloom {
+  fill: #dd7a63;
+}
+.wg-lane {
+  fill: none;
+  stroke: #ecdcb8;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.night .wg-lane {
+  stroke: #5b6470;
+}
+.wg-can {
+  fill: #c8501f;
+}
+@media (min-width: 760px) {
+  .wg-today {
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    gap: 0 28px;
+    align-items: start;
+  }
+  .wg-today:not(:has(.wg-pic)) {
+    display: block;
+  }
+  .wg-today .wg-pic {
+    grid-row: span 3;
+  }
+  .wg-today .btn {
+    justify-self: start;
+  }
+}

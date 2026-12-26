@@ -18,7 +18,7 @@ after(async () => {
 const LEFT = '.mv-ghost, .modal-gone, html[data-slide], .toast.gone, .toast.torn';
 const open = async (hash, motion = true) => {
   const page = await openApp(browser, origin, { hash, state, motion });
-  await page.waitForFunction(() => moreDone);
+  await page.waitForFunction(() => moreDone && tapDone);
   // Keeps the name of every piece that moves, however briefly it is there.
   await page.evaluate((left) => {
     window.moved = [];

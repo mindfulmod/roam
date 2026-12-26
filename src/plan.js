@@ -280,6 +280,12 @@ function plSki(k) {
   const { first, none, days } = cleanSki(k);
   return { first, none, days: Object.fromEntries(Object.entries(days).sort()) };
 }
+// The wedding the trip is around (src/bigday.js), without what is only this phone's: that it is on.
+function plWed(w) {
+  const wed = cleanWed({ ...w, on: true });
+  delete wed.on;
+  return wed;
+}
 function plWaysClean(w) {
   if (!w || typeof w !== 'object') return null;
   const list = (v, re) =>
@@ -292,6 +298,7 @@ function plWaysClean(w) {
     ...(wheels.length && { wheels }),
     ...(validCity(w.firm) && { firm: w.firm }),
     ...(w.ski && typeof w.ski === 'object' && { ski: plSki(w.ski) }),
+    ...(w.wed && typeof w.wed === 'object' && { wed: plWed(w.wed) }),
     // Waiting, or called off (src/changed.js).
     ...(/^(hold|off):(\d{4}-\d\d-\d\d)?$/.test(w.hold || '') && { hold: w.hold }),
   };
@@ -308,6 +315,7 @@ const plWaysOfPhone = () =>
       ...S.ski,
       days: Object.fromEntries(Object.entries(S.ski.days).filter(([id]) => S.trip.includes(id))),
     },
+    wed: S.wed.on && S.wed,
     hold: S.hold,
   });
 // Theirs onto this phone, once S.trip is theirs. What is kept for other cities stays.
@@ -319,6 +327,7 @@ function plWaysTake(w) {
   S.wheels = [...S.wheels.filter((id) => !S.trip.includes(id)), ...(w.wheels || [])];
   S.firm = w.firm && S.trip.includes(w.firm) ? w.firm : '';
   S.ski = cleanSki({ ...w.ski, on: Boolean(w.ski) });
+  S.wed = cleanWed({ ...w.wed, on: Boolean(w.wed) });
   S.hold = S.startDate ? '' : w.hold || '';
 }
 const plStartOf = (r) => r.starts || (r.ways?.hold ? '' : S.startDate);

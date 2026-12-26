@@ -288,6 +288,8 @@ const TAP_OPENS = [
   'bz-open', // work hours
   'sw-open', // who skis, which days
   'fw-open', // a day at a theme park
+  'wg-open', // the wedding
+  'wg-fix',
   'gk-open', // what you tell the group
   'chg-open', // change the trip
   'cg-open', // the days you are there
@@ -738,6 +740,8 @@ const defaultState = () => ({
   // Here to ski (src/ski.js): how many ski for the first time, how many don't, and the ski days of a
   // city (day numbers) once changed by hand.
   ski: { on: false, first: 0, none: 0, days: {} },
+  // A wedding on the trip (src/bigday.js): a date that never moves with the trip's.
+  wed: { on: false },
   lodging: {},
   extra: {},
   street: true,
@@ -804,6 +808,7 @@ const PLAN_FIELDS = {
     chair: false,
     work: { on: false, days: {}, pays: [] },
     ski: { on: false, first: 0, none: 0, days: {} },
+    wed: { on: false },
     saveup: defaultSaveup(),
   },
   BY_CITY = ['days', 'stays', 'agreed', 'lodging', 'extra'],
@@ -883,6 +888,7 @@ function cleanState(s) {
   d.chair = s.chair === true;
   d.work = cleanWork(s.work);
   d.ski = cleanSki(s.ski);
+  d.wed = cleanWed(s.wed);
   d.back = d.trip.includes(s.back) ? s.back : '';
   d.firm = d.trip.includes(s.firm) ? s.firm : '';
   d.hold =
@@ -935,6 +941,7 @@ function planEmpty(s) {
     wheels: s.wheels.filter((id) => !s.trip.includes(id)),
     work: { on: false, days: {}, pays: [] },
     ski: { on: false, first: 0, none: 0, days: {} },
+    wed: { on: false },
     saveup: defaultSaveup(),
   };
   for (const k of BY_CITY)
@@ -1005,6 +1012,22 @@ function cleanSki(k) {
             .sort((a, b) => a - b),
         ]),
     ),
+  };
+}
+// The wedding: its name, day and hours, the way back, and where it is.
+function cleanWed(w) {
+  if (w?.on !== true) return { on: false };
+  const time = (t) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(t) ? t : '');
+  return {
+    on: true,
+    name: typeof w.name === 'string' ? w.name.trim().slice(0, 60) : '',
+    day: validDate(w.day) ? w.day : '',
+    at: time(w.at),
+    to: time(w.to),
+    eve: time(w.eve),
+    next: time(w.next),
+    ride: ['bus', 'taxi', 'own', 'sleep'].includes(w.ride) ? w.ride : '',
+    spot: normalStay(w.spot),
   };
 }
 // Only this trip's cities, real places and real times; a place is on one day of its city, but for

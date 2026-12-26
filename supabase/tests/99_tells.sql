@@ -37,6 +37,15 @@ select public.set_trip_route(:'trip', '[{"city":"whistler","days":7}]', current_
 select t.is(public.trip_plan(:'trip') -> 'ways' -> 'ski' -> 'days' -> 'whistler' ->> 3, '6', 'a ski week goes with the route');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"ski":{"first":2,"none":1,"days":{"whistler":["mon"]}}}')$$, :'trip'), 'ski days are numbers');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"ski":{"first":2,"none":1,"days":{},"who":"Jo"}}')$$, :'trip'), '...and nobody is named');
+select public.set_trip_route(:'trip', '[{"city":"siena","days":5}]', current_date + 10,
+  '{"wed":{"name":"Anna and Marco","day":"2027-06-19","at":"16:30","to":"01:00","eve":"","next":"11:30","ride":"taxi","spot":{"label":"Villa","address":"","lat":43.4,"lon":11.4}}}');
+select t.is(public.trip_plan(:'trip') -> 'ways' -> 'wed' ->> 'ride', 'taxi', 'a wedding goes with the route');
+select public.set_trip_route(:'trip', '[{"city":"siena","days":5}]', current_date + 10, '{"wed":{"name":"","day":"","spot":null}}');
+select t.is(public.trip_plan(:'trip') -> 'ways' -> 'wed' ->> 'day', '', '...before its day and place are known');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wed":{"day":"2027-06-19","at":"late"}}')$$, :'trip'), 'its hour is a time');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wed":{"day":"2027-06-19","ride":"horse"}}')$$, :'trip'), 'the ride back is one of four');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wed":{"day":"2027-06-19","spot":{"label":"Villa","lat":"here","lon":11}}}')$$, :'trip'), 'a place is on the map');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wed":{"day":"2027-06-19","guests":["Jo"]}}')$$, :'trip'), '...and nobody else is listed');
 select t.as('maya');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{}')$$, :'trip'), 'a viewer changes nothing');
 select t.refused(format($$select private.set_trip_route_before_ways(%L, '[]', null)$$, :'trip'), '...by no other door');

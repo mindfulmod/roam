@@ -133,6 +133,13 @@ const ICONS = {
   },
   // A chairlift chair on its cable.
   ski: { d: 'M12 6.5V12M5 12v5.5h14V12M5 21.5h14', a: 'M3 8.5 21 3.5' },
+  // A present, its ribbon tied on top.
+  gift: {
+    d: 'M4 9.5h16v3.5H4ZM5.5 13h13v7.5h-13Z',
+    a: 'M12 9.5v11M12 9.5c-1.5-4.5-5.5-5-5.5-2.6 0 1.8 2.6 2.6 5.5 2.6ZM12 9.5c1.5-4.5 5.5-5 5.5-2.6 0 1.8-2.6 2.6-5.5 2.6Z',
+  },
+  // Two rings, one laid over the other.
+  rings: { d: ring(8.8, 14.5, 5.6), a: ring(15.4, 14.5, 5.6) + 'M13.2 5.5h4.4l-2.2 3.2Z' },
   work: { d: 'M3 8h18v12H3Z', a: 'M8.5 8V4.5h7V8', f: ring(12, 14, 1.9) },
   bag: { d: 'M4.5 8h15l-1 12.5h-13Z', a: 'M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8' },
   home: { d: 'M3.5 11.5 12 4l8.5 7.5M5.5 10v10.5h13V10', a: 'M10 20.5V15h4v5.5' },

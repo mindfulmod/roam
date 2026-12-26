@@ -590,6 +590,8 @@ function searchSuggest(query) {
   if (soon) return [soon, ...searchSuggest(C[soon.pic].name).slice(0, 1)];
   const slopes = swAsk(q);
   if (slopes) return slopes;
+  const wed = wgAsk(q);
+  if (wed) return wed;
   const fairs = fwAsk(q);
   if (fairs) return fairs;
   const near = gwAsk(q) || wtSaid(q);
@@ -856,7 +858,13 @@ document.addEventListener('click', (e) => {
     } else if (t.dataset.kind === 'route') withTap(() => routeGo(id.split(','), q));
     else if (t.dataset.kind === 'foodcard') withTap(() => foodOpen(id));
     else if (t.dataset.kind === 'soon') lmGo(id);
-    else if (t.dataset.kind === 'weekend') location.hash = '#/weekend' + id;
+    else if (t.dataset.kind === 'wed') {
+      S.wed = cleanWed({ ...S.wed, on: true });
+      persist();
+      tripTab = 'plan';
+      if (location.hash === '#/trip') renderTrip();
+      else location.hash = '#/trip';
+    } else if (t.dataset.kind === 'weekend') location.hash = '#/weekend' + id;
     else if (t.dataset.kind === 'whereto') location.hash = '#/whereto';
     else if (t.dataset.kind === 'city')
       location.hash = '#/city/' + id + (t.dataset.tab ? '?tab=' + t.dataset.tab : '');

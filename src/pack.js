@@ -321,6 +321,8 @@ function pkList() {
   always.push(...whPackRows());
   // Here for work (src/busy.js).
   always.push(...bzPackRows());
+  // A wedding (src/bigday.js).
+  always.push(...wgPackRows());
   return {
     stops,
     dated: dated.length > 0,
