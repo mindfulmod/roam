@@ -1,5 +1,5 @@
-// Long walks, day by day: the Camino de Santiago, the Kumano Kodo, Shikoku's 88 temples and the Tour
-// du Mont Blanc (#/journey/camino, /kumano, /shikoku, /tmb). Cousins of Hajj and Umrah (src/journey.js), which draws
+// Long walks, day by day: the Camino de Santiago, the Kumano Kodo, Shikoku's 88 temples, the Tour du
+// Mont Blanc and Alta Via 1 (#/journey/camino, /kumano, /shikoku, /tmb, /av1). Cousins of Hajj and Umrah (src/journey.js), which draws
 // their rows and shares its styles, but a walk has stages, not rites:
 //
 //   - Each walk is one file of facts, words and sources (data/camino.json, kumano.json,
@@ -12,18 +12,21 @@
 //   - A walk from hut to hut (`huts`) starts some days into the stay (`gap`), so nobody lands and
 //     sets off. Each night has its own bed, and those nights are not priced as a hotel in town.
 //
-// What you pick and tick is kept on this phone only (tr-camino, tr-kumano, tr-shikoku, tr-tmb).
+// What you pick and tick is kept on this phone only (tr-camino, tr-kumano, tr-shikoku, tr-tmb, tr-av1).
 
 const CMN_CITIES = {
   camino: 'santiago-de-compostela',
   kumano: 'kumano',
   shikoku: 'tokushima',
   tmb: 'chamonix',
+  av1: 'dolomites',
 };
 const CMN_IDS = Object.keys(CMN_CITIES);
 const cmnIds = () => CMN_IDS; // for the last script
 const cmnCity = (id) => C[CMN_CITIES[id]];
 const cmnData = (id) => cmnCity(id)?.walk || null;
+// The town you sleep in before the walk. Where the city here is a whole range, the walk names it.
+const cmnTown = (st) => st.d.base || shortName(C[st.city]);
 
 const cmnMemo = {};
 function cmnAll(id) {
@@ -162,9 +165,10 @@ function cmnHutCost(c, days, people, nights) {
 }
 // The day of the ride back to town, after the last night out: its row in `arrive`.
 const cmnBack = (st) => (st.way.out ? st.d.arrive.find((x) => x.id === 'back-' + st.wayId) : null);
-const cmnUp = (s) => (s.up ? ` · up ${s.up.toLocaleString('en-CA')} m` : '');
+// A number never loses its unit to the next line.
+const cmnUp = (s) => (s.up ? ` · up\u00a0${s.up.toLocaleString('en-CA')}\u00a0m` : '');
 const cmnKm = (n) => `${String(n)} km`;
-const cmnHours = (s) => s.hs || `about ${s.h % 1 ? `${Math.floor(s.h)}½` : s.h} h`;
+const cmnHours = (s) => s.hs || `about ${s.h % 1 ? `${Math.floor(s.h)}½` : s.h}\u00a0h`;
 const cmnTitle = (s) => `${s.a} to ${s.b}`;
 
 // ---------------------------------------------------------------- the trip
@@ -233,7 +237,7 @@ function cmnTodayHtml(date, h) {
     cold = Math.round(((s.high[1] - C[st.city].height) * 6.5) / 1000),
     row = (ico, b, small) =>
       `<a class="rd-line hi-today" href="#/journey/${st.id}?step=${s.id}">${icon(ico)}<span><b>${esc(b)}</b><small>${esc(small)}</small></span></a>`;
-  return `<div class="hi-todaybox">${sleeps ? row('home', bed ? `Tonight: ${bed.n}` : 'No bed picked for tonight', bed ? `${bed.ok ? 'Booked' : cmnNot(bed)}${h < 17 ? ' · be there by 6 pm' : ''}` : h < 12 ? 'Ring a hut before you set off' : 'Ring a hut now') : ''}${h < 17 ? row('route', 'Tired, or a storm coming?', 'Turn back early. See the ways out') : ''}${h < 15 && cold > 4 ? row('thermo', `About ${cold}° colder at the top`, `${s.high[0]}, ${s.high[1].toLocaleString('en-CA')} m`) : ''}${h < 12 && s.mute ? row('phone', 'Often no phone signal today', 'Send your “I’m OK” before you go') : ''}</div>`;
+  return `<div class="hi-todaybox">${sleeps ? row('home', bed ? `Tonight: ${bed.n}` : 'No bed picked for tonight', bed ? `${bed.ok ? 'Booked' : cmnNot(bed)}${h < 17 ? ' · be there by 6 pm' : ''}` : h < 12 ? 'Ring a hut before you set off' : 'Ring a hut now') : ''}${h < 17 ? row('route', 'Tired, or a storm coming?', 'Turn back early. See the ways out') : ''}${h < 15 && cold > 4 ? row('thermo', `About ${cold}° colder at the top`, `${s.high[0]}, ${s.high[1].toLocaleString('en-CA')} m`) : ''}${h < 12 && (s.mute || st.d.patchy) ? row('phone', s.mute ? 'Often no phone signal today' : 'Phone signal comes and goes today', 'Send your “I’m OK” before you go') : ''}</div>`;
 }
 // Where you are, for the message to someone at home (src/safe.js).
 function cmnWhere(date) {
@@ -364,14 +368,12 @@ const cmnReadyRows = () =>
       ico: 'walk',
       title: `${st.d.short}: before you walk`,
       short: !fits
-        ? `${C[st.city].name} needs more days for this walk`
-        : moved
-          ? `${moved} bed${moved > 1 ? 's' : ''} booked for another night`
-          : none && none < nights.length
-            ? `${none} night${none > 1 ? 's' : ''} still without a bed`
-            : first
-              ? `Next: ${first.t}${first.when ? ` · ${first.when}` : ''}`
-              : 'All ticked',
+        ? `${cmnTown(st)} needs more days for this walk`
+        : none && none < nights.length
+          ? `${none} night${none > 1 ? 's' : ''} still without a bed`
+          : first
+            ? `Next: ${first.t}${first.when ? ` · ${first.when}` : ''}`
+            : 'All ticked',
       due: 200,
       warn: !fits || Boolean(late || moved),
       auto: fits && !left.length,

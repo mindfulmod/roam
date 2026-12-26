@@ -315,6 +315,8 @@ function jnDated(list, start) {
     return { ...x, when: `by ${stDate(date, long)}`, late: n < 0 && today < start };
   });
 }
+// Walks for the mountains, not for faith: a search for a pilgrimage leaves them out.
+const JN_HUTS = ['tmb', 'av1'];
 // The doors to them: on their cities' pages, on the pilgrimage feel, and in the search on Explore.
 const JN_DOORS = {
   hajj: ['dome', 'Plan Hajj', 'Booking, days, rites'],
@@ -324,8 +326,9 @@ const JN_DOORS = {
   kumano: ['torii', 'Walk the Kumano Kodo', 'Japan: half a day, or more'],
   shikoku: ['temple', 'Walk Shikoku’s temples', 'Japan: the first 5, 10 or 17'],
   tmb: ['peak', 'Tour du Mont Blanc', 'Hut to hut: 4, 7 or 11 days'],
+  av1: ['towers', 'Alta Via 1', 'Dolomites, hut to hut: 4, 7 or 10 days'],
 };
-const jnDoors = (ids = Object.keys(JN_DOORS).filter((id) => id !== 'tmb')) =>
+const jnDoors = (ids = Object.keys(JN_DOORS).filter((id) => !JN_HUTS.includes(id))) =>
   !ids.length
     ? ''
     : `<nav class="jn-doors" aria-label="Plan a long walk or pilgrimage">${ids
@@ -340,6 +343,7 @@ const JN_NEAR = {
   kumano: ['osaka', 'kyoto', 'koyasan'],
   shikoku: ['naoshima', 'kobe'],
   tmb: ['geneva', 'annecy'],
+  av1: ['venice'],
 };
 // The city is where the journey itself is, not just a train ride from it.
 const jnStartsHere = (c) =>
@@ -359,14 +363,19 @@ function jnSearchHtml(q) {
   if (/\b(kumano|hongu|nachi)\b/i.test(q)) return jnDoors(['kumano']);
   if (/\b(shikoku|henro|ohenro|88 temples?)\b/i.test(q)) return jnDoors(['shikoku']);
   if (/\b(buddh\w*|bodh ?gaya|sarnath|kushinagar|lumbini)\b/i.test(q)) return jnDoors(['buddha']);
+  // Any hut-to-hut walk, or one of them by name.
+  if (/\b(hut[ -]to[ -]hut|hut (hike|trek|walk)|rifugio to rifugio)/i.test(q))
+    return jnDoors(JN_HUTS);
+  if (/\b(tmb|tour (du|de|of|around) (the )?mont|mont blanc (tour|hike|trek|walk))/i.test(q))
+    return jnDoors(['tmb']);
   if (
-    /\b(tmb|tour (du|de|of|around) (the )?mont|mont blanc (tour|hike|trek|walk)|hut[ -]to[ -]hut|hut (hike|trek|walk))/i.test(
-      q,
+    /\b(av ?1|alta via( (no\.? ?)?(1|one))?$|dolomites? (hike|trek|walk|high route))/i.test(
+      q.trim(),
     )
   )
-    return jnDoors(['tmb']);
+    return jnDoors(['av1']);
   const gone = /\b(alta via|haute route|walker.?s haute)\b/i.exec(q);
   if (gone)
-    return `<p class="sg-none">The ${/alta/i.test(gone[1]) ? 'Alta Via' : 'Haute Route'} isn’t here yet. This one is:</p>${jnDoors(['tmb'])}`;
+    return `<p class="sg-none">${/alta/i.test(gone[1]) ? 'Only Alta Via 1 is here so far:' : 'The Haute Route isn’t here yet. These are:'}</p>${/alta/i.test(gone[1]) ? jnDoors(['av1']) : jnDoors(JN_HUTS)}`;
   return /\bpilgrim/i.test(q) ? jnDoors() : '';
 }

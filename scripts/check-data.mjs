@@ -2910,7 +2910,7 @@ if (festOld.length)
 
 // The pilgrim walks (src/walks.js): stages that join up, end where they should and are long enough
 // to count, each with a source.
-for (const walk of ['camino', 'kumano', 'shikoku', 'tmb']) {
+for (const walk of ['camino', 'kumano', 'shikoku', 'tmb', 'av1']) {
   const c = await readJson(`data/${walk}.json`),
     here = new Set((await readJson(`data/cities/${c.city}.json`)).items.map((p) => p.id)),
     ids = new Set(),

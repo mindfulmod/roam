@@ -1,0 +1,827 @@
+{
+  "checked": "2026-12-26",
+  "city": "dolomites",
+  "id": "av1",
+  "tag": "Alta Via 1",
+  "skip": ["dolomites-dolomites-braies"],
+  "name": "Alta Via 1",
+  "short": "Alta Via 1",
+  "the": "Alta Via 1",
+  "lede": "Hut to hut, across the Dolomites",
+  "goal": "Forno di Zoldo",
+  "arriveT": "Getting back",
+  "rest": 2,
+  "minKm": 40,
+  "after": ["venice", "verona"],
+  "rulesIn": 1,
+  "patchy": 1,
+  "base": "Ortisei",
+  "rescue": {
+    "say": "If a rescue in the Veneto mountains is judged needless, a helicopter costs €90 a minute, up to €7,500. Ask for cover for walking up to 2,800 m.",
+    "src": "resc"
+  },
+  "rulesT": "On the trail",
+  "rulesSrc": ["storm", "hutsb", "camp", "camp2", "bianchet", "prov"],
+  "follow": "Follow the red and white marks and the triangle with a 1. Help is 112.",
+  "huts": {
+    "bed": [75, 120],
+    "day": [20, 40],
+    "site": ["Italian Alpine Club: hut booking", "https://www.prenotarifugi.cai.it/en/"],
+    "say": "Dinner, a bunk and breakfast: about €75 to €120 each",
+    "src": ["tissi", "laga", "cai"]
+  },
+  "season": ["2027-06-20", "2027-09-18"],
+  "warn": [
+    {
+      "m": [10, 11, 12, 1, 2, 3, 4, 5],
+      "ico": "snow",
+      "b": "Not the season for this walk.",
+      "t": "Most huts are shut and snow covers the passes. They open from mid-June to mid-September.",
+      "bad": true
+    },
+    {
+      "m": [6],
+      "ico": "snow",
+      "b": "Start after 20 June.",
+      "t": "Rifugio Nuvolau opens then, and snow can still lie on the high passes. Ask the huts first."
+    },
+    {
+      "m": [7, 8],
+      "ico": "storm",
+      "b": "The busiest weeks.",
+      "t": "Beds go first, and storms often build in the afternoon. Start early each day."
+    },
+    {
+      "m": [9],
+      "ico": "home",
+      "b": "Quieter, with shorter days.",
+      "t": "Rifugio Tissi closes after 18 September 2027. Check each hut’s last night."
+    }
+  ],
+  "calm": "Turning back is part of walking in the mountains, not a failure.",
+  "src": {
+    "prov": [
+      "Province of Belluno: official guide",
+      "https://visitdolomitibellunesi.com/imports/documenti-brochures/alta-via-n-1-4513d842-de1b-4e5f-822b-3641ebea8996/documents-1-trn-a7db5f21-84b6-4915-9936-36624761a644-file.pdf"
+    ],
+    "stages": ["Italian Alpine Club: the stages", "https://prenotarifugi.cai.it/en/?p=3769"],
+    "c4": [
+      "Cortina tourist office: day 4",
+      "https://www.dolomiti.org/en/cortina/experiences/trekking/day-4-rifugio-lagazuoi-rifugio-nuvolau/"
+    ],
+    "c5": [
+      "Cortina tourist office: day 5",
+      "https://www.dolomiti.org/en/cortina/experiences/trekking/day-5-rifugio-nuvolau-rifugio-croda-da-lago"
+    ],
+    "c7": [
+      "Cortina tourist office: Coldai to Vazzoler",
+      "https://www.dolomiti.org/en/cortina/experiences/trekking/day-7-palafavera-rifugio-sonino-coldai-rifugio-tissi-rifugio-vazzoler"
+    ],
+    "slide": [
+      "Ampezzo park: Val Travenanzes closed",
+      "https://www.dolomitiparco.com/Ita/Misc/visNews.php?idNews=67"
+    ],
+    "bianchet": [
+      "Dolomiti Bellunesi park: Bianchet road closed",
+      "https://www.dolomitipark.it/la-strada-per-il-rifugio-bianchet-chiusa-per-per-caduta-massi/"
+    ],
+    "split": ["TrailSplits: route and closures", "https://trailsplits.com/trails/alta-via-1"],
+    "split4": [
+      "TrailSplits: Lagazuoi to Nuvolau",
+      "https://trailsplits.com/trails/alta-via-1/stage-4-rifugio-lagazuoi-rifugio-nuvolau"
+    ],
+    "zoldo": [
+      "Alta Via Dolomiti Bellunesi: Zoldo to Pramperet",
+      "https://altaviadolomitibellunesi.it/en/stage/forno-di-zoldo-rif-pramperet/"
+    ],
+    "pram": [
+      "Dolomiti Bellunesi park: Pramperet hut",
+      "https://www.dolomitipark.it/en/visiting-the-park/itineraries/on-foot/selected-itineraries/pramperet-mountain-hut/"
+    ],
+    "pramhut": ["Rifugio Pramperet", "https://www.rifugiosommarivaalpramperet.it/rifugio.asp"],
+    "prags": ["Braies valley: getting to the lake", "https://www.prags.bz/en"],
+    "gard": [
+      "Val Gardena: buses",
+      "https://www.valgardena.it/en/val-gardena/information-services/bus-schedule/"
+    ],
+    "b52": [
+      "Bus 52: Falzarego to Cortina, 2026",
+      "https://dolomitibus.it/files/orari/estivi/Linea52_E26_v1.pdf"
+    ],
+    "b25": ["Bus 25: Zoldo to Belluno, 2026", "https://rifugioaquileia.it/Linea25_E_v2-2026.pdf"],
+    "venice": [
+      "Cortina Express: Cortina to Venice",
+      "https://www.cortinaexpress.it/en/timetable/cortina-treviso-venice-hours-june-19-2026-to-june-9-2027/"
+    ],
+    "cable": ["Lagazuoi cable car", "https://lagazuoi.it/index_en.php"],
+    "lift": [
+      "Rifugio Cinque Torri: chairlift and bus",
+      "https://www.rifugio5torri.it/5-torri.html"
+    ],
+    "biella": ["Rifugio Biella", "https://www.rifugiobiella.it/en/"],
+    "laga": [
+      "Rifugio Lagazuoi: prices",
+      "https://rifugiolagazuoi.com/EN/p2-Overnight-stay-at-Rifugio-Lagazuoi"
+    ],
+    "tissi": ["Rifugio Tissi: 2027 prices", "https://rifugiotissi.com/EN/p40-Rates"],
+    "tissi2": ["Rifugio Tissi: 2027 season", "https://www.rifugiotissi.com/index_en.php"],
+    "coldai": [
+      "Rifugio Coldai: house rules",
+      "https://www.rifugiocoldai.com/EN/p48-Sleeping-at-Rifugio-Coldai"
+    ],
+    "cai": [
+      "Italian Alpine Club: Rifugio Nuvolau",
+      "https://www.prenotarifugi.cai.it/en/detail/?id=5766"
+    ],
+    "hutsb": [
+      "Belluno Dolomites: staying in huts",
+      "https://www.dolomitibelluno.it/en/2026/09/03/staying-in-mountain-huts-belluno-dolomites/"
+    ],
+    "camp": [
+      "South Tyrol nature parks: the rules",
+      "https://nature-parks.province.bz.it/en/code-of-conduct-for-the-nature-parks"
+    ],
+    "camp2": ["Ampezzo park: the rules", "https://dolomitiparco.com/Eng/Misc/regolamenti.php"],
+    "resc": [
+      "Montagna.tv: rescue costs in Italy",
+      "https://www.montagna.tv/223952/sempre-piu-interventi-del-soccorso-alpino-ma-chi-paga/"
+    ],
+    "hiker": [
+      "The Hiking Life: signal and water",
+      "https://www.thehikinglife.com/2020/01/a-quick-dirty-guide-to-italys-alta-via-1/"
+    ],
+    "moon": [
+      "Moon & Honey Travel: day by day",
+      "https://www.moonhoneytravel.com/europe/italy/dolomites/alta-via-1-hike/"
+    ],
+    "storm": [
+      "Zermatt: safe in the mountains",
+      "https://www.matterhorn.ch/en/verhalten-am-berg.html"
+    ]
+  },
+  "alt": {
+    "Lago di Braies": 1494,
+    "Rifugio Biella": 2327,
+    "Rifugio Fanes": 2060,
+    "Rifugio Lagazuoi": 2752,
+    "Rifugio Nuvolau": 2575,
+    "Croda da Lago": 2046,
+    "Passo Staulanza": 1766,
+    "Rifugio Tissi": 2250,
+    "Rifugio Carestiato": 1834,
+    "Rifugio Pramperet": 1857,
+    "Forno di Zoldo": 848
+  },
+  "stages": {
+    "d-biella": {
+      "id": "d-biella",
+      "a": "Lago di Braies",
+      "b": "Rifugio Biella",
+      "km": 6,
+      "up": 900,
+      "down": 60,
+      "h": 3.5,
+      "high": ["Porta sora ’l Forn", 2388],
+      "see": [
+        "The green lake, early, before the crowds",
+        "Rock walls all the way up",
+        "A wide stone plateau at the top"
+      ],
+      "do": [
+        "From Ortisei the lake is most of a morning away: bus 350, trains to Villabassa or Dobbiaco, then bus 442. A night near the lake makes this day easy.",
+        "It climbs from the first hour. Fill your bottles before you start."
+      ],
+      "out": "Go back down the way you came. Bus 442 leaves from the lake.",
+      "bring": ["food"],
+      "q": "Rifugio Biella, Seekofelhütte, Italy",
+      "src": ["prov", "stages", "prags", "gard"],
+      "beds": "biella"
+    },
+    "d-fanes": {
+      "id": "d-fanes",
+      "a": "Rifugio Biella",
+      "b": "Rifugio Fanes",
+      "km": 14,
+      "up": 565,
+      "down": 830,
+      "h": 4.5,
+      "high": ["Rifugio Biella", 2327],
+      "see": [
+        "Meadows at Sennes, with a hut for coffee",
+        "Small lakes on the climb to Fanes",
+        "Marmots, if you are quiet"
+      ],
+      "do": ["A long way down to Pederü, then back up the other side. Lunch is at the bottom."],
+      "out": "Pederü has a road and a summer bus down the valley.",
+      "q": "Rifugio Fanes, Italy",
+      "src": ["prov", "stages"],
+      "beds": "fanes"
+    },
+    "d-lagazuoi": {
+      "id": "d-lagazuoi",
+      "a": "Rifugio Fanes",
+      "b": "Rifugio Lagazuoi",
+      "km": 11,
+      "up": 1070,
+      "down": 375,
+      "h": 5,
+      "high": ["Rifugio Lagazuoi", 2752],
+      "see": [
+        "The lake under Lagazuoi",
+        "Sunset from the highest hut of the walk",
+        "Tunnels from the First World War"
+      ],
+      "do": [
+        "The hardest day so far. Below Forcella del Lago the path is steep and full of loose stones. Go slowly, and not in a storm or on snow."
+      ],
+      "out": "Rifugio Scotoni is a few minutes off the path, before the last climb. From Lagazuoi a cable car goes down to Passo Falzarego.",
+      "bring": ["food"],
+      "q": "Rifugio Lagazuoi, Cortina d’Ampezzo, Italy",
+      "src": ["prov", "stages", "split", "cable"],
+      "beds": "lagazuoi"
+    },
+    "d-nuvolau": {
+      "id": "d-nuvolau",
+      "a": "Rifugio Lagazuoi",
+      "b": "Rifugio Nuvolau",
+      "km": 15,
+      "up": 635,
+      "down": 810,
+      "h": 5.5,
+      "high": ["Rifugio Lagazuoi", 2752],
+      "see": [
+        "The huge south wall of Tofana di Rozes",
+        "The five towers of Cinque Torri",
+        "A hut on a summit, with views all round"
+      ],
+      "do": [
+        "Ask at Lagazuoi if the path is open. A rockfall in October 2026 shut Val Travenanzes and the paths into it. This day crosses the top of that valley, and we could not confirm it is open.",
+        "If it is shut: cable car to Passo Falzarego, bus 52 to Cinque Torri, then up on foot or by chairlift."
+      ],
+      "out": "At Ra Nona you cross the main road, where bus 52 goes to Cortina.",
+      "bring": ["food"],
+      "q": "Rifugio Nuvolau, Cortina d’Ampezzo, Italy",
+      "src": ["prov", "c4", "slide", "split4", "b52"],
+      "beds": "nuvolau"
+    },
+    "d-croda": {
+      "id": "d-croda",
+      "a": "Rifugio Nuvolau",
+      "b": "Croda da Lago",
+      "km": 9,
+      "up": 340,
+      "down": 870,
+      "h": 4,
+      "high": ["Rifugio Nuvolau", 2575],
+      "see": [
+        "Cinque Torri up close, with old trenches",
+        "Woods, after days of rock",
+        "A hut beside a small lake"
+      ],
+      "do": [
+        "Leave by the path to Cinque Torri. The one to Passo Giau has a ladder and fixed cables, and needs climbing gear.",
+        "The distance and climb are our own estimate."
+      ],
+      "out": "The Cinque Torri chairlift goes down to bus 52. Later you cross the Passo Giau road.",
+      "q": "Rifugio Croda da Lago, Cortina d’Ampezzo, Italy",
+      "src": ["prov", "c5", "lift"],
+      "beds": "croda"
+    },
+    "d-staulanza": {
+      "id": "d-staulanza",
+      "a": "Croda da Lago",
+      "b": "Passo Staulanza",
+      "km": 11,
+      "up": 300,
+      "down": 580,
+      "h": 4,
+      "high": ["Forcella Col Duro", 2293],
+      "see": [
+        "Big open meadows under Monte Pelmo",
+        "Cows, and a hut for lunch at Città di Fiume",
+        "Pelmo, like a giant armchair"
+      ],
+      "do": ["An easier day. The distance and climb are our own estimate."],
+      "out": "Before the pass, go back to Croda da Lago. Passo Staulanza is on a road, with few buses.",
+      "q": "Passo Staulanza, Italy",
+      "src": ["prov", "stages"],
+      "beds": "staulanza"
+    },
+    "d-tissi": {
+      "id": "d-tissi",
+      "a": "Passo Staulanza",
+      "b": "Rifugio Tissi",
+      "km": 11,
+      "up": 750,
+      "down": 265,
+      "h": 5,
+      "high": ["Rifugio Tissi", 2250],
+      "see": [
+        "The lake at Coldai",
+        "The wall of Civetta, over 1,000 m high",
+        "Its rock turning pink, from the hut"
+      ],
+      "do": [
+        "Rest at Rifugio Coldai: the best of the day comes after it.",
+        "The distance and climb are our own estimate."
+      ],
+      "out": "From Rifugio Coldai a path goes down to Palafavera, where bus 25 stops.",
+      "bring": ["food"],
+      "q": "Rifugio Tissi, Alleghe, Italy",
+      "src": ["prov", "c7", "stages", "b25"],
+      "beds": "tissi"
+    },
+    "d-carestiato": {
+      "id": "d-carestiato",
+      "a": "Rifugio Tissi",
+      "b": "Rifugio Carestiato",
+      "km": 13,
+      "up": 610,
+      "down": 1030,
+      "h": 6,
+      "high": ["Rifugio Tissi", 2250],
+      "see": [
+        "Under the whole length of Civetta",
+        "Lunch at Rifugio Vazzoler",
+        "A long sunny path to the hut"
+      ],
+      "do": [
+        "Near Col dell’Orso there is a short stretch with a rope to hold. It needs no gear, but take care when it is wet.",
+        "The distance is our own estimate."
+      ],
+      "out": "At Rifugio Vazzoler, a gravel road goes down to Listolade, on the valley road.",
+      "q": "Rifugio Carestiato, Italy",
+      "src": ["prov", "stages", "moon"],
+      "beds": "carestiato"
+    },
+    "d-pramperet": {
+      "id": "d-pramperet",
+      "a": "Rifugio Carestiato",
+      "b": "Rifugio Pramperet",
+      "km": 13,
+      "up": 450,
+      "down": 430,
+      "h": 5,
+      "high": ["Forcella del Moschesin", 1940],
+      "see": ["The last wild valleys", "Coffee at Passo Duran", "A small, quiet hut"],
+      "do": ["Parts of the path may have a drop beside them, but it is well marked."],
+      "out": "Passo Duran is on a road, with huts but no bus. They can call you a taxi.",
+      "bring": ["food"],
+      "q": "Rifugio Sommariva al Pramperet, Italy",
+      "src": ["prov", "stages", "split"],
+      "beds": "pramperet"
+    },
+    "d-forno": {
+      "id": "d-forno",
+      "a": "Rifugio Pramperet",
+      "b": "Forno di Zoldo",
+      "km": 9,
+      "up": 40,
+      "down": 1050,
+      "h": 3,
+      "high": ["Rifugio Pramperet", 1857],
+      "see": [
+        "Down through the woods, beside a stream",
+        "Malga Pramper, an old mountain farm",
+        "A real shower, and gelato"
+      ],
+      "do": [
+        "We end here, not in Belluno. The easy way there was closed for falling rocks on 20 November 2026, for walkers too, with no end date. The other way needs climbing gear.",
+        "The hours are our own estimate."
+      ],
+      "out": "A summer shuttle runs from Malga Pramper on some days. Ask at the hut.",
+      "q": "Forno di Zoldo, Italy",
+      "src": ["zoldo", "pram", "pramhut", "bianchet"],
+      "beds": "forno"
+    }
+  },
+  "beds": {
+    "biella": [
+      {
+        "n": "Rifugio Biella",
+        "m": 2327,
+        "own": 1,
+        "open": ["2027-06-12", "2027-09-25"],
+        "url": "https://www.rifugiobiella.it/en/",
+        "s": "2027 bookings are open"
+      },
+      {
+        "n": "Rifugio Sennes",
+        "m": 2116,
+        "own": 1,
+        "url": "https://www.sennes.com/en/index.php",
+        "s": "Half an hour further on"
+      }
+    ],
+    "fanes": [
+      {
+        "n": "Rifugio Fanes",
+        "m": 2060,
+        "eur": 95,
+        "own": 1,
+        "url": "https://www.rifugiofanes.com/en/booking",
+        "s": "You ask, and the hut answers"
+      },
+      {
+        "n": "Rifugio Lavarella",
+        "m": 2042,
+        "own": 1,
+        "url": "https://lavarella.it/en/book-online",
+        "s": "A few minutes away"
+      }
+    ],
+    "lagazuoi": [
+      {
+        "n": "Rifugio Lagazuoi",
+        "m": 2752,
+        "eur": 120,
+        "own": 1,
+        "url": "https://www.rifugiolagazuoi.com/EN/disponibilita.php",
+        "s": "You pay half to book, and it is never paid back"
+      },
+      {
+        "n": "Rifugio Scotoni",
+        "m": 1985,
+        "own": 1,
+        "url": "https://www.scotoni.it/en/",
+        "s": "Before the last climb, so tomorrow is harder"
+      }
+    ],
+    "nuvolau": [
+      {
+        "n": "Rifugio Nuvolau",
+        "m": 2575,
+        "eur": 73,
+        "own": 1,
+        "open": ["2027-06-20", "2027-09-20"],
+        "url": "https://www.rifugionuvolau.it/language/en/home-inglese/",
+        "s": "On the summit. Bookings open in January 2027"
+      },
+      {
+        "n": "Rifugio Averau",
+        "m": 2413,
+        "own": 1,
+        "url": "https://www.rifugioaverau.it/en/",
+        "s": "Just below the summit"
+      },
+      {
+        "n": "Rifugio Cinque Torri",
+        "m": 2137,
+        "own": 1,
+        "url": "https://www.rifugio5torri.it/5-torri.html",
+        "s": "Lower down, so tomorrow is shorter"
+      }
+    ],
+    "croda": [
+      {
+        "n": "Rifugio Croda da Lago",
+        "m": 2046,
+        "own": 1,
+        "url": "https://www.crodadalago.it/",
+        "s": "By the lake. Opens in June 2027"
+      },
+      {
+        "n": "Rifugio Città di Fiume",
+        "m": 1918,
+        "own": 1,
+        "url": "https://www.rifugiocittadifiume.it/",
+        "s": "2½ hours further on, so tomorrow is short"
+      }
+    ],
+    "staulanza": [
+      {
+        "n": "Rifugio Passo Staulanza",
+        "m": 1783,
+        "eur": 105,
+        "own": 1,
+        "url": "https://www.staulanza.it/index.php?lang=en",
+        "s": "On the pass. Opens 26 May 2027"
+      },
+      {
+        "n": "Rifugio Città di Fiume",
+        "m": 1918,
+        "own": 1,
+        "url": "https://www.rifugiocittadifiume.it/",
+        "s": "1½ hours before the pass"
+      }
+    ],
+    "tissi": [
+      {
+        "n": "Rifugio Tissi",
+        "m": 2250,
+        "eur": 80,
+        "own": 1,
+        "cash": 1,
+        "open": ["2027-06-09", "2027-09-18"],
+        "url": "https://www.rifugiotissi.com/index_en.php",
+        "s": "Facing the wall of Civetta"
+      },
+      {
+        "n": "Rifugio Coldai",
+        "m": 2132,
+        "own": 1,
+        "url": "https://www.rifugiocoldai.com/Booking/index_en.php",
+        "s": "Two hours sooner, and nearer the bus"
+      }
+    ],
+    "carestiato": [
+      {
+        "n": "Rifugio Carestiato",
+        "m": 1834,
+        "own": 1,
+        "url": "https://www.rifugiocarestiato.com/wordpress/en/",
+        "s": "2027 bookings are open"
+      },
+      {
+        "n": "Rifugio Passo Duran",
+        "m": 1601,
+        "own": 1,
+        "url": "https://www.rifugiopassoduran.it/",
+        "s": "Half an hour further on, by the road"
+      }
+    ],
+    "pramperet": [
+      {
+        "n": "Rifugio Pramperet",
+        "m": 1857,
+        "own": 1,
+        "url": "https://www.rifugiosommarivaalpramperet.it/",
+        "s": "The only hut here. Usually open 20 June to 20 September"
+      }
+    ],
+    "forno": [
+      {
+        "n": "Hotel in Forno di Zoldo",
+        "m": 848,
+        "town": 1,
+        "s": "A real bed, where the walk ends"
+      },
+      {
+        "n": "Hotel in Belluno",
+        "m": 389,
+        "town": 1,
+        "s": "On by bus, and nearer the train to Venice"
+      }
+    ]
+  },
+  "ways": {
+    "week": {
+      "name": "A week",
+      "start": "Lago di Braies",
+      "end": "Rifugio Tissi",
+      "note": "The famous views, ending under Civetta.",
+      "stages": [
+        "d-biella",
+        "d-fanes",
+        "d-lagazuoi",
+        "d-nuvolau",
+        "d-croda",
+        "d-staulanza",
+        "d-tissi"
+      ],
+      "km": 77,
+      "out": 1
+    },
+    "half": {
+      "name": "The first half",
+      "start": "Lago di Braies",
+      "end": "Rifugio Nuvolau",
+      "note": "The highest huts, then a chairlift and a bus.",
+      "stages": ["d-biella", "d-fanes", "d-lagazuoi", "d-nuvolau"],
+      "km": 46,
+      "out": 1
+    },
+    "all": {
+      "name": "The long one",
+      "start": "Lago di Braies",
+      "end": "Forno di Zoldo",
+      "note": "On to the quiet south. No climbing gear needed.",
+      "stages": [
+        "d-biella",
+        "d-fanes",
+        "d-lagazuoi",
+        "d-nuvolau",
+        "d-croda",
+        "d-staulanza",
+        "d-tissi",
+        "d-carestiato",
+        "d-pramperet",
+        "d-forno"
+      ],
+      "km": 112,
+      "out": 1
+    }
+  },
+  "kit": {
+    "water": ["drop", "Water, 2 litres: springs are rare", "supermarket"],
+    "rain": ["umbrella", "Rain jacket and a dry bag", "outdoor store"],
+    "warm": ["shirt", "A warm layer and a hat", "outdoor store"],
+    "sun": ["sun", "Sunscreen and sunglasses", "pharmacy"],
+    "food": ["food", "Lunch and snacks", "supermarket"],
+    "map": ["map", "A paper map, or one saved on your phone", "outdoor store"],
+    "boots": ["shoe", "Boots you have worn in", "outdoor store"],
+    "poles": ["sticks", "Walking poles, for loose stones", "outdoor store"],
+    "liner": ["bag", "Sleeping bag liner: the huts ask for one", "outdoor store"],
+    "torch": ["moon", "Head torch", "outdoor store"],
+    "ears": ["quiet", "Earplugs, for the bunk room", "pharmacy"],
+    "feet": ["rash", "Blister plasters and spare socks", "pharmacy"],
+    "cash": ["coin", "Cash: card machines fail up there", "ATM"],
+    "papers": ["passport", "Passport, insurance card, hut bookings", ""],
+    "power": ["plug", "Power bank", "electronics store"],
+    "towel": ["shirt", "Small towel and light hut shoes", "outdoor store"],
+    "trash": ["trash", "A bag for your rubbish", "supermarket"]
+  },
+  "day": ["water", "rain", "warm", "sun"],
+  "pack": [
+    "boots",
+    "rain",
+    "warm",
+    "sun",
+    "poles",
+    "water",
+    "food",
+    "map",
+    "liner",
+    "torch",
+    "ears",
+    "towel",
+    "feet",
+    "cash",
+    "papers",
+    "power",
+    "trash"
+  ],
+  "before": [
+    {
+      "id": "beds",
+      "ico": "home",
+      "t": "Book every bed",
+      "s": "Each hut takes its own bookings",
+      "by": 200,
+      "p": [
+        "Biella, Tissi and Carestiato take 2027 bookings now. Rifugio Nuvolau starts in January 2027. We found no summer 2027 dates for Fanes, Lagazuoi, Averau or Pramperet, so ask them.",
+        "Start with the hut that has fewest beds left, then fit the others round it. Read the refund rules: at Lagazuoi and Tissi you lose the deposit."
+      ],
+      "url": "https://www.rifugiolagazuoi.com/EN/disponibilita.php",
+      "go": "See Lagazuoi’s free beds",
+      "src": ["biella", "laga", "tissi2", "split4"]
+    },
+    {
+      "id": "slide",
+      "ico": "info",
+      "t": "Check two rockfall closures",
+      "s": "Day 4, and the old finish",
+      "by": 14,
+      "p": [
+        "Val Travenanzes, near day 4, has been shut since 4 October 2026. The road from Rifugio Bianchet to the valley, the usual easy finish, has been shut since 20 November 2026. Neither has an end date.",
+        "This plan ends before the second one. For the first, ask Rifugio Lagazuoi."
+      ],
+      "url": "https://www.dolomitiparco.com/",
+      "go": "Ampezzo park news",
+      "src": ["slide", "bianchet"]
+    },
+    {
+      "id": "near",
+      "ico": "home",
+      "t": "Sleep near the lake first",
+      "s": "It is far from Ortisei",
+      "by": 150,
+      "p": [
+        "Villabassa and Dobbiaco have trains, and bus 442 to the lake. Then you can start walking early."
+      ],
+      "src": ["prags", "gard"]
+    },
+    {
+      "id": "lake",
+      "ico": "bus",
+      "t": "A seat on the bus to the lake",
+      "s": "In high summer you must book",
+      "by": 21,
+      "p": [
+        "In 2026, from 1 July to 15 September, bus 442 had to be booked and paid online, and cars were kept out from 9 am to 4 pm without a booking. Rules like these come back in 2027. The details are due in spring."
+      ],
+      "url": "https://www.prags.bz/en",
+      "go": "Braies valley",
+      "src": ["prags"]
+    },
+    {
+      "id": "rescue",
+      "ico": "shield",
+      "t": "Insurance that covers a rescue",
+      "s": "A helicopter can be billed to you",
+      "by": 60,
+      "p": [
+        "In Veneto a call judged needless costs €90 a minute by helicopter, up to €7,500. In South Tyrol, up to €1,000. If you are in trouble, call 112 anyway.",
+        "Ask your insurer about walking up to 2,800 m, and carry its phone number."
+      ],
+      "src": ["resc"]
+    },
+    {
+      "id": "legs",
+      "ico": "walk",
+      "t": "Practise with your full bag",
+      "s": "Two long days in a row",
+      "by": 45,
+      "p": [
+        "Some days climb 900 to 1,000 m, on loose stones. Try hills or stairs with your full bag, in the boots you will wear."
+      ],
+      "src": ["prov"]
+    },
+    {
+      "id": "case",
+      "ico": "key",
+      "t": "Leave your suitcase in Ortisei",
+      "s": "Walk with one small bag",
+      "by": 14,
+      "p": [
+        "Ask your hotel to keep it. The walk ends far away, so if you fly home from Venice, travel with one bag and leave nothing behind."
+      ]
+    },
+    {
+      "id": "cash",
+      "ico": "coin",
+      "t": "Take out euros",
+      "s": "Card machines fail up there",
+      "by": 2,
+      "p": [
+        "The signal comes and goes, so card machines do too. Bring enough for each night, showers and drinks."
+      ],
+      "src": ["hutsb", "tissi2"]
+    },
+    {
+      "id": "tell",
+      "ico": "share",
+      "t": "Send your plan to someone at home",
+      "s": "Signal comes and goes",
+      "by": 1,
+      "p": [
+        "Tell them where you sleep each night, and when you will write again. Most huts have wifi."
+      ],
+      "src": ["hiker"]
+    },
+    {
+      "id": "snow",
+      "ico": "cloud",
+      "t": "Ask about snow and weather",
+      "s": "The day before you walk",
+      "by": 1,
+      "p": ["Ring your first hut. The keepers know which paths are open."]
+    }
+  ],
+  "arrive": [
+    {
+      "id": "back-half",
+      "ico": "bus",
+      "t": "Nuvolau to Cortina",
+      "s": "Down on foot, a chairlift, a bus",
+      "q": "Cortina d’Ampezzo bus station, Italy",
+      "way": ["half"],
+      "p": [
+        "Walk down to the top of the Cinque Torri chairlift. Take it down to the road, then bus 52 to Cortina, about half an hour.",
+        "From Cortina, a bus goes to Venice: book your seat. For Ortisei, go by Corvara and change there."
+      ],
+      "src": ["lift", "b52", "venice", "gard"]
+    },
+    {
+      "id": "back-week",
+      "ico": "bus",
+      "t": "Tissi to Palafavera",
+      "s": "About 3½ hours down, then a bus",
+      "q": "Palafavera, Val di Zoldo, Italy",
+      "way": ["week"],
+      "p": [
+        "Walk back past Rifugio Coldai and down to Palafavera. The hours are our own estimate.",
+        "Bus 25 goes to Longarone, where trains leave towards Venice. In summer 2026 the last bus left at about 6 pm. Ortisei is most of a day away."
+      ],
+      "src": ["b25", "c7"]
+    },
+    {
+      "id": "back-all",
+      "ico": "bus",
+      "t": "Forno di Zoldo to the train",
+      "s": "A bus down the valley",
+      "q": "Longarone-Zoldo station, Italy",
+      "way": ["all"],
+      "p": [
+        "Bus 25 goes to Longarone, and some go on to Belluno. Trains leave from both towards Venice. Ortisei is most of a day away."
+      ],
+      "src": ["b25"]
+    },
+    {
+      "id": "rest",
+      "ico": "cup",
+      "t": "A day for your legs",
+      "s": "Rest, or a spare for bad weather",
+      "q": "Ortisei, Italy",
+      "p": ["Eat something enormous, and put your feet up."]
+    }
+  ],
+  "rules": [
+    "Leave early. Storms often build in the afternoon, so be off the passes and ridges before then.",
+    "Each morning, agree where you would turn back, and ask the hut which paths are open. Thunder means go down, away from ridges, cables and lone trees.",
+    "Stay on the walk as it is here. The ways by Passo Giau from Nuvolau, and over Schiara to Belluno, need climbing gear.",
+    "No bed, no walk: camping is not allowed in the nature parks.",
+    "Be at the hut by 6 pm. Dinner is about 6:30 to 7:30. Boots stay at the door.",
+    "Hurt, with no signal? Shout, whistle or flash a light six times a minute, wait a minute, and repeat."
+  ]
+}

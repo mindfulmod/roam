@@ -1,4 +1,4 @@
-// The pages of the long walks (#/journey/camino, /kumano, /shikoku, /tmb), with the sheet for each day.
+// The pages of the long walks (#/journey/camino, /kumano, /shikoku, /tmb, /av1), with the sheet for each day.
 // What a walk is, and what the trip needs from it, is src/walks.js. Few open them, so they come with
 // the last script (scripts/app-files.mjs).
 
@@ -56,11 +56,14 @@ function cmnRiseHtml(st) {
     marks = S1.map((s, i) => {
       const [a, b] = pts[i * 2 + 2],
         [p, q] = pts[i * 2 + 1],
-        bed = i < nights;
-      return `<g class="hi-dot${bed ? ' up' : ''}">${s.high[1] === top ? `<text x="${f(p)}" y="${f(q - 11)}" text-anchor="middle">${cmnM(top)}</text>` : ''}${bed ? `<path class="cmn-hut" d="M${f(a - 7)} ${f(b)}l7-7 7 7v7h-14z"/>` : `<circle cx="${f(a)}" cy="${f(b)}" r="5"/>`}<text class="hi-name" x="${f(p)}" y="128" text-anchor="middle">${i + 1}</text></g>`;
+        bed = i < nights,
+        // The top may be a hut you walk up to or set off from: its height is written there, once.
+        peak = s.high[1] === top && !(i && S1[i - 1].high[1] === top),
+        [u, v] = alt[s.b] === top ? [a, b] : alt[s.a] === top ? pts[i * 2] : [p, q];
+      return `<g class="hi-dot${bed ? ' up' : ''}">${peak ? `<text x="${f(u)}" y="${f(v - 11)}" text-anchor="middle">${cmnM(top)}</text>` : ''}${bed ? `<path class="cmn-hut" d="M${f(a - 7)} ${f(b)}l7-7 7 7v7h-14z"/>` : `<circle cx="${f(a)}" cy="${f(b)}" r="5"/>`}<text class="hi-name" x="${f(p)}" y="128" text-anchor="middle">${i + 1}</text></g>`;
     }).join(''),
     up = S1.reduce((n, s) => n + s.up, 0);
-  return `<figure class="cmn-rise"><svg class="hi-road" viewBox="0 0 ${W} 134" role="img" aria-label="${esc(`${S1.length} days by height. ${S1.map((s, i) => `Day ${i + 1}: up ${s.up} metres, down ${s.down}`).join('. ')}`)}"><path class="hi-ridge" d="${path} L${W - 14} 112 L14 112Z"/><path class="hi-lane" d="${path}"/><path class="hi-mid" d="${path}"/>${marks}</svg><figcaption>${icon('peak')}<span>${esc(`${cmnM(up)} up in ${S1.length} days. The highest pass is ${S1.find((s) => s.high[1] === top).high[0]}.`)}</span></figcaption></figure>`;
+  return `<figure class="cmn-rise"><svg class="hi-road" viewBox="0 0 ${W} 134" role="img" aria-label="${esc(`${S1.length} days by height. ${S1.map((s, i) => `Day ${i + 1}: up ${s.up} metres, down ${s.down}`).join('. ')}`)}"><path class="hi-ridge" d="${path} L${W - 14} 112 L14 112Z"/><path class="hi-lane" d="${path}"/><path class="hi-mid" d="${path}"/>${marks}</svg><figcaption>${icon('peak')}<span>${esc(`${cmnM(up)} up in ${S1.length} days. The highest point is ${S1.find((s) => s.high[1] === top).high[0]}.`)}</span></figcaption></figure>`;
 }
 // Is this hut shut that night? Only where the hut has said its dates for that year.
 const cmnShut = (h, day) =>
@@ -120,6 +123,7 @@ function cmnSendText(st) {
               .filter(Boolean)
               .join(' and ')}`
       }, so don’t worry if we are quiet.`,
+    st.d.patchy && 'Phone signal comes and goes up there, so don’t worry if we are quiet.',
     'If you need to reach help there: 112.',
   ]
     .filter(Boolean)
@@ -178,7 +182,7 @@ function cmnNotes(st) {
   if (st.on && !cmnFits(st))
     note(
       'info',
-      `<b>Your trip is shorter than this walk.</b> Give ${esc(C[st.city].name)} at least ${st.gap + st.way.stages.length + (cmnBack(st) ? 1 : 0)} days.`,
+      `<b>Your trip is shorter than this walk.</b> Give ${esc(cmnTown(st))} at least ${st.gap + st.way.stages.length + (cmnBack(st) ? 1 : 0)} days.`,
       true,
     );
   if (h && (!st.end || (st.end >= h.opens && st.end <= h.closes)))
@@ -193,7 +197,7 @@ function cmnNotes(st) {
   if (land && st.gap <= land.off)
     note(
       'plane',
-      `<b>You land ${st.gap < land.off ? 'after' : 'on'} your first day of walking.</b> Sleep a night in ${esc(C[st.city].name)} first.`,
+      `<b>You land ${st.gap < land.off ? 'after' : 'on'} your first day of walking.</b> Sleep a night in ${esc(cmnTown(st))} first.`,
       true,
     );
   const day = st.from || (cmnJoins(st) && S.startDate) || '',
@@ -223,7 +227,7 @@ function cmnPlanHtml(st) {
   if (!st.from && !joins)
     return '<p class="jn-calm">Pick your first day above, and this becomes your trip.</p>';
   const after = joins && !S.trip.includes(st.city) && C[S.trip[cmnAfter(st)]].name;
-  return `<button type="button" class="btn" data-action="cmn-plan">${icon('calendar')} ${st.on ? 'Update my trip' : joins ? 'Add it to my trip' : 'Put it on my trip'}</button><small>${esc(after ? `After ${after}: a day to travel, then ${days}` : st.d.huts && !st.on ? `A night in ${C[st.city].name} first, then ${days}` : days)}</small>`;
+  return `<button type="button" class="btn" data-action="cmn-plan">${icon('calendar')} ${st.on ? 'Update my trip' : joins ? 'Add it to my trip' : 'Put it on my trip'}</button><small>${esc(after ? `After ${after}: a day to travel, then ${days}` : st.d.huts && !st.on ? `A night in ${cmnTown(st)} first, then ${days}` : days)}</small>`;
 }
 function renderWalk(id, params, keep = null) {
   headerActive('trip');
