@@ -7,6 +7,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { readFile, readdir } from 'node:fs/promises';
 import { chromium, serveDist, openApp, go, root } from './helpers.mjs';
+import { sizes } from '../scripts/sizes.mjs';
 import { fakeBackend, useBackend } from './fake-backend.mjs';
 
 let browser, server, origin;
@@ -117,20 +118,20 @@ test('the hosted files are squeezed, and the page is not held up by its own down
           names.find((n) => n.startsWith(start)),
         ),
         'utf8',
-      ),
-    kB = (t) => Math.round(zlib.gzipSync(t).length / 1024);
-  const [html, app, late, town, own, tap] = await Promise.all(
-    ['index.html', 'app.', 'late.', 'town.', 'own.', 'tap.'].map(file),
+      );
+  const html = await file('index.html');
+  for (const name of ['app', 'late', 'town', 'city', 'trip', 'act', 'own', 'tap'])
+    assert.ok(!/^\s*\/\/ /m.test(await file(name + '.')), `${name}.js still has its comments`);
+  // What each kind of page waits for on a first visit (scripts/sizes.mjs). Growing past these is a
+  // choice to make on purpose. The build already sends each piece of code as late as it can
+  // (scripts/code-place.mjs), so first see whether a new sheet can wait (TAP_FILES), or its styles
+  // (CSS_FILES), and whether merging main in changes the answer.
+  assert.deepEqual(
+    (await sizes())
+      .filter((x) => !x.fits)
+      .map((x) => `${x.what}: ${x.kB} kB, at most ${x.may} (${x.parts.join(' + ')})`),
+    [],
   );
-  for (const [name, text] of Object.entries({ app, late, town, own, tap }))
-    assert.ok(!/^\s*\/\/ /m.test(text), `${name}.js still has its comments`);
-  // Everything a first visit needs before it shows. Growing past these is a choice to make on
-  // purpose: first see whether the new code or styles can wait (LATE_FILES, CSS_FILES).
-  assert.ok(kB(html) < 60, `index.html is ${kB(html)} kB`);
-  assert.ok(kB(app) < 150, `app.js is ${kB(app)} kB`);
-  // The code a city or a trip waits for, and what Feed and stories wait for (scripts/app-files.mjs).
-  assert.ok(kB(late) + kB(town) < 500, `late.js + town.js are ${kB(late) + kB(town)} kB`);
-  assert.ok(kB(late) + kB(own) < 350, `late.js + own.js are ${kB(late) + kB(own)} kB`);
   const styles = html.indexOf('.topbar'),
     asks = html.indexOf('rel="preload"');
   assert.ok(
@@ -575,6 +576,10 @@ test('each page opens on its own share of the code', async () => {
       'own',
       ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/trip', '#/map/kyoto', '#/journey/hajj'],
     ],
+    // The city page's own code, the trip page's, and what waits for a tap (scripts/code-place.mjs).
+    ['city', ['#/trip', '#/map', '#/guide', '#/feed']],
+    ['trip', ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/map/kyoto', '#/guide', '#/feed']],
+    ['act', ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/trip', '#/map', '#/guide', '#/feed']],
     ['town', ['#/feed', '#/me', '#/story/japan-sample', '#/account']],
     [
       'tap',
@@ -593,7 +598,16 @@ test('each page opens on its own share of the code', async () => {
       );
       assert.equal(
         await page.evaluate(
-          (s) => ({ own: ownDone, tap: tapDone, town: codeDone, leaflet: mapHere() })[s],
+          (s) =>
+            ({
+              own: ownDone,
+              tap: tapDone,
+              town: townDone,
+              city: cityCodeDone,
+              trip: tripCodeDone,
+              act: codeDone,
+              leaflet: mapHere(),
+            })[s],
           script,
         ),
         false,

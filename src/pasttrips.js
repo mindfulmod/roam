@@ -164,7 +164,7 @@ function ptSheet(id) {
 const ptHref = (t) => (t.hand ? `#/calendar/all?trip=${t.hand}` : t.href);
 // On a city you have been to: its stamp, and when.
 function ptCityHtml(id) {
-  if (!codeDone) return '';
+  if (!townDone) return '';
   const l = ptMine()
     .filter((t) => t.cities.includes(id))
     .sort((a, b) => b.from.localeCompare(a.from));

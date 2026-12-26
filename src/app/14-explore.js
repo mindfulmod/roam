@@ -85,7 +85,7 @@ function renderExplore() {
   const tile = storyTile(),
     fresh = homeFresh(),
     // A return visit (homenow.js): the hero follows the trip, one focus card, what is new.
-    back = codeDone && !fresh ? hnHome() : null,
+    back = townDone && !fresh ? hnHome() : null,
     hero = back?.hero || { pic: 'kyoto', h1: 'Where to next?' },
     // The cities and places looked at last (again.js), except on the trip, when Today leads.
     again = back?.ph.k === 'on' ? '' : agRowHtml(back ? hero.pic : '') || '';

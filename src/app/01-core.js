@@ -95,10 +95,14 @@ let moreDone = !DATA.moreFile,
   wordsCame;
 const wordsHere = new Promise((r) => (wordsCame = r));
 if (moreDone) wordsCame();
-// The rest of the code is four scripts (scripts/app-files.mjs): what most pages share, what cities
-// and trips use (codeDone once both are here), your own pages (ownDone), and what only a tap or a
-// few rarer pages need (tapDone).
+// The rest of the code comes as a few scripts (scripts/app-files.mjs): what most pages share
+// (coreDone), what home, cities and trips share (townDone), what only a city or only the trip page is
+// drawn with, and what those use after a tap: with all of them here, codeDone. Then your own
+// pages (ownDone), and sheets only a tap opens and a few rarer pages (tapDone).
 let coreDone = moreDone,
+  townDone = moreDone,
+  cityCodeDone = moreDone,
+  tripCodeDone = moreDone,
   ownDone = moreDone,
   tapDone = moreDone;
 const codeJobs = {};
@@ -126,16 +130,51 @@ const loadCore = () =>
         },
         () => scriptLoad(LATE_FILE, true),
       );
-const loadCode = () =>
-  codeDone
+const loadTown = () =>
+  townDone
     ? Promise.resolve()
     : codeJob(
         'town',
         () => {
-          codeDone = true;
+          townDone = true;
         },
         loadCore,
         () => scriptLoad(TOWN_FILE, true),
+      );
+const loadCityCode = () =>
+  cityCodeDone
+    ? Promise.resolve()
+    : codeJob(
+        'city',
+        () => {
+          cityCodeDone = true;
+        },
+        loadTown,
+        () => scriptLoad(CITY_FILE, true),
+      );
+const loadTripCode = () =>
+  tripCodeDone
+    ? Promise.resolve()
+    : codeJob(
+        'trip',
+        () => {
+          tripCodeDone = true;
+        },
+        loadTown,
+        () => scriptLoad(TRIP_FILE, true),
+      );
+// All of it but your own pages and the last script: what any tap may use.
+const loadCode = () =>
+  codeDone
+    ? Promise.resolve()
+    : codeJob(
+        'code',
+        () => {
+          codeDone = true;
+        },
+        loadCityCode,
+        loadTripCode,
+        () => scriptLoad(ACT_FILE, true),
       );
 const loadOwn = () =>
   ownDone
@@ -206,19 +245,38 @@ const LATE_MAP_PAGES = [
   'note',
   'open',
 ];
+// Drawn with less than all of the town's code (scripts/code-place.mjs reads the same three kinds
+// from the drawing itself). Any other page waits for all of it.
+const TOWN_PAGES = ['', 'map', 'guide', 't'];
+const drawCodeDone = () =>
+  TOWN_PAGES.includes(onPage())
+    ? townDone
+    : onPage() === 'city'
+      ? cityCodeDone
+      : onPage() === 'trip'
+        ? tripCodeDone
+        : codeDone;
+const loadDrawCode = () =>
+  TOWN_PAGES.includes(onPage())
+    ? loadTown()
+    : onPage() === 'city'
+      ? loadCityCode()
+      : onPage() === 'trip'
+        ? loadTripCode()
+        : loadCode();
 const pageCodeDone = () =>
   (mapHere() || LATE_MAP_PAGES.includes(onPage())) &&
   (ownDone || !ownDue()) &&
-  (ownPage() || (codeDone && (tapDone || !TAP_PAGES.includes(onPage()))));
+  (ownPage() || (drawCodeDone() && (tapDone || !TAP_PAGES.includes(onPage()))));
 const loadPageCode = () =>
   Promise.all([
-    ownPage() ? null : loadCode(),
+    ownPage() ? null : loadDrawCode(),
     ownDue() ? loadOwn() : null,
     TAP_PAGES.includes(onPage()) ? loadTap() : null,
     LATE_MAP_PAGES.includes(onPage()) ? null : leafletLoad(),
   ]);
-// On a page of your own a tap may open a place or a trip, so one made in the moment before that code
-// is here waits for it, and then happens. Plain links go at once (the page they open waits for what it needs), and so do
+// A tap may use code no page is drawn with, so one made in the moment before that is here waits
+// for it, and then happens. Plain links go at once (the page they open waits for what it needs), and so do
 // boxes and folds, which the browser works by itself.
 // What your own pages do by themselves (loves, votes, editing a profile) goes at once too.
 const OWN_TAP = /^(soc|story|acct|vw|fc|ed|close)-/;
@@ -317,6 +375,8 @@ window.addEventListener(
 );
 // The rest of the words, once the page someone came for is drawn and nothing more is due for it.
 function loadMoreSoon() {
+  // First what a tap on this page may use: it was drawn before that came.
+  if (townDone && !codeDone) loadCode().catch(() => {});
   if (moreDone || moreJob) return;
   Promise.allSettled(Object.values(cityLoads).map((j) => j.p)).then(() =>
     setTimeout(() => loadMore().catch(() => {}), 300),
@@ -352,7 +412,12 @@ function loadMore() {
     // A page drawn already lets the places go ahead of the rest: they are what its search needs,
     // then the code its links need, then the words.
     // Any page that needs the code sooner asks for it itself (loadCode).
-    const places = loadPlaces(),
+    const places =
+        townDone && !codeDone
+          ? loadCode()
+              .catch(() => {})
+              .then(loadPlaces)
+          : loadPlaces(),
       drawn = lightPage(),
       rest = () => Promise.all([loadCode(), loadOwn(), loadTap()]),
       code = drawn ? places.catch(() => {}).then(rest) : rest(),
@@ -456,7 +521,7 @@ function typedEarly() {
   const due = Object.values(cityLoads).filter((j) => !j.done);
   if (placesDone || !due.length) return;
   Promise.allSettled(due.map((j) => j.p)).then(() => {
-    if (placesDone || !codeDone) return;
+    if (placesDone || !townDone) return;
     searchIndex = null;
     typedAgain();
   });

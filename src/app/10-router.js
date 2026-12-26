@@ -231,7 +231,7 @@ function route() {
     return;
   }
   // A waiting plan comes to the front on its first day (src/aside.js).
-  if (codeDone && !params.get('plan')) asDue();
+  if (townDone && !params.get('plan')) asDue();
   if (parts[0] === 'city') {
     const tab = params.get('tab') || 'places';
     if (tab === 'places' || tab === 'food') {
