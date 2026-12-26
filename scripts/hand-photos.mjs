@@ -20,9 +20,11 @@
 //      "more": { placeId: { ov?, inat?, street? } } looks past Commons, in collections whose licences
 //      allow reuse and changes, and draws only what it finds there:
 //        ov: [query, ...]          Openverse (Flickr, museums)
+//        flickr: [page, ...]       Flickr pages found by hand ("<user>/<photo id>"); Flickr itself
+//                                  says who took each and under which licence
 //        inat: { taxon?, km? }     iNaturalist: what people saw within km of the pin
 //        street: metres            KartaView and Panoramax: street-level photos around the pin
-//      Picks from these are "ov:<id>", "inat:<photo id>", "kv:<photo id>" and "px:<picture id>",
+//      Picks from these are "ov:<id>", "fl:<user>/<photo id>", "inat:<photo id>", "kv:<photo id>" and "px:<picture id>",
 //      and are always saved as local copies.
 //   3. "look": [placeId, ...] draws the photos those places have now, 72 to a sheet
 //      (seeds/photos/hand/sheets/look*.jpg), framed 3:2 as the app shows them, so a person can
@@ -94,8 +96,8 @@ const FREE = /^(CC BY|CC0|Public domain|PD|Attribution)/i;
 const BAD =
   /(map|logo|flag|icon|diagram|coat[_ ]of[_ ]arms|locator|symbol|emblem|signature|chart|graph|banknote|poster|menu|\.svg$|\.gif$|\.tif)/i;
 const info = new Map();
-// Files that are not on Commons carry their source in front ("ov:", "inat:", "kv:", "px:").
-const other = (f) => /^(ov|inat|kv|px):/.test(f);
+// Files that are not on Commons carry their source in front ("ov:", "fl:", "inat:", ...).
+const other = (f) => /^(ov|fl|inat|kv|px):/.test(f);
 async function imageInfo(files) {
   const todo = [...new Set(files.filter((f) => f && !info.has(f) && !other(f)))];
   for (let i = 0; i < todo.length; i += 40) {
@@ -220,7 +222,10 @@ const ovRow = (x) =>
         provider: x.provider === 'flickr' ? 'Flickr' : strip(x.source || x.provider || 'Openverse'),
       }
     : null;
+let ovFull = false;
 async function ovSearch(q, n = 10) {
+  // Over the day's limit: every further question would only be turned away again.
+  if (ovFull) return [];
   const res = await get(
     OV +
       '?' +
@@ -230,7 +235,11 @@ async function ovSearch(q, n = 10) {
         page_size: String(n),
         mature: 'false',
       }),
-  ).catch((e) => (log.push(`Openverse "${q}" failed: ${e.message.slice(0, 160)}`), null));
+  ).catch((e) => {
+    log.push(`Openverse "${q}" failed: ${e.message.slice(0, 160)}`);
+    ovFull = /asks to wait/.test(e.message);
+    return null;
+  });
   const j = await res?.json().catch(() => null);
   const out = [];
   for (const x of j?.results || []) {
@@ -245,6 +254,44 @@ async function ovInfo(file) {
   const res = await get(OV + file.slice(3) + '/').catch(() => null);
   const x = await res?.json().catch(() => null);
   info.set(file, x ? ovRow(x) : null);
+}
+
+// Flickr's oEmbed answer: title, author, licence and the picture, for one photo page.
+const FL_LIC = [
+  [/\/licenses\/by\/([\d.]+)/, 'CC BY'],
+  [/\/licenses\/by-sa\/([\d.]+)/, 'CC BY-SA'],
+  [/\/publicdomain\/zero/, 'CC0'],
+  [/\/publicdomain\/mark|\/commons\/usage|usa\.gov/, 'Public domain'],
+];
+async function flickrRow(page) {
+  const url = `https://www.flickr.com/photos/${page}/`;
+  const res = await get(
+    `https://www.flickr.com/services/oembed/?${new URLSearchParams({ format: 'json', url, maxwidth: '1600', maxheight: '1600' })}`,
+    3,
+  ).catch((e) => (log.push(`Flickr ${page} failed: ${e.message.slice(0, 120)}`), null));
+  const j = await res?.json().catch(() => null);
+  if (!j?.url) return null;
+  const says = String(j.license_url || '');
+  const [re, name] = FL_LIC.find(([x]) => x.test(says)) || [];
+  if (!name) {
+    log.push(`Flickr ${page}: not free (${j.license || says || 'no licence given'})`);
+    return null;
+  }
+  const version = says.match(re)[1];
+  return {
+    file: 'fl:' + page,
+    width: Number(j.width) || 1024,
+    height: Number(j.height) || 768,
+    mime: 'image/jpeg',
+    thumb: j.url,
+    url,
+    author: strip(j.author_name) || 'Flickr contributor',
+    license: version ? `${name} ${version}` : name,
+    licenseUrl: says.replace(/^http:/, 'https:'),
+    desc: strip(j.title),
+    text: String(j.title || ''),
+    provider: 'Flickr',
+  };
 }
 
 // iNaturalist: photos of what lives at a place, each with its own licence and position.
@@ -304,27 +351,42 @@ async function inatSearch(p, { taxon, km = 5 }, n = 20) {
 
 // Street-level photos: KartaView (all CC BY-SA 4.0) and Panoramax (each picture says its licence).
 const SA4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'];
-const KV = 'https://api.openstreetcam.org/2.0/photo/';
-const kvRow = (x) => {
-  const src = x.fileurlProc || x.fileurl || x.fileurlLTh;
-  if (!src) return null;
-  return {
-    file: 'kv:' + x.id,
-    width: Number(x.width) || 1280,
-    height: Number(x.height) || 720,
-    mime: 'image/jpeg',
-    thumb: src,
-    sheet: x.fileurlLTh || x.fileurlTh || src,
-    url: `https://kartaview.org/details/${x.sequence?.id || x.sequenceId}/${x.sequenceIndex}/track-info`,
-    author: strip(x.sequence?.user?.username || x.user?.username) || 'KartaView contributor',
-    license: SA4[0],
-    licenseUrl: SA4[1],
-    desc: `Street photo ${x.shotDate || x.dateAdded || ''}`.trim(),
-    text: '',
-    provider: 'KartaView',
-    at: { lat: Number(x.lat), lon: Number(x.lng) },
-  };
-};
+const KV = 'https://kartaview.org';
+const kvRow = (x) => ({
+  file: `kv:${x.sequence_id}/${x.sequence_index}`,
+  width: 1280,
+  height: 720,
+  mime: 'image/jpeg',
+  thumb: `${KV}/${x.name}`.replace(
+    /^https:\/\/kartaview\.org\/storage(\d+)\//,
+    'https://storage$1.openstreetcam.org/',
+  ),
+  url: `${KV}/details/${x.sequence_id}/${x.sequence_index}`,
+  author: strip(x.username) || 'KartaView contributor',
+  license: SA4[0],
+  licenseUrl: SA4[1],
+  desc: `Street photo ${x.shot_date || x.date_added || ''}`.trim(),
+  text: '',
+  provider: 'KartaView',
+  at: { lat: Number(x.lat), lon: Number(x.lng) },
+});
+async function kvAround(p, metres) {
+  const d = metres / 111000;
+  const dx = d / Math.cos((p.lat * Math.PI) / 180);
+  const res = await fetch(`${KV}/1.0/list/nearby-photos/`, {
+    method: 'POST',
+    headers: { 'User-Agent': UA },
+    body: new URLSearchParams({
+      ipp: '500',
+      page: '1',
+      bbTopLeft: `${p.lat + d},${p.lon - dx}`,
+      bbBottomRight: `${p.lat - d},${p.lon + dx}`,
+    }),
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  return ((await res.json()).currentPageItems || []).map(kvRow);
+}
 const PX = 'https://api.panoramax.xyz/api/search';
 const pxRow = (x) => {
   const says = String(x.properties?.license || '');
@@ -364,18 +426,8 @@ async function streetSearch(p, metres) {
     );
     return rows((await res?.json().catch(() => null)) || {});
   };
-  const kv = await asked(
-    'KartaView',
-    KV +
-      '?' +
-      new URLSearchParams({
-        lat: String(p.lat),
-        lng: String(p.lon),
-        radius: String(metres),
-        itemsPerPage: '100',
-        join: 'user',
-      }),
-    (j) => (j.result?.data || []).map(kvRow),
+  const kv = await kvAround(p, metres).catch(
+    (e) => (log.push(`KartaView ${p.id} failed: ${e.message} ${e.cause?.code || ''}`), []),
   );
   const d = metres / 111000;
   const dx = d / Math.cos((p.lat * Math.PI) / 180);
@@ -397,7 +449,7 @@ async function streetSearch(p, metres) {
   };
   return [...spread(kv, 20), ...spread(px, 20)].map((r) => (info.set(r.file, r), r.file));
 }
-async function otherInfo(file) {
+async function otherInfo(file, p) {
   if (info.get(file)) return;
   if (file.startsWith('ov:')) return ovInfo(file);
   const id = file.slice(file.indexOf(':') + 1);
@@ -407,9 +459,11 @@ async function otherInfo(file) {
     const o = (await ask(`${INAT}?photo_id=${id}`)).results?.[0];
     const ph = o?.photos.find((x) => String(x.id) === id);
     info.set(file, ph ? inatRow(o, ph) : null);
+  } else if (file.startsWith('fl:')) {
+    info.set(file, await flickrRow(id));
   } else if (file.startsWith('kv:')) {
-    const x = (await ask(`${KV}${id}?join=user`)).result?.data;
-    info.set(file, x ? kvRow(x) : null);
+    // Asked by place, not by id: the photos around the pin hold it.
+    for (const r of await kvAround(p, 300).catch(() => [])) info.set(r.file, r);
   } else {
     const x = (await ask(`${PX}?ids=${id}`)).features?.[0];
     info.set(file, x ? pxRow(x) : null);
@@ -466,7 +520,7 @@ for (const [id, pk] of Object.entries(picks)) {
     continue;
   }
   if (other(pk.file)) {
-    await otherInfo(pk.file);
+    await otherInfo(pk.file, p);
     pk.local = true;
   } else await imageInfo([pk.file]);
   const r = info.get(pk.file);
@@ -681,6 +735,11 @@ for (const [id, ask] of Object.entries(request.more || {})) {
   }
   const found = [];
   for (const q of ask.ov || []) found.push(...(await ovSearch(q, 20)));
+  for (const page of ask.flickr || []) {
+    const r = await flickrRow(page);
+    if (r) (info.set(r.file, r), found.push(r.file));
+    await sleep(500);
+  }
   if (ask.inat) found.push(...(await inatSearch(p, ask.inat)));
   if (ask.street) found.push(...(await streetSearch(p, ask.street)));
   const free = [...new Set(found)].filter((f) => usable(info.get(f)));
@@ -690,10 +749,12 @@ for (const [id, ask] of Object.entries(request.more || {})) {
 if (Object.keys(cands).length) {
   await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
   const out = {};
+  const away = (f, p) =>
+    info.get(f).at && p.lat ? `${kmApart(p, info.get(f).at).toFixed(1)} km from the pin` : '';
   for (const [id, fs] of Object.entries(cands))
     out[id] = fs.map((f) =>
       other(f)
-        ? `${f} | ${info.get(f).desc} | ${info.get(f).license} | ${info.get(f).author} | ${info.get(f).url}`
+        ? `${f} | ${info.get(f).desc} | ${info.get(f).license} | ${info.get(f).author} | ${away(f, places.get(id))} | ${info.get(f).url}`
         : f,
     );
   await writeJson('seeds/photos/hand/candidates.json', out);
