@@ -1,12 +1,6 @@
 /* Medicines across borders (src/meds.js). Picture tiles to pick what you bring, then a rubber
    stamp per country (the passport-ticket look of the other trip cards): Fine is a soft fill,
    Bring a note and Permit first are inked outlines, Leave home is the one full orange stamp. */
-.md-picks {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-  gap: 8px;
-  margin: 0 0 6px;
-}
 button.md-pick {
   position: relative;
   display: flex;
@@ -41,40 +35,11 @@ button.md-pick {
   font-size: 13px;
   color: var(--muted);
 }
-.md-tick {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid var(--line);
-  border-radius: 6px;
-}
-.md-tick .icon {
-  width: 13px;
-  height: 13px;
-  opacity: 0;
-}
 button.md-pick[aria-pressed='true'] {
   border-style: solid;
   border-color: var(--teal);
   border-image: var(--edge-hot);
   background: color-mix(in srgb, var(--teal-fill) 9%, var(--card));
-}
-.md-pick[aria-pressed='true'] .md-tick {
-  border-color: var(--teal-fill);
-  background: var(--teal-fill);
-  color: #fff;
-}
-.md-pick[aria-pressed='true'] .md-tick .icon {
-  opacity: 1;
-}
-.md-fine {
-  margin: 0 0 14px;
-  font-size: 13px;
-  color: var(--muted);
 }
 
 /* Each pick: its name, then one stamped line a country. */
@@ -91,10 +56,6 @@ button.md-pick[aria-pressed='true'] {
   border-image: var(--edge-plate);
   border-radius: var(--r-plate);
   background: var(--card);
-}
-.md-kind.md-l4 {
-  border-color: color-mix(in srgb, var(--teal) 55%, var(--line));
-  border-image: var(--edge-hot);
 }
 .md-kind-h {
   display: flex;
@@ -150,19 +111,6 @@ button.md-pick[aria-pressed='true'] {
   width: 14px;
   height: 14px;
 }
-.md-stamp.md-l1 {
-  border-color: transparent;
-  background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
-}
-.md-stamp.md-l3 {
-  color: var(--teal);
-  border-style: dashed;
-}
-.md-stamp.md-l4 {
-  border-color: var(--teal-fill);
-  background: var(--teal-fill);
-  color: #fff;
-}
 .md-apply {
   display: flex;
   gap: 6px;
@@ -199,68 +147,6 @@ button.md-pick[aria-pressed='true'] {
 }
 .md-kinds.mini .md-kind {
   padding: 8px 10px;
-}
-
-/* Pill times: the home clock, an arrow, the clock there. */
-.md-fold {
-  margin-top: 12px;
-}
-.md-time-in {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-  align-items: center;
-  margin: 8px 0;
-  font-size: 15px;
-}
-.md-time-in .icon {
-  width: 20px;
-  height: 20px;
-  color: var(--teal);
-}
-.md-time-in input {
-  min-height: 44px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-image: var(--edge-field);
-  border-radius: var(--r-plate);
-  background: var(--card);
-  color: inherit;
-  font: inherit;
-}
-.md-times {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-.md-times li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-.md-times li > .icon {
-  width: 18px;
-  height: 18px;
-  color: var(--teal);
-}
-.md-clock {
-  display: grid;
-  min-width: 84px;
-  padding: 6px 10px;
-  border: 1px dashed var(--line);
-  border-image: var(--edge-stub);
-  border-radius: var(--r-plate);
-}
-.md-clock small {
-  font-size: 13px;
-  color: var(--muted);
-}
-.md-clock b {
-  font-size: 20px;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Today: the same one-line row as a ride. */

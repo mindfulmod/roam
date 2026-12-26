@@ -244,6 +244,23 @@ changes which ways in and rides are used, not how full a day is.
   (`wrongThing`), and `"recheck": true` in `seeds/access/request.json` reads every kept record again.
   Anything left goes in `fix` as `null`.
 
+## A wedding
+
+A trip around one fixed day (`S.wed`, `src/bigday.js`; the group's, as `ways.wed`). Search "siena wedding
+june 19 for 4" or "wedding in Tuscany", or add it in Trip settings.
+
+- **Its date never moves with the trip.** What no longer fits is said over the days (`wgWarn`), at most
+  two at a time, with one tap to put it right: outside the trip, on a travel day, more than 70 km from
+  where you sleep, landing the day before, a friend who lands too late.
+- **The days follow** (`wgFit`, in `feHours`): a calm morning until it is time to get ready, a free
+  evening before when there is a dinner, and a start at 11 the day after, or later after a brunch.
+- **Next up** says when to leave (there 30 minutes early), then "Until 1 am, then your driver", then the
+  way back, also after midnight when the date has changed (`wgNow`). No start time known: 4 pm is
+  assumed, and the card says "we think".
+- **The ride back** is the one thing that keeps asking: in the day, Ready to go, and the evening before.
+- Customs are written for Italy only, each with its page. Elsewhere the sheet says to ask the couple.
+- It never enters a shared link.
+
 ## A ski week
 
 For friends of different levels in a town with lifts (`src/ski.js`, `src/skisheet.js`, `data/ski.json`;

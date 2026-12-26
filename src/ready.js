@@ -298,6 +298,9 @@ function rdItems() {
     );
   }
   // Lift passes, lessons and skis, by when they cost least (src/ski.js).
+  // A wedding: where it is, the ride back (src/bigday.js).
+  const wed = wgReadyRow();
+  if (wed) rows.push(wed);
   const slopes = swReadyRow();
   if (slopes) rows.push(slopes);
   // What the parks on the trip charge, or that they are free on its dates (src/roads.js).
@@ -619,11 +622,13 @@ function rdTodayHtml(dates) {
       ? `${d.leg.mode.split(',')[0]} to ${d.night.name}`
       : d.day?.rite
         ? d.day.rite
-        : d.items.length
-          ? areas.slice(0, 2).join(' & ') || c.name
-          : d.back
-            ? 'Going home'
-            : feTitle(d.day?.edge) || 'A free day';
+        : d.day?.edge?.wed === 'day'
+          ? wgName()
+          : d.items.length
+            ? areas.slice(0, 2).join(' & ') || c.name
+            : d.back
+              ? 'Going home'
+              : feTitle(d.day?.edge) || 'A free day';
   // A travel day: the road from check-out to check-in, seats and bags (src/moveday.js).
   const stops = d.to
     ? tvShow(c, d.to)
@@ -751,6 +756,9 @@ function rdMoment(here, d, i, date, arriving, since = i) {
   // A day at a theme park, and the evening before it (src/parks.js).
   if (fair) now.unshift(fwTodayHtml(d, date));
   if (eve) put(true, 'fair', 'Tomorrow', fwEveHtml(rdDayList()[i + 1], tpShift(date, 1)));
+  // A wedding today, tomorrow or last night (src/bigcard.js).
+  const wed = wgTodayHtml(here, date);
+  if (wed) now.unshift(wed);
   // On safari: the shape of the day, and the guard after dark (src/safari.js).
   if (!travel) put(true, 'paw', 'Safari', srTodayHtml(here));
   // A trick to know at one of today's stops, before setting off (src/traps.js).
