@@ -290,7 +290,10 @@ const CZ_WORDS = / (?:cruises?|cruise ships?)(?= )/g,
   CZ_LINES =
     / (?:msc|royal caribbean|norwegian|ncl|celebrity|princess|carnival|costa|holland america|disney|cunard|virgin voyages)(?= )/g,
   CZ_SEAS = [
-    [/ (?:caribbean|bahamas|bermuda|mexico) /, ['miami', 'fort-lauderdale', 'san-juan']],
+    [
+      / (?:western |eastern |southern |the )?(?:caribbean|bahamas|bermuda|mexico) /,
+      ['miami', 'orlando', 'san-juan'],
+    ],
     [/ alaskan? /, ['vancouver', 'seattle']],
     [/ (?:greek islands?|greece|aegean) /, ['athens']],
     [/ (?:norway|norwegian fjords|fjords?|baltic|scandinavia) /, ['copenhagen', 'stockholm']],
@@ -302,31 +305,59 @@ function czAsk(q) {
   // "For 2" with nothing else said is still two.
   const people = t.match(/ for (\d)(?= )/)?.[1],
     bare = / \d.* for \d | for \d.* \d/.test(t) ? t : t.replace(/ for \d(?= )/, ' '),
-    rest = bare.replace(CZ_LINES, ' ').replace(CZ_WORDS, ' ').replace(/ +/g, ' '),
+    all = bare.replace(CZ_LINES, ' ').replace(CZ_WORDS, ' ').replace(/ +/g, ' '),
+    // "From Fort Lauderdale": a port by its own name, and the city its days are spent in.
+    port = Object.entries(COSTS.ports).find(
+      ([, p]) =>
+        p.c.length &&
+        all.includes(` from ${plain(p.n)} `) &&
+        plain(p.n) !== plain(shortName(C[p.c[0]])),
+    ),
+    said = port
+      ? all.replace(` ${plain(port[1].n)} `, ` ${plain(shortName(C[port[1].c[0]]))} `)
+      : all,
+    sea = CZ_SEAS.find(([re]) => re.test(said)),
+    // "Caribbean cruise from Miami": the sea is only where to, once a city is named.
+    past = sea ? said.replace(sea[0], ' ') : said,
+    FROM = / (?:from|out of|leaving) /,
+    // A week, unless a length was said.
+    long = (x) => (/ (?:day|night|week)s? /.test(t) ? Math.max(3, Number(x.get('d')) || 8) : 8),
+    seaOnly = sea && !(FROM.test(past) || lmAsk(past.trim())),
+    rest = seaOnly ? said : past,
     row = (id, x = {}) => ({
       kind: 'soon',
       id: String(
         new URLSearchParams({
           c: id,
           d: x.d || 8,
-          z: 1,
+          z: port?.[0] || 1,
           ...(x.on && { on: x.on }),
           ...(x.p && { p: x.p }),
         }),
       ),
       pic: id,
-      label: `A cruise from ${shortName(C[id])}${x.on ? `, ${psDay(x.on)}` : ''}`,
+      label: `A cruise from ${port?.[1].n || shortName(C[id])}${x.on ? `, ${psDay(x.on)}` : ''}`,
       sub: 'Days planned around the ship',
     }),
-    sea = CZ_SEAS.find(([re]) => re.test(rest)),
     starts = new Set([
       ...CZ_SEAS.flatMap(([, l]) => l),
       ...Object.values(COSTS.ports).flatMap((p) => p.c),
     ]);
-  if (sea) return sea[1].filter((id) => C[id]).map((id) => row(id));
+  if (seaOnly)
+    return sea[1]
+      .filter((id) => C[id])
+      .map((id) => {
+        // "Alaska cruise june 5 for 2": its day and who comes, if that is all that was said.
+        const x = new URLSearchParams(lmAsk(`${plain(C[id].name)} ${past.trim()}`)?.id);
+        return row(id, {
+          d: x.get('on') && long(x),
+          on: x.get('on'),
+          p: x.get('p') || people,
+        });
+      });
   if (!rest.trim()) return ['barcelona', 'rome', 'athens'].map((id) => row(id));
-  const from = / (?:from|out of|leaving) /.test(rest),
-    plan = lmAsk(rest.replace(/ (?:from|out of|leaving) /, ' ').trim()),
+  const from = FROM.test(rest),
+    plan = lmAsk(rest.replace(FROM, ' ').trim()),
     x = plan && new URLSearchParams(plan.id),
     id =
       x?.get('c') ||
@@ -337,7 +368,7 @@ function czAsk(q) {
   return id && starts.has(id) && (from || x)
     ? [
         row(id, {
-          ...(x && { d: Math.max(3, Number(x.get('d'))), on: x.get('on') }),
+          ...(x && { d: long(x), on: x.get('on') }),
           p: x?.get('p') || people,
         }),
         { kind: 'city', id, label: C[id].name, sub: `City in ${C[id].country}` },

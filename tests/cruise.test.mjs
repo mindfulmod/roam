@@ -82,6 +82,10 @@ test('asked for in one line: there the night before, and a boat trip stays a boa
     ['cruise from athens', 'Athens'],
     ['greek islands cruise', 'Athens'],
     ['alaska cruise', 'Vancouver'],
+    ['caribbean cruise', 'Miami'],
+    ['caribbean cruise from orlando', 'Orlando'],
+    ['cruise from fort lauderdale', 'Fort Lauderdale'],
+    ['cruise from civitavecchia', 'Civitavecchia'],
   ])
     assert.equal((await ask(q))[0].label, `A cruise from ${town}`, q);
   for (const q of ['amsterdam cruise', 'halong bay cruise', 'nile cruise'])
@@ -259,5 +263,102 @@ test('it goes with a shared trip, but never what it cost', async () => {
   // A state saved by an older app, or a broken one, opens without a cruise.
   assert.deepEqual(await page.evaluate(() => cleanCruise({ on: true, ports: 'x' }).ports), []);
   assert.deepEqual(await page.evaluate(() => cleanCruise(null)), { on: false });
+  await done(page);
+});
+
+// A cruise asked for in one line, with the real week it offers.
+async function week(page, id) {
+  await page.evaluate((x) => lmGo(x), id);
+  await page.click('.trippage .wg-pace');
+  await page.click('[data-action="cz-week"]');
+  await page.waitForSelector('.cz-row');
+  await page.evaluate(async () => {
+    closeModal('user');
+    await loadCities(tripCities());
+    rerenderTrip();
+  });
+}
+
+test('Alaska from Vancouver: the US border first, glaciers from the deck, towns we have no page for', async () => {
+  const page = await phone(NOW, { state: {}, hash: '#/', tz: 'America/Vancouver' });
+  const [ask] = await page.evaluate(() => searchSuggest('alaska cruise may 15 for 2'));
+  assert.equal(ask.label, 'A cruise from Vancouver, Sat 15 May');
+  await week(page, ask.id);
+  assert.deepEqual(
+    await page.evaluate(() => czDays().map((d) => (d.kind === 'port' ? d.name : czTitle(d)))),
+    [
+      'Boarding day',
+      'A day at sea',
+      'Juneau',
+      'Skagway',
+      'Glacier Bay',
+      'Ketchikan',
+      'A day at sea',
+      'Off the ship',
+    ],
+  );
+  const plan = await text(page, '#day-plans');
+  assert.match(plan, /You pass the US border inside/);
+  assert.match(plan, /Glacier Bay.*No stop ashore.*binoculars/);
+  // Juneau's walk is published, so it is planned back from; Skagway's far dock is not.
+  assert.match(plan, /Juneau.*8:45 pm ?Turn back ?9:30 pm.*Into town, 15 min.*Mount Roberts/);
+  assert.match(plan, /Skagway.*Turn back ?Ride time not confirmed/);
+  assert.ok(!/undefined|NaN/.test(plan));
+  const said = await page.evaluate(() => ({
+    ready: czReadyRow().more,
+    pack: czPackRows().map((x) => x.id),
+    lands: [...rdCountries().keys()],
+    tips: tripCost().lines.find((l) => l.part === 'stay').sub,
+    // The glacier goes with a shared trip.
+    ways: plWaysClean(plWaysOfPhone()).cruise.ports[3],
+  }));
+  assert.match(said.ready, /US border in the Vancouver terminal/);
+  assert.ok(said.pack.includes('cz-deck'));
+  assert.deepEqual(said.lands, ['Canada', 'United States']);
+  assert.match(said.tips, /US\$18/);
+  assert.deepEqual(said.ways, { sea: true, p: 'glacier-bay' });
+  // A line's own words for the same days.
+  assert.deepEqual(
+    await page.evaluate(() =>
+      czRead(`May 15 Vancouver, B.C., Canada 3:00 PM
+May 16 Inside Passage (Scenic Cruising)
+May 17 Icy Strait Point, Alaska 7:00 AM 4:00 PM
+May 18 Endicott Arm & Dawes Glacier (cruising)
+May 19 Hubbard Glacier 1:00 PM 5:00 PM
+May 20 Sitka, Alaska 8:00 AM 4:00 PM
+May 22 Vancouver, B.C., Canada 7:00 AM`).ports.map((x) => `${x.sea ? 'sea ' : ''}${x.p}`),
+    ),
+    ['sea ', 'icy-strait-point', 'sea endicott-arm', 'sea hubbard-glacier', 'sitka'],
+  );
+  await done(page);
+});
+
+test('the Caribbean from Miami: a passport, small boats, an island with no page, storms in season', async () => {
+  const page = await phone(NOW, { state: {}, hash: '#/', tz: 'America/New_York' });
+  const [ask] = await page.evaluate(() => searchSuggest('caribbean cruise feb 14 for 2'));
+  await week(page, ask.id);
+  const cayman = await page.evaluate(() => {
+    const d = czDays().find((x) => x.name === 'Grand Cayman');
+    return [d.lost, d.how, d.known, d.by, d.see.length];
+  });
+  // On board 4 pm; no published ride, so an hour, twice the spare time, and half an hour for the boat.
+  assert.deepEqual(cayman, [true, 'tender', false, 13 * 60 + 30, 2]);
+  const plan = await text(page, '#day-plans');
+  assert.match(plan, /Grand Cayman.*Small boats take you in.*Canada’s advice for Cayman Islands/);
+  // Nassau is a city here, with places that fit.
+  assert.ok(await page.evaluate(() => rdDayList()[2].items.every((p) => p.cityId === 'nassau')));
+  const ready = () => page.evaluate(() => czReadyRow().more);
+  assert.match(await ready(), /Canadians need a passport/);
+  assert.ok(!/Hurricane/.test(await ready()));
+  // The form people fill in to fly to Mexico is not claimed of someone on a ship.
+  assert.match(
+    await page.evaluate(() => enReadyRows().find((r) => r.id === 'forms').short),
+    /ask your cruise line/,
+  );
+  await page.evaluate(() => {
+    S.cruise.day = '2027-09-05';
+    S.startDate = '2027-09-04';
+  });
+  assert.match(await ready(), /Hurricane season/);
   await done(page);
 });
