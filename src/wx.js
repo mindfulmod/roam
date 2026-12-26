@@ -209,10 +209,6 @@ function wxCoolHtml(c, ids, title) {
 const wxStep = ([ico, t, s]) =>
   `<li><span class="wx-ico">${icon(ico)}</span><span><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span></li>`;
 
-function wxFold(key, ico, title, body, open) {
-  return `<details class="help-fold wx-fold" data-wx="${key}"${open ? ' open' : ''}><summary>${icon(ico)}<span>${esc(title)}</span>${icon('down')}</summary><div class="help-body">${body}</div></details>`;
-}
-
 // The trip's cities with their months and stops; or one city across its whole year.
 function wxTripStops() {
   const ids = new Map();

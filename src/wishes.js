@@ -445,31 +445,6 @@ function ideaFits(c, k, m) {
   const s = feelSeason(c, k);
   return m && s && !s.includes(m) ? 0.2 : 2 - Math.min(at, 5) / 5;
 }
-function ideaWhy(c, k) {
-  if (IDEAS[k]) return IDEAS[k].why;
-  if (k === 'snow' && SOUTH_SNOW.includes(c.id)) return 'Known for snow, Jun–Sep';
-  const s = seasonShort(feelSeason(c, k));
-  return `Known for ${feelLabel(k).toLowerCase()}${s ? `, ${s}` : ''}`;
-}
-// "in Europe", "in the Balkans": the cities the picks are kept to.
-const areaHas = (area) => {
-  if (REGIONS.includes(area)) return (c) => c.region === area;
-  const ids = new Set(cnCities(area).map((c) => c.id));
-  return (c) => ids.has(c.id);
-};
-// The wish as chips beside the picks; a tap drops it.
-function ideaChips() {
-  const b = B(),
-    chip = (id, t) =>
-      `<button class="chip active ch-idea" data-action="ch-idea" data-id="${esc(id)}" aria-label="Remove ${esc(t)}">${esc(t)} ${icon('close')}</button>`;
-  return [
-    ...b.ideas.map((k) => chip(k, ideaLabel(k))),
-    b.area && chip('area', b.area),
-    b.cool && chip('cool', 'Somewhere cool'),
-  ]
-    .filter(Boolean)
-    .join('');
-}
 
 // ---------- Asking in plain words ----------
 // "italy", "a week in italy", "somewhere warm in february, not expensive": a country, a month, a

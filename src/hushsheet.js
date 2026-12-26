@@ -394,3 +394,18 @@ document.addEventListener('submit', (e) => {
   window.scrollTo({ top: 0, behavior: 'instant' });
   toast(first ? 'A surprise now. “Put away” hides it from every page.' : 'Saved.');
 });
+
+// Brings one back. The plan that was open waits, and is remembered.
+function qtTake(p) {
+  const open = S.trip.length ? new Set(S.aside.map((x) => x.id)) : null;
+  if (!asTake(p.id)) return;
+  const kept = S.hush.kept || {};
+  S.saved = [...new Set([...S.saved, ...(kept.saved || [])])];
+  S.shops = [...new Set([...S.shops, ...(kept.shops || [])])];
+  S.hush = {
+    ...S.hush,
+    kept: { saved: [], shops: [] },
+    was: (open && S.aside.find((x) => !open.has(x.id))?.id) || '',
+  };
+  persist();
+}
