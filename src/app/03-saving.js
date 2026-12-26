@@ -187,6 +187,7 @@ function updateCounts() {
   socHeader();
   updateMiniCart();
   tpNavHref();
+  qtPill();
 }
 let pillFrame = 0;
 function headerActive(page) {

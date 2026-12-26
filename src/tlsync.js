@@ -95,7 +95,8 @@ addEventListener('storage', (e) => {
     tsChanged();
   }
 });
-const tsTrips = () => tsStore()?.list || [];
+// One planned as a surprise is left out while it is put away.
+const tsTrips = () => (tsStore()?.list || []).filter((t) => !qtAwayTrip(t.id));
 const tsTrip = (id) => tsTrips().find((t) => t.id === id) || null;
 const tsWaiting = (trip) =>
   (tsStore()?.outbox || []).filter((o) => !trip || o.trip === trip).length;

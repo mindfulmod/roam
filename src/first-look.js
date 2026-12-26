@@ -9,7 +9,8 @@
 // from all over. On a first visit to the pages below the app starts without them (loadPlaces in
 // app/01-core.js; keep the list in step with PLACELESS_PAGES in app/10-router.js).
 window.placesFirst = (() => {
-  if (!/^#?\/?(|(city|t|join|welcome|signin)([/?].*)?|\?.*)$/.test(location.hash)) return true;
+  if (!/^#?\/?(|(city|t|join|welcome|signin|note|open)([/?].*)?|\?.*)$/.test(location.hash))
+    return true;
   try {
     for (let i = 0; i < localStorage.length; i++)
       if (localStorage.key(i) !== 'roam-atlas-theme') return true;
