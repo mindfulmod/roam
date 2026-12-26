@@ -93,6 +93,7 @@ function piecesOf(f, text, first = []) {
           : n.type === 'VariableDeclaration'
             ? n.declarations.flatMap((d) => namesIn(d.id))
             : [],
+      declared: n.type === 'FunctionDeclaration',
       // Made of nothing as the script starts: its body runs when it is called.
       works:
         n.type === 'FunctionDeclaration' ||
@@ -135,7 +136,8 @@ function waitsForAll(n, text) {
 }
 
 // files: [{ f, text }] for every one of SCRIPT_FILES, in order. tables: { late: [code], town: [...] },
-// made by the build and only read by these files. Gives each script's code.
+// made by the build and only read by these files. Gives each script's code, and the names of the
+// functions another script uses, which need a stand-in until theirs is here.
 export function placeCode(files, tables = {}) {
   const text = Object.fromEntries(files.map((x) => [x.f, x.text])),
     list = /const FIRST_TAPS = (\[[^\]]+\]);/.exec(text['src/app/01-core.js']);
@@ -211,12 +213,21 @@ export function placeCode(files, tables = {}) {
   for (const p of all) {
     if (p.group === 'app') continue;
     const stays =
-        !['late', 'town'].includes(p.group) ||
-        !p.names.length ||
-        early.has(p) ||
-        (city.has(p) && trip.has(p)),
-      to = stays ? p.group : city.has(p) ? 'city' : trip.has(p) ? 'trip' : 'act';
-    out[to].push(p.code);
+      !['late', 'town'].includes(p.group) ||
+      !p.names.length ||
+      early.has(p) ||
+      (city.has(p) && trip.has(p));
+    if (!stays) p.group = city.has(p) ? 'city' : trip.has(p) ? 'trip' : 'act';
+    out[p.group].push(p.code);
   }
-  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join('\n;\n')]));
+  const shared = new Set();
+  for (const p of all)
+    for (const name of p.uses) {
+      const x = home.get(name);
+      if (x?.declared && x.group !== 'app' && x.group !== p.group) shared.add(name);
+    }
+  return {
+    code: Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join('\n;\n')])),
+    standIns: [...shared],
+  };
 }

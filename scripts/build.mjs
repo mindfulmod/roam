@@ -1390,12 +1390,11 @@ const lateConsts = {
 };
 // Hosted build: the feature files the home page does not use are scripts of their own, loaded with
 // the rest of the data (scripts/app-files.mjs says which files, scripts/code-place.mjs which piece of
-// a file goes in which script). Until one runs,
-// each of its functions is a stand-in that does nothing, and once it has run, the stand-in passes
-// calls on to the real one (a function kept from earlier, such as an event handler, still reaches
-// it). Each page waits for the scripts it draws with, so the stand-ins only ever meet calls like
-// "leave this page".
-const lateCode = single
+// a file goes in which script). Until one runs, each of its functions that another script uses is a
+// stand-in that does nothing, and once it has run, the stand-in passes calls on to the real one (a
+// function kept from earlier, such as an event handler, still reaches it). Each page waits for the
+// scripts it draws with, so the stand-ins only ever meet calls like "leave this page".
+const { code: lateCode = {}, standIns = [] } = single
   ? {}
   : placeCode(
       await Promise.all(SCRIPT_FILES.map(async (f) => ({ f, text: await read(f) }))),
@@ -1424,17 +1423,10 @@ const lateScripts = await Promise.all([
 const [lateFile, townFile, cityFile, tripFile, ownFile, tapFile, actFile] = lateScripts.map(
   ([name]) => name,
 );
-const lateNames = [
-  ...new Set(
-    (await Promise.all(LATE_FILES.map(read))).flatMap((t) =>
-      [...t.matchAll(/^(?:async )?function\*? ?(\w+)/gm)].map((m) => m[1]),
-    ),
-  ),
-];
 const lateStubs = single
   ? ''
   : 'function lateStub(name) {\n  const stub = function (...a) {\n    const f = window[name];\n    if (f !== stub) return f.apply(this, a);\n  };\n  return stub;\n}\n' +
-    `for (const n of ${JSON.stringify(lateNames.join(' '))}.split(' ')) window[n] = lateStub(n);`;
+    `for (const n of ${JSON.stringify(standIns.join(' '))}.split(' ')) window[n] = lateStub(n);`;
 const js = [
   leafletJs,
   dataJs,
