@@ -134,13 +134,16 @@ function rankPool(p) {
 //   read   how many people read its Wikipedia article in a year (months in the news count as usual ones)
 //   world  in how many languages Wikipedia has an article on it: known far from home, not only in English
 //   pick   our editors' own judgment for a first visit (priority 1 to 3)
-// Each is 0 to 1 beside the city's other sights; the score is their weighted mean. A sight with no
-// article of its own (a food street, a show) takes the middle of the sights our editors rate alike,
+// Each is 0 to 1 beside the city's other sights; the score is their weighted mean, our own judgment
+// counting most. A sight with no article of its own (a food street, a gorilla trek) takes the middle
+// of the sights our editors rate alike, and never less than one they rate lower,
 // so it is never last just for having no article. Food and shops have no figures and keep our
 // editors' order. Other sites' ratings and review counts are not stored or ranked: their terms do
 // not allow it.
 // ---------------------------------------------------------------------------
-const RANK_WEIGHT = { read: 0.35, world: 0.3, pick: 0.35 };
+const RANK_WEIGHT = { read: 0.3, world: 0.25, pick: 0.45 };
+// A day trip stands a little lower: Modena is no sight of Bologna. Less so for a first-visit pick.
+const OUT_OF_TOWN = { 1: 0.1, 2: 0.15, 3: 0.15 };
 const PICKED = { 1: 1, 2: 0.5 };
 const readersOf = (p) => p.signals?.wikipedia?.views || 0,
   languagesOf = (p) => p.signals?.languages?.count || 0;
@@ -166,22 +169,39 @@ function poolStats(p) {
         pick = PICKED[x.priority] || 0;
       parts.set(x.id, { read, world, pick });
       if (read === null) continue;
-      const w = world === null ? 0 : RANK_WEIGHT.world;
+      const w = world === null ? 0 : RANK_WEIGHT.world,
+        away = x.excursion || hav(C[x.cityId], x) > 15 ? OUT_OF_TOWN[x.priority || 3] : 0;
       score.set(
         x.id,
         (RANK_WEIGHT.read * read + w * (world || 0) + RANK_WEIGHT.pick * pick) /
-          (RANK_WEIGHT.read + w + RANK_WEIGHT.pick),
+          (RANK_WEIGHT.read + w + RANK_WEIGHT.pick) -
+          away,
       );
     }
-    const known = [...score];
-    for (const x of pool)
-      if (!score.has(x.id)) {
-        const alike = known
-          .filter(([id]) => (P[id].priority || 3) === (x.priority || 3))
-          .map(([, v]) => v)
-          .sort((a, b) => a - b);
-        score.set(x.id, alike[(alike.length - 1) >> 1] ?? 0.1 + 0.6 * (PICKED[x.priority] || 0));
-      }
+    const known = pool.filter((x) => score.has(x.id)),
+      best = Math.max(0, ...score.values());
+    let low = 0;
+    for (const n of [3, 2, 1]) {
+      const alike = known
+          .filter((x) => (x.priority || 3) === n)
+          .map((x) => score.get(x.id))
+          .sort((a, b) => a - b),
+        // The middle for a first-visit pick, the lower quarter for the rest.
+        at = alike[Math.floor((alike.length - 1) / (n === 1 ? 2 : 4))];
+      low = Math.max(
+        low + 0.001,
+        at === undefined ? { 1: best + 0.001, 2: 0.3, 3: 0.1 }[n] : at - 0.001,
+      );
+      for (const x of pool) if (!score.has(x.id) && (x.priority || 3) === n) score.set(x.id, low);
+    }
+    // A first-visit pick leads the list, and all of them stand above the extras, however famous.
+    const firsts = pool.filter((x) => x.priority === 1).map((x) => score.get(x.id));
+    if (firsts.length) {
+      const top = { 2: Math.max(...firsts), 3: Math.min(...firsts) };
+      for (const x of pool)
+        if (x.priority !== 1 && score.get(x.id) >= top[x.priority || 3])
+          score.set(x.id, top[x.priority || 3] - 0.001 + score.get(x.id) / 10000);
+    }
   }
   const ranked = [...score.keys()].sort(
       (a, b) => score.get(b) - score.get(a) || P[a].priority - P[b].priority,

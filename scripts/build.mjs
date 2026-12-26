@@ -690,7 +690,7 @@ if (!single) {
       if (it.signals) {
         x.signals = it.signals;
         it.signals = Object.fromEntries(
-          Object.entries(it.signals).map(([k, v]) => [k, { views: v.views, count: v.count, year: v.year }]),
+          Object.entries(it.signals).map(([k, v]) => [k, { views: v.views, count: v.count }]),
         );
       }
       if (Object.keys(x).length) d.i[it.id] = x;

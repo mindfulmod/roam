@@ -1,7 +1,7 @@
 name: Refresh popularity signals
 
-# Weekly: re-pull Wikipedia readership and Wikidata's facts (languages, World Heritage, yearly
-# visitors), commit any changes, then redeploy. Started by hand on a branch, it only commits there.
+# Weekly: re-pull Wikipedia readership and Wikidata's facts (languages, World Heritage),
+# commit any changes, then redeploy. Started by hand on a branch, it only commits there.
 on:
   schedule:
     - cron: '0 6 * * 1'

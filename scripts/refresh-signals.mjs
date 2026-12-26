@@ -11,8 +11,9 @@
 // Months when a place was in the news count as ordinary busy months (see calmMonths), so an
 // accident or a robbery never lifts a sight above the ones people travel for.
 //
-// Wikidata (public domain): in how many languages Wikipedia has an article on the place, whether
-// it is on the UNESCO World Heritage list, and its latest yearly visitor count with its source.
+// Wikidata (public domain): in how many languages Wikipedia has an article on the place, and
+// whether it is on the UNESCO World Heritage list. Its yearly visitor counts are left out: only one
+// sight in forty has a recent one, and some are plainly wrong (281 million for a museum in Toronto).
 //
 // No Google Places data: its terms allow storing only the place ID, bar derived
 // content, and bar showing it beside a non-Google map. Plain Google Maps links are fine.
@@ -136,18 +137,7 @@ async function worldFacts(titles) {
       const claims = (id) => (e.claims?.[id] || []).filter((x) => x.rank !== 'deprecated'),
         value = (x) => x.mainsnak?.datavalue?.value,
         whs = claims('P757').map(value).find(Boolean),
-        listed = claims('P1435').some((x) => HERITAGE.has(value(x)?.id) && !x.qualifiers?.P582),
-        // Yearly visitors that name their year and where the number comes from.
-        visits = claims('P1174')
-          .map((x) => ({
-            count: Number(value(x)?.amount),
-            year: Number(x.qualifiers?.P585?.[0]?.datavalue?.value?.time?.slice(1, 5)),
-            url: (x.references || [])
-              .map((r) => r.snaks?.P854?.[0]?.datavalue?.value)
-              .find((u) => /^https?:/.test(u || '')),
-          }))
-          .filter((x) => x.count > 0 && x.year >= 2022 && x.url)
-          .sort((a, b) => b.year - a.year)[0];
+        listed = claims('P1435').some((x) => HERITAGE.has(value(x)?.id) && !x.qualifiers?.P582);
       out.set(title, {
         languages: Object.keys(e.sitelinks).filter(
           (k) => k.endsWith('wiki') && !NOT_A_LANGUAGE.has(k),
@@ -160,7 +150,6 @@ async function worldFacts(titles) {
                   : `https://www.wikidata.org/wiki/${e.id}`,
               }
             : null,
-        visits,
         id: e.id,
       });
     }
@@ -241,11 +230,9 @@ for (const file of files) {
           p.signals.languages = { count: f.languages, url: wikidata, checked: today };
           if (f.heritage) p.signals.heritage = { ...f.heritage, checked: today };
           else delete p.signals.heritage;
-          if (f.visits) p.signals.visits = { ...f.visits, checked: today };
-          else delete p.signals.visits;
         }
       } else {
-        for (const k of ['wikipedia', 'languages', 'heritage', 'visits']) delete p.signals[k];
+        for (const k of ['wikipedia', 'languages', 'heritage']) delete p.signals[k];
         tally.skipped++;
       }
     }

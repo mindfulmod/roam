@@ -59,13 +59,9 @@ function rankRows(p) {
         ? `<a class="rw" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
         : `<div class="rw">${inner}</div>`;
     },
-    stamp = (ic, text, url) =>
-      `<a class="rw-stamp" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon(ic)}${text}</a>`,
-    stamps =
-      (s.heritage?.url ? stamp('arch', 'World Heritage', s.heritage.url) : '') +
-      (s.visits?.url
-        ? stamp('friends', `${compact(s.visits.count)} visits in ${s.visits.year}`, s.visits.url)
-        : '');
+    listed = s.heritage?.url
+      ? `<div class="rw-stamps"><a class="rw-stamp" href="${esc(s.heritage.url)}" target="_blank" rel="noopener noreferrer">${icon('arch')}World Heritage</a></div>`
+      : '';
   return `<div class="rws">${
     part.read === null
       ? ''
@@ -74,7 +70,7 @@ function rankRows(p) {
     part.world === null
       ? ''
       : row('globe', 'Known abroad', languagesOf(p) + ' languages', part.world, s.languages.url)
-  }${row('waypost', 'Our pick', ['Extra time', 'Worth it', 'First visit'][part.pick * 2], part.pick)}</div>${stamps ? `<div class="rw-stamps">${stamps}</div>` : ''}${michelinRow(p)}`;
+  }${row('waypost', 'Our pick', ['Extra time', 'Worth it', 'First visit'][part.pick * 2], part.pick)}</div>${listed}${michelinRow(p)}`;
 }
 let placeList = [],
   placeMap = null;
@@ -223,9 +219,9 @@ function showRankingMethod() {
       'Sights',
       'How many read about it, how far it is known, and our own pick.',
       [
-        'Each sight is compared with the others in its city on three things: how many people read its English Wikipedia page in 12 months, in how many languages Wikipedia has a page on it, and whether our editors would send you there on a first visit. They count about the same.',
+        'Each sight is compared with the others in its city on three things: how many people read its English Wikipedia page in 12 months, in how many languages Wikipedia has a page on it, and whether our editors would send you there on a first visit. Our own pick counts most, and a day trip out of town a little less.',
         'A month when a place was in the news counts as at most twice a usual month. A sight with no page of its own sits among those our editors rate alike.',
-        '“World famous” means a page in 70 or more languages, “Widely known” 30 or more. None of this is a rating or a count of visitors; where an official visitor count exists, the place shows it with its source.',
+        '“World famous” means a page in 70 or more languages, “Widely known” 30 or more. None of this is a rating or a count of visitors.',
         'Once travellers have accounts, saves and “want to go” taps from our own travellers will join the rank.',
       ],
     )}${row('food', 'Food & shopping', 'Our editors’ picks, in their order.', [
