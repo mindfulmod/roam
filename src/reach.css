@@ -181,3 +181,56 @@
     display: none;
   }
 }
+/* A surprise that is open (src/app/09-hush.js): the way to put it away, on every page, and a cover
+   over the page for the phone's list of open apps. */
+.qt-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-image: var(--edge-sign);
+  border-radius: var(--r-plate);
+  background: var(--teal-fill);
+  color: #fff;
+  --icon-acc: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.qt-pill .icon {
+  width: 19px;
+  height: 19px;
+}
+@media (min-width: 361px) and (max-width: 460px) {
+  .qt-pill .icon {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .qt-pill span {
+    display: none;
+  }
+}
+/* The envelope is held out to the other person: nothing beside it. */
+body:has(.qt-reveal) .qt-pill {
+  display: none;
+}
+.qt-veil body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--paper);
+}
+.qt-find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+}

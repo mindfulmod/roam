@@ -20,7 +20,10 @@ function agRead() {
     const l = JSON.parse(localStorage.getItem(AG_KEY) || '[]');
     return Array.isArray(l)
       ? l.filter(
-          (x) => x && (x.k === 'city' ? validCity(x.id) : x.k === 'place' && validPlace(x.id)),
+          (x) =>
+            x &&
+            (x.k === 'city' ? validCity(x.id) : x.k === 'place' && validPlace(x.id)) &&
+            !qtAwayCity(x.k === 'city' ? x.id : P[x.id].cityId),
         )
       : [];
   } catch {

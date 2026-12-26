@@ -177,6 +177,8 @@ const TAP_PAGES = [
   'budget',
   'duel',
   'whereto',
+  'note',
+  'open',
   'calendar',
   'compare',
   'now',
@@ -201,6 +203,8 @@ const LATE_MAP_PAGES = [
   'budget',
   'guide',
   'saved',
+  'note',
+  'open',
 ];
 const pageCodeDone = () =>
   (mapHere() || LATE_MAP_PAGES.includes(onPage())) &&
@@ -289,6 +293,8 @@ const TAP_OPENS = [
   'wg-open', // the wedding
   'wg-fix',
   'gk-open', // what you tell the group
+  'qt-open', // a surprise
+  'qt-find',
   'chg-open', // change the trip
   'cg-open', // the days you are there
   'mu-open', // how you all meet on the first day, and part on the last
@@ -740,6 +746,8 @@ const defaultState = () => ({
   ski: { on: false, first: 0, none: 0, days: {} },
   // A wedding on the trip (src/bigday.js): a date that never moves with the trip's.
   wed: { on: false },
+  // A surprise for someone (src/app/09-hush.js): who for, and what is kept with it while put away.
+  hush: { on: false },
   lodging: {},
   extra: {},
   street: true,
@@ -807,6 +815,7 @@ const PLAN_FIELDS = {
     work: { on: false, days: {}, pays: [] },
     ski: { on: false, first: 0, none: 0, days: {} },
     wed: { on: false },
+    hush: { on: false },
     saveup: defaultSaveup(),
   },
   BY_CITY = ['days', 'stays', 'agreed', 'lodging', 'extra'],
@@ -887,6 +896,7 @@ function cleanState(s) {
   d.work = cleanWork(s.work);
   d.ski = cleanSki(s.ski);
   d.wed = cleanWed(s.wed);
+  d.hush = cleanHush(s.hush);
   d.back = d.trip.includes(s.back) ? s.back : '';
   d.firm = d.trip.includes(s.firm) ? s.firm : '';
   d.hold =
@@ -940,11 +950,19 @@ function planEmpty(s) {
     work: { on: false, days: {}, pays: [] },
     ski: { on: false, first: 0, none: 0, days: {} },
     wed: { on: false },
+    hush: { on: false },
     saveup: defaultSaveup(),
   };
   for (const k of BY_CITY)
     out[k] = Object.fromEntries(Object.entries(s[k]).filter(([id]) => !s.trip.includes(id)));
   return out;
+}
+// A plan takes the place of an empty one.
+function planTake({ id, lost, ...plan }) {
+  Object.assign(S, plan);
+  for (const k of BY_CITY) if (k !== 'agreed') S[k] = { ...S[k], ...plan[k] };
+  // Cities this version does not know wait with the rest of what it does not know.
+  if (lost?.length) S.old = { ...S.old, trip: [...(S.old.trip || []), ...lost] };
 }
 // A waiting plan is cleaned as the open one is. Cities this version does not know are kept by name.
 function cleanAside(list) {
@@ -1026,6 +1044,28 @@ function cleanWed(w) {
     next: time(w.next),
     ride: ['bus', 'taxi', 'own', 'sleep'].includes(w.ride) ? w.ride : '',
     spot: normalStay(w.spot),
+  };
+}
+// The surprise: who it is for and from, whose passport, what goes in the note, and what was saved
+// for it while it is put away.
+function cleanHush(h) {
+  if (h?.on !== true) return { on: false };
+  const name = (t) => (typeof t === 'string' ? t.trim().slice(0, 30) : ''),
+    ids = (l, ok) => [...new Set(Array.isArray(l) ? l : [])].filter(ok).slice(0, 2000);
+  return {
+    on: true,
+    who: name(h.who),
+    from: name(h.from),
+    pass: h.pass === 'other' ? 'other' : '',
+    skip: ids(h.skip, (k) => /^[a-z]{2,12}$/.test(k)).slice(0, 40),
+    told: ids(h.told, (k) => /^[a-z]{2,12}$/.test(k)).slice(0, 20),
+    kept: {
+      saved: ids(h.kept?.saved, keepPlace),
+      shops: ids(h.kept?.shops, (id) => Object.hasOwn(SHOPS, id)),
+    },
+    // The next day to tell them something by: the way back shows a dot when it is near.
+    due: validDate(h.due) ? h.due : '',
+    was: /^p[a-z0-9]{4,20}$/.test(h.was) ? h.was : '',
   };
 }
 // Only this trip's cities, real places and real times; a place is on one day of its city, but for

@@ -184,6 +184,17 @@ if (!only || only === 'links') {
       ).join('') +
       `<div class="who free" style="left:794px"><svg viewBox="0 0 190 190" style="border-radius:0" fill="none" stroke="${INK}" stroke-width="5"><path d="M4 190V95A91 91 0 0 1 186 95V190" stroke-dasharray="3 13" stroke-linecap="round"/><path d="M95 70V126M67 98H123" stroke="${ORANGE}" stroke-width="13"/><path d="M95 70V126M67 98H123" stroke="${PAPER}" stroke-width="3"/></svg></div><div class="lane">${road(34, PAPER)}</div>`,
   });
+  // A surprise: a sealed envelope on the road, and nothing of what is in it.
+  const sealed = (tilt, x) =>
+    `<style>.qt-env{--env:#f1dccd;--env2:#e9c7ae;--env3:#d9ab8b;--envl:#a9431a;position:absolute;left:${x}px;bottom:52px;width:390px;height:260px;transform:rotate(${tilt}deg)}.qt-env svg{position:absolute;inset:0;width:100%;height:100%;fill:none}.qt-back path{fill:var(--env3)}.p1{fill:var(--env)}.p2{fill:var(--env2)}.ln{stroke:var(--envl);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;opacity:.55}.rd{stroke:${INK};stroke-width:17}.rl{stroke:${PAPER};stroke-width:2.4;stroke-dasharray:13 10}.qt-env .qt-seal{inset:auto;left:41%;top:40%;width:18%;height:auto}.qt-seal path{fill:${ORANGE}}.qt-seal .in{fill:none;stroke:#fff;stroke-width:2.4}.hill{position:absolute;left:0;right:0;bottom:34px}</style><svg class="hill" viewBox="0 0 1108 150"><path d="M0 150V90Q260 10 560 74T1108 60V150Z" fill="#f1dccd"/><path d="M0 150V128Q300 70 620 118T1108 104V150Z" fill="#e9c7ae"/></svg>`;
+  const envelope = await app.evaluate(() => qtEnvelope());
+  const lane = `<div class="lane">${road(34, PAPER)}</div>`;
+  scenes.note = async () => ({
+    title: 'Keep these days free',
+    size: 100,
+    scene: sealed(-5, 359) + envelope + lane,
+  });
+  scenes.open = async () => ({ title: 'For you to open', scene: sealed(4, 359) + envelope + lane });
   // One road that parts in three, and what stands at the end of each.
   scenes.choose = async () => {
     const one = async (m, scale, y = 0) =>
