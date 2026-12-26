@@ -1185,7 +1185,7 @@ function initTripMap() {
     minZoom: 1,
     maxZoom: 12,
     scrollWheelZoom: false,
-    dragging: !isMobile(),
+    dragging: !mapLetsBy($('#trip-map')),
     attributionControl: true,
   });
   tripMap.createPane('offline-outline');

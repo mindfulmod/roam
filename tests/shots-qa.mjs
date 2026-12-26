@@ -1,6 +1,7 @@
 // QA pictures of every main page at small phone, phone and desktop sizes, light + dark, with a
 // layout check (sideways overflow, elements past the screen edge, page and console errors).
 // Not a test. `npm run build`, then `node tests/shots-qa.mjs <folder> [scene...] [--sizes=s,p,d]`.
+// Tablets: --sizes=m,mw,t,tw,b,bw,h,hb (SIZES below).
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { chromium, serveDist, openApp } from './helpers.mjs';
@@ -27,6 +28,16 @@ const SIZES = {
   d: { width: 1280, height: 860 },
   l: { width: 1440, height: 900 },
   w: { width: 1920, height: 1080 },
+  // Tablets, by touch: iPad mini, iPad and the big iPad, upright and sideways (…w), and the half
+  // of the screen left beside another app (h on an iPad, hb on the big one).
+  m: { width: 744, height: 1133, touch: true },
+  mw: { width: 1133, height: 744, touch: true },
+  t: { width: 820, height: 1180, touch: true },
+  tw: { width: 1180, height: 820, touch: true },
+  b: { width: 1024, height: 1366, touch: true },
+  bw: { width: 1366, height: 1024, touch: true },
+  h: { width: 590, height: 820, touch: true },
+  hb: { width: 678, height: 1024, touch: true },
 };
 const LATER = Math.floor(Date.parse('2031-01-01') / 1000);
 function group() {
@@ -361,6 +372,19 @@ const scenes = {
   feellights: plain('#/feel/northern-lights?m=11'),
   feelhome: plain('#/', { js: 'document.querySelector(".feelrow")?.scrollIntoView()' }),
   map: plain('#/map'),
+  country: plain('#/country/japan'),
+  weekend: plain('#/weekend', { state: { budget: { origin: 'toronto' } } }),
+  search: plain('#/', { type: ['#browse-search', 'japan'] }),
+  calendar: plain('#/calendar/2027-07', { state: TRIP }),
+  year: plain('#/calendar/2027', { state: TRIP }),
+  passport: plain('#/passport', { state: { visited: ['kyoto-fushimi', 'rome-pantheon'] } }),
+  bigview: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T10:00:00',
+    run: "location.hash = '#/now'",
+  }),
+  film: plain('#/story/japan-sample', { click: '[data-action="story-film"]' }),
+  tripcal: plain('#/trip', { state: TRIP, click: 'input[type="date"]' }),
   city: plain('#/city/kyoto'),
   cityparis: plain('#/city/paris'),
   food: plain('#/city/kyoto?tab=food'),
@@ -1339,7 +1363,12 @@ for (const sz of sizeArg)
       };
       let page;
       try {
-        page = await openApp(browser, origin, { ...opts, viewport: vp, textScale });
+        page = await openApp(browser, origin, {
+          ...opts,
+          viewport: vp,
+          textScale,
+          touch: SIZES[sz].touch,
+        });
         const consoleErr = [];
         page.on('console', (m) => m.type() === 'error' && consoleErr.push(m.text().slice(0, 160)));
         if (dark) await page.emulateMedia({ colorScheme: 'dark' });
