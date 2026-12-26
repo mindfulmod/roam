@@ -1215,6 +1215,7 @@ const CSS_FILES = [
   ['src/papersheet.css', 'tap'],
   ['src/parks.css', 'town'],
   ['src/parksheet.css', 'tap'],
+  ['src/hush.css', 'tap'],
   ['src/mapmade.css', 'late'],
   ['src/print-edge.css', 'own'],
   ['src/road.css', 'own'],

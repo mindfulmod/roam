@@ -1095,7 +1095,7 @@ function tripPlanTab(on = false) {
   return on ? days + route : route + days;
 }
 function tripShareTab() {
-  return `${poSheetHtml(tpOfPlan())}${BK.on && !S.with ? plWithHtml() : ''}<div class="sharepanel"><h2>${BK.on ? 'Show the plan' : 'Share with friends'}</h2><p>One link shows your route, places and costs.</p><button class="btn" data-action="share">${icon('share')} Share with friends</button></div><details class="trip-more" data-keep="more"><summary>More</summary><div class="more-list"><button data-action="export">${icon('download')} Save a copy</button><button data-action="import">${icon('upload')}Open a copy</button><button data-action="kp-earlier">${icon('clock')} Earlier copies</button><button data-action="csv">${icon('pin')} Export pins for Google My Maps</button><button data-action="print">${icon('print')} Print the plan</button></div></details>`;
+  return `${poSheetHtml(tpOfPlan())}${BK.on && !S.with ? plWithHtml() : ''}<div class="sharepanel"><h2>${BK.on ? 'Show the plan' : 'Share with friends'}</h2><p>One link shows your route, places and costs.</p><button class="btn" data-action="share">${icon('share')} Share with friends</button></div>${S.hush.on ? '' : `<button type="button" class="btn light small" data-action="qt-open" data-id="start">${icon('gift')} Keep it a surprise</button>`}<details class="trip-more" data-keep="more"><summary>More</summary><div class="more-list"><button data-action="export">${icon('download')} Save a copy</button><button data-action="import">${icon('upload')}Open a copy</button><button data-action="kp-earlier">${icon('clock')} Earlier copies</button><button data-action="csv">${icon('pin')} Export pins for Google My Maps</button><button data-action="print">${icon('print')} Print the plan</button></div></details>`;
 }
 function renderTrip() {
   dayMemo = new Map();
@@ -1125,7 +1125,7 @@ function drawTrip() {
   else tpPull();
   if (!S.trip.length) {
     $('#app').innerHTML =
-      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button>${S.past.length ? `<a class="btn ghost" href="#/calendar/all">${icon('calendar')} Trips you took</a>` : ptAddBtn('Add trips you took', 'ghost')}</div>${hsBringHtml()}${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<div class="home-more">${weekendLink()}${whereToLink()}</div>${weekTiles()}<h2 class="trip-or">Or a longer, ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 2).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips ${icon('down')}</summary><div class="starter-grid">${TEMPLATES.slice(2).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')}Open a copy of a trip</button>${kpLastSlot()}${footer()}</div>`;
+      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button>${S.past.length ? `<a class="btn ghost" href="#/calendar/all">${icon('calendar')} Trips you took</a>` : ptAddBtn('Add trips you took', 'ghost')}</div>${qtFindHtml()}${hsBringHtml()}${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<div class="home-more">${weekendLink()}${whereToLink()}</div>${weekTiles()}<h2 class="trip-or">Or a longer, ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 2).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips ${icon('down')}</summary><div class="starter-grid">${TEMPLATES.slice(2).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')}Open a copy of a trip</button>${kpLastSlot()}${footer()}</div>`;
     kpLastFill();
     return;
   }
@@ -1160,7 +1160,8 @@ function drawTrip() {
       )
       .join(
         '',
-      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + suCardHtml() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : S.hold ? chHoldHtml() + chCardHtml() + plTripCardHtml() : chCardHtml() + (on ? (ltOverHtml() || '') + rdCardHtml() + (ltClashHtml() || '') + (ltNextHtml() || '') + hsOfferHtml(dates) + mnTodayHtml() + planning : (fly || hsOfferHtml(dates) || kpOfferHtml(dates)) + planning + rdCardHtml() + mnTodayHtml() + twRowHtml(dates)) + tripPlanTab(on)}</div>${footer()}</div>`;
+      )}</div>${S.hush.on ? '<div class="qt-slot"></div>' : ''}<div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + suCardHtml() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : S.hold ? chHoldHtml() + chCardHtml() + plTripCardHtml() : chCardHtml() + (on ? (ltOverHtml() || '') + rdCardHtml() + (ltClashHtml() || '') + (ltNextHtml() || '') + hsOfferHtml(dates) + mnTodayHtml() + planning : (fly || hsOfferHtml(dates) || kpOfferHtml(dates)) + planning + rdCardHtml() + mnTodayHtml() + twRowHtml(dates)) + tripPlanTab(on)}${qtFindHtml()}</div>${footer()}</div>`;
+  if (S.hush.on) withTap(() => dispatchEvent(new Event('qt-card')));
   if (hadDays)
     $$('.trippage details:is(.daycard, .lt-fold)[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
@@ -1406,103 +1407,13 @@ function starterPlaces(n = 3) {
 }
 // "Add places" on a trip stop: a quick list of the city's places with pictures, in a sheet, so
 // places can be saved into the trip without leaving it. Tapping a row opens the place itself,
-// and the place sheet has a way back to the list at the same spot.
+// and the place sheet has a way back to the list at the same spot. The list is src/quicklist.js.
 let qpCity = null,
   qpFilter = 'see',
   qpQuery = '',
   qpShown = 30,
   qpScroll = 0;
-const QP_KINDS = [
-  ['see', 'Sights'],
-  ['eat', 'Food'],
-  ['shop', 'Shopping'],
-  ['saved', 'Saved'],
-];
 const QP_ICON = { see: 'eye', eat: 'food', shop: 'bag', saved: 'heart' };
-function qpPlaces(c) {
-  const found = forgive(
-    c.items
-      .map((x) => P[x.id])
-      .filter((p) => p && (qpFilter === 'saved' ? saved(p.id) : p.kind === qpFilter)),
-    qpQuery,
-    'city',
-    cityPlaceNames,
-    cityPlaceMore,
-    (l) => l.sort((a, b) => comparePlaces(a, b, 'popularity')),
-  );
-  return found;
-}
-function qpKindLabel(p) {
-  if (p.kind === 'eat') return p.cuisine || (p.venueType === 'restaurant' ? 'Restaurant' : 'Food');
-  return typesFor(p)[0];
-}
-function qpRow(p) {
-  return `<li class="qp-row"><button class="qp-open" data-action="qp-open" data-id="${p.id}"><span class="qp-thumb">${visualTag(p.id, '', true, true)}</span><span class="qp-text"><strong>${esc(p.name)}</strong><small>${esc([qpKindLabel(p), p.area].filter(Boolean).join(' · '))}</small><small class="qp-why">${esc(rankShort(p))}</small></span></button>${saveButton(p.id)}</li>`;
-}
-function qpChips(c) {
-  const n = savedIn(c.id).length;
-  return QP_KINDS.filter(
-    ([k]) => k === 'saved' || k === qpFilter || c.items.some((x) => P[x.id]?.kind === k),
-  )
-    .map(
-      ([k, t]) =>
-        `<button class="chip qp-chip ${qpFilter === k ? 'active' : ''}" data-action="qp-filter" data-id="${k}" aria-pressed="${qpFilter === k}">${icon(QP_ICON[k])}${t}${k === 'saved' ? ` <b class="qp-n">${n}</b>` : ''}</button>`,
-    )
-    .join('');
-}
-function qpListHtml(c) {
-  const all = qpPlaces(c),
-    list = all.slice(0, qpShown);
-  if (!all.length)
-    return stillNote(
-      qpFilter === 'saved' && !qpQuery ? 'case' : 'look',
-      qpQuery
-        ? `Nothing in ${esc(c.name)} matches “${esc(qpQuery)}”.`
-        : qpFilter === 'saved'
-          ? 'Nothing saved here yet. Tap a heart to add a place.'
-          : 'No places of this kind here yet.',
-      '',
-      'qp-empty',
-    );
-  return `<ul class="qp-list">${list.map(qpRow).join('')}</ul>${all.length > list.length ? `<button class="btn light qp-more" data-action="qp-more">Show ${Math.min(30, all.length - list.length)} more of ${all.length - list.length}</button>` : ''}`;
-}
-function qpSub(c) {
-  const n = savedIn(c.id).length;
-  return n
-    ? `${n} saved for this stop. Tap a heart to add or remove.`
-    : 'Tap a heart to add a place to this stop.';
-}
-function openQuickPlaces(cid, back = false, kind = 'see') {
-  if (!validCity(cid)) return;
-  if (!withCities([cid], () => openQuickPlaces(cid, back, kind))) return;
-  const c = C[cid];
-  if (!back || qpCity !== cid) {
-    qpFilter = kind;
-    qpQuery = '';
-    qpShown = 30;
-    qpScroll = 0;
-  }
-  showModal(
-    `<div class="modalcontent qp" data-qp="${cid}"><h2 id="modal-heading">Places in ${esc(c.name)}</h2><p class="qp-sub" id="qp-sub">${qpSub(c)}</p><div class="qp-tools"><div class="searchbox">${icon('search')}<input id="qp-search" type="search" placeholder="Search ${esc(c.name)}" aria-label="Search places in ${esc(c.name)}" value="${esc(qpQuery)}" autocomplete="off"></div><div class="chips" id="qp-chips">${qpChips(c)}</div></div><div id="qp-results">${qpListHtml(c)}</div><a class="btn ghost qp-city" href="#/city/${cid}">${icon('compass')} Open the full ${esc(c.name)} page</a></div>`,
-    `Places in ${c.name}`,
-  );
-  qpCity = cid;
-  const m = $('.modal');
-  m.classList.add('qp-sheet');
-  if (back && qpScroll) m.scrollTop = qpScroll;
-}
-function qpRefresh(list = true) {
-  const c = C[qpCity];
-  if (!c || !$('.qp')) return;
-  if (list) $('#qp-results').innerHTML = qpListHtml(c);
-  $('#qp-chips').innerHTML = qpChips(c);
-  $('#qp-sub').textContent = qpSub(c);
-}
-function qpOpenPlace(id) {
-  placeList = qpPlaces(C[qpCity]).map((p) => p.id);
-  qpScroll = $('.modal-backdrop .modal')?.scrollTop || 0;
-  openPlace(id);
-}
 // Called by openPlace: a place opened from the quick list gets a way back to it.
 function qpBackButton(c) {
   if (qpCity !== c.id) return;
