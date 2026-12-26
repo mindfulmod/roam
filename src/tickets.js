@@ -49,7 +49,9 @@ function tkClean(t) {
       .slice(0, TK_IMGS),
   };
 }
-function tkList() {
+// Those of a surprise that is put away are left out, but never lost (src/app/09-hush.js).
+const tkList = () => tkAll().filter((t) => !qtAwayTicket(t));
+function tkAll() {
   let text = '';
   try {
     text = localStorage.getItem(TK_KEY) || '[]';
@@ -66,7 +68,8 @@ const tkOrder = (a, b) =>
   (a.far ? 1 : 0) - (b.far ? 1 : 0) ||
   (a.at || '99').localeCompare(b.at || '99');
 function tkWrite(list) {
-  if (keepWrite(TK_KEY, JSON.stringify(list))) return true;
+  const away = tkAll().filter((t) => qtAwayTicket(t) && !list.some((x) => x.id === t.id));
+  if (keepWrite(TK_KEY, JSON.stringify([...list, ...away]))) return true;
   toast('This browser could not keep the ticket.');
   return false;
 }
@@ -444,7 +447,7 @@ async function tkTidy() {
   if (tkTidied) return;
   tkTidied = true;
   try {
-    const used = new Set(tkList().flatMap((t) => t.imgs)),
+    const used = new Set(tkAll().flatMap((t) => t.imgs)),
       held = await kpHeld(),
       gone = (await tkTx('readonly', (s) => s.getAllKeys())).filter(
         (k) => !used.has(k) && !held.has(k) && kpOld(k),

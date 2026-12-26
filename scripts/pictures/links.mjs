@@ -20,6 +20,14 @@ export const LINKS = [
     title: 'Where should we go?',
     line: 'Three places. Have a look, then say which.',
   },
+  // A surprise: neither says what it is (src/hushpage.js).
+  {
+    at: 'note',
+    pic: 'note',
+    title: 'Keep these days free',
+    line: 'What to pack and what to bring. The rest is a surprise.',
+  },
+  { at: 'open', pic: 'open', title: 'For you to open', line: 'Take a moment for it.' },
   { at: 'trip', pic: 'trip', title: 'Here is the plan', line: 'The route, the days, the places.' },
   ...Object.keys(PATTERNS).map((name) => ({
     at: 'trip/' + slugOf(name),

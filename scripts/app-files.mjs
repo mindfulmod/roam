@@ -75,6 +75,8 @@ export const FEATURE_FILES = [
   'src/bigsheet.js',
   'src/skisheet.js',
   'src/parksheet.js',
+  'src/hushsheet.js',
+  'src/hushpage.js',
   'src/planstart.js',
   'src/routes.js',
   'src/wishes.js',
@@ -175,6 +177,7 @@ export const FEATURE_FILES = [
   'src/wherestay.js',
   'src/nownear.js',
   'src/pack.js',
+  'src/quicklist.js',
   'src/packsheet.js',
   'src/wx.js',
   'src/wxsheet.js',
@@ -362,6 +365,7 @@ export const OWN_FILES = [
   'src/saved.js',
 ];
 export const TAP_FILES = [
+  'src/quicklist.js',
   'src/packsheet.js',
   'src/savesheet.js',
   'src/pick.js',
@@ -398,6 +402,8 @@ export const TAP_FILES = [
   'src/skisheet.js',
   'src/bigsheet.js',
   'src/parksheet.js',
+  'src/hushsheet.js',
+  'src/hushpage.js',
   'src/moves.js',
   'src/walkspage.js',
   'src/circuitpage.js',

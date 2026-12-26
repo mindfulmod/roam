@@ -99,12 +99,14 @@ const LIGHT_PAGES = [
   'budget',
   'duel',
   'whereto',
+  'note',
+  'open',
   'guide',
   'saved',
 ];
 // The light pages that need no places but those of their own cities either, so a first visit opens
 // them before loadPlaces is done (keep in step with placesFirst in src/first-look.js).
-const PLACELESS_PAGES = ['', 'city', 't', 'join', 'welcome', 'signin'];
+const PLACELESS_PAGES = ['', 'city', 't', 'join', 'welcome', 'signin', 'note', 'open'];
 const placesDue = () =>
   !placesDone &&
   (!PLACELESS_PAGES.includes(location.hash.replace(/^#\/?/, '').split(/[/?]/)[0]) ||
@@ -267,6 +269,8 @@ function route() {
   else if (parts[0] === 'country') renderCountry(parts[1] || '', params);
   else if (parts[0] === 'weekend') renderWeekend(params);
   else if (parts[0] === 'whereto') renderWhereTo();
+  else if (parts[0] === 'note') renderNote(parts[1] || '');
+  else if (parts[0] === 'open') renderOpen(parts[1] || '');
   else if (parts[0] === 'compare') renderCompare(parts[1] || '');
   else if (parts[0] === 'duel') renderDuel();
   else if (parts[0] === 'feel') renderFeel(parts[1] || '', params);
@@ -312,7 +316,7 @@ function pageSettled(moved, home, tries = 12) {
       return;
     }
     const name = h.textContent.replace(/\s+/g, ' ').trim();
-    if (name && !home && document.title.startsWith('Tandem Roads —'))
+    if (name && !home && !S.hush.on && document.title.startsWith('Tandem Roads —'))
       document.title = `${name} · Tandem Roads`;
     if (!moved || $('.modal-backdrop')) return;
     const a = document.activeElement;
