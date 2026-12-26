@@ -120,28 +120,6 @@ function poSwap(c) {
   });
 }
 
-const PO_STEPS = [
-  ['pill', 'Tablets in the morning', 'Before you head out, not after'],
-  ['clock', 'Indoors at midday', 'Pollen peaks around noon and on windy days'],
-  ['eye', 'Sunglasses on', 'Keeps it out of your eyes'],
-  ['shirt', 'Shower and change at night', 'Leaves the pollen out of bed'],
-];
-function poOpen(id) {
-  const c = C[id];
-  if (!c) return;
-  const a = poAlert(c, aqIso(new Date())),
-    note = poNote(c),
-    seasons = poSeasons(c);
-  const head = a
-    ? `<p class="po-now"><b>High ${esc(a.kinds.map((k) => PO_LIVE[k].toLowerCase()).join(', '))} pollen ${a.today ? 'today' : 'tomorrow'}</b></p>`
-    : '';
-  const when = seasons.length
-    ? `<ul class="po-when">${seasons.map(([k, m]) => `<li><b>${esc(PO_KIND[k])}</b><small>${esc(aqSpan(m))}</small></li>`).join('')}</ul>`
-    : '';
-  const html = `<div class="po-sheet"><h2>Hay fever in ${esc(c.name)}</h2>${head}${when}${note ? `<p class="po-note">${icon('info')}<span>${esc(note)}</span></p>` : ''}<ol class="uv-steps">${PO_STEPS.map(([ico, t, s]) => `<li>${icon(ico)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></li>`).join('')}</ol><p class="pk-foot">${a ? `Forecast by ${external('https://open-meteo.com/', 'Open-Meteo ↗')} (CAMS, CC BY 4.0) · ` : ''}Usual seasons, not a forecast</p></div>`;
-  showModal(html, `Hay fever in ${c.name}`);
-}
-
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action="po-open"]');
   if (b) poOpen(b.dataset.id);
