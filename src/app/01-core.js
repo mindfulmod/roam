@@ -292,6 +292,11 @@ const TAP_OPENS = [
   'wg-fix',
   'gk-open', // what you tell the group
   'chg-open', // change the trip
+  'chg-did', // a booking on an old day, settled
+  'chg-drop',
+  'chg-keep',
+  'chg-read',
+  'chg-delete',
   'cg-open', // the days you are there
   'mu-open', // how you all meet on the first day, and part on the last
 ]
