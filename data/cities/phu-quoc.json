@@ -163,7 +163,11 @@
     },
     {
       "id": "phu-quoc-pq-snorkel",
-      "reach": { "by": "ship", "min": 60, "way": "road, then boat" },
+      "reach": {
+        "by": "ship",
+        "min": 60,
+        "way": "road, then boat"
+      },
       "name": "An Thoi islands snorkelling",
       "kind": "see",
       "lat": 9.95,
@@ -256,11 +260,16 @@
       ],
       "signals": {
         "wikipedia": {
-          "views": 25001,
+          "views": 22275,
           "period": "202512-202611",
           "title": "Phú Quốc Prison",
           "url": "https://en.wikipedia.org/wiki/Ph%C3%BA_Qu%E1%BB%91c_Prison",
-          "checked": "2026-12-21"
+          "checked": "2026-12-26"
+        },
+        "languages": {
+          "count": 3,
+          "url": "https://www.wikidata.org/wiki/Q10800918",
+          "checked": "2026-12-26"
         }
       },
       "wikidata": "Q10800918",
@@ -315,11 +324,16 @@
       ],
       "signals": {
         "wikipedia": {
-          "views": 2050,
+          "views": 2014,
           "period": "202512-202611",
           "title": "Phú Quốc National Park",
           "url": "https://en.wikipedia.org/wiki/Ph%C3%BA_Qu%E1%BB%91c_National_Park",
-          "checked": "2026-12-21"
+          "checked": "2026-12-26"
+        },
+        "languages": {
+          "count": 5,
+          "url": "https://www.wikidata.org/wiki/Q1749599",
+          "checked": "2026-12-26"
         }
       },
       "wikidata": "Q1749599",

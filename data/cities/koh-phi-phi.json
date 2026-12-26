@@ -76,7 +76,11 @@
   "items": [
     {
       "id": "koh-phi-phi-maya-bay",
-      "reach": { "by": "ship", "min": 30, "way": "longtail boat" },
+      "reach": {
+        "by": "ship",
+        "min": 30,
+        "way": "longtail boat"
+      },
       "name": "Maya Bay",
       "kind": "see",
       "lat": 7.67889,
@@ -126,7 +130,12 @@
           "period": "202512-202611",
           "title": "Ko Phi Phi Le",
           "url": "https://en.wikipedia.org/wiki/Ko_Phi_Phi_Le",
-          "checked": "2026-12-21"
+          "checked": "2026-12-26"
+        },
+        "languages": {
+          "count": 19,
+          "url": "https://www.wikidata.org/wiki/Q612821",
+          "checked": "2026-12-26"
         }
       }
     },
@@ -180,7 +189,11 @@
     },
     {
       "id": "koh-phi-phi-pileh-lagoon",
-      "reach": { "by": "ship", "min": 25, "way": "longtail boat" },
+      "reach": {
+        "by": "ship",
+        "min": 25,
+        "way": "longtail boat"
+      },
       "name": "Pileh Lagoon",
       "kind": "see",
       "lat": 7.67889,
@@ -228,7 +241,11 @@
     },
     {
       "id": "koh-phi-phi-bamboo-island",
-      "reach": { "by": "ship", "min": 45, "way": "longtail boat" },
+      "reach": {
+        "by": "ship",
+        "min": 45,
+        "way": "longtail boat"
+      },
       "name": "Bamboo Island",
       "kind": "see",
       "lat": 7.8167,
@@ -273,11 +290,16 @@
       ],
       "signals": {
         "wikipedia": {
-          "views": 1597,
+          "views": 1534,
           "period": "202512-202611",
           "title": "Ko Mai Phai",
           "url": "https://en.wikipedia.org/wiki/Ko_Mai_Phai",
-          "checked": "2026-12-21"
+          "checked": "2026-12-26"
+        },
+        "languages": {
+          "count": 6,
+          "url": "https://www.wikidata.org/wiki/Q23581805",
+          "checked": "2026-12-26"
         }
       }
     },
