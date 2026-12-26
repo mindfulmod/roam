@@ -117,20 +117,22 @@ function crcPlan() {
   const st = crcState(),
     t = crcTrip(st),
     joins = crcJoins(),
-    was = { trip: S.trip, days: { ...S.days }, startDate: S.startDate, with: S.with };
+    was = asSnap(),
+    { on } = crcAll();
   if (!t) return;
+  const waits = st.on || joins ? '' : jnMakeRoom();
   // Already on the trip: only the days grow, and the order you made stays.
   Object.assign(S, st.on ? { days: t.days } : t);
+  wkSet('buddha', true);
   persist();
   crcSave({ on: true });
   closeModal();
   jnRedraw();
-  toast(`${crcData().short} is ${joins ? 'on your trip' : 'your trip'} now.`, {
+  toast(`${crcData().short} is ${joins ? 'on your trip' : 'your trip'} now.${waits}`, {
     label: 'Undo',
     run() {
-      Object.assign(S, was);
-      persist();
-      crcSave({ on: st.on });
+      asBack(was);
+      crcSave({ on });
       jnRedraw();
     },
   });
@@ -145,7 +147,7 @@ document.addEventListener('click', (e) => {
     return jnRedraw(`[data-action="crc-way"][data-id="${id}"]`);
   }
   if (action === 'crc-plan') {
-    if (!S.trip.length || crcAll().on || crcJoins()) return crcPlan();
+    if (!S.trip.length || crcState().on || crcJoins()) return crcPlan();
     return showModal(jnReplaceHtml('crc-plan-yes', crcData().the), 'Your trip');
   }
   if (action === 'crc-plan-yes') return crcPlan();

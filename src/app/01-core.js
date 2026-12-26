@@ -750,6 +750,8 @@ const defaultState = () => ({
   // On hold or called off, and bookings still on old days (src/changed.js).
   hold: '',
   loose: {},
+  // Which long walks and pilgrimages this plan is for (wkOn in src/journey.js).
+  walks: [],
   // Moves made by night instead of by day (nightRide in 06-trip.js): 'bangkok>chiang-mai'.
   nights: [],
   // The city the trip ends in again, for the flight home (tripBack): the first one's id, or ''.
@@ -796,6 +798,7 @@ const PLAN_FIELDS = {
     checklist: [],
     stays: {},
     nights: [],
+    walks: [],
     back: '',
     wheels: [],
     agreed: {},
@@ -889,6 +892,12 @@ function cleanState(s) {
   d.work = cleanWork(s.work);
   d.ski = cleanSki(s.ski);
   d.wed = cleanWed(s.wed);
+  // null on a plan from before this was kept: the walk's own notes say then.
+  d.walks = Array.isArray(s.walks)
+    ? s.walks.filter((x) => /^[a-z]{2,12}$/.test(x)).slice(0, 12)
+    : d.trip.length
+      ? null
+      : [];
   d.back = d.trip.includes(s.back) ? s.back : '';
   d.firm = d.trip.includes(s.firm) ? s.firm : '';
   d.hold =
@@ -934,6 +943,7 @@ function planEmpty(s) {
     with: '',
     checklist: [],
     nights: [],
+    walks: [],
     back: '',
     firm: '',
     hold: '',

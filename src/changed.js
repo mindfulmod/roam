@@ -16,6 +16,7 @@ const CH_UNDO = 'tr-undo', // [{ at, say, was }], the last one first
   CH_NEWS = 'tr-news', // { trip, text }: what a friend changed, until it is read
   CH_SHAPE = ['trip', 'days', 'startDate', 'back', 'nights', 'wheels', 'firm', 'hold'];
 let chBy = '', // the friend whose change is being taken in
+  chSlides = {}, // cities whose days were renumbered by this change: { id: by }
   chQuiet = false; // a change being taken back: nothing new to take back
 
 const chOff = (hold = S.hold) => (hold || '').startsWith('off'),
@@ -150,6 +151,15 @@ function chKept(p = S) {
     out.push({ key: 'in', kind: 'party', side: 'in', day: mine.from, title: 'The day you join' });
   if (mine?.to)
     out.push({ key: 'out', kind: 'party', side: 'out', day: mine.to, title: 'The day you leave' });
+  const huts = p === S || p.with === S.with ? cmnBooked() : null;
+  if (huts)
+    out.push({
+      key: 'huts',
+      kind: 'huts',
+      day: huts.day,
+      title: huts.n > 1 ? `${huts.n} beds on the walk` : 'Your bed on the walk',
+      city: huts.city,
+    });
   const work = p.work?.on ? Object.keys(p.work.days || {}).sort()[0] : '';
   if (work >= today) out.push({ key: 'work', kind: 'work', day: work, title: 'Hours at work' });
   return out;
@@ -166,11 +176,16 @@ function chLoosen(was, now) {
     const old = now.loose?.[b.key],
       same = old && (b.kind === 'tick' || old[0] === b.day),
       day = same ? old[0] : b.day,
-      role = same ? old[1] : b.kind === 'tick' ? `out:0` : before && chRole(b, before);
+      role = same ? old[1] : b.kind === 'tick' ? `out:0` : before && chRole(b, before),
+      [k, city, n] = (role || '').split(':'),
+      want = chWant(
+        k === 'city' && chSlides[city] ? `city:${city}:${+n + chSlides[city]}` : role || '',
+        after,
+      );
     if (!role) continue;
     const nights = same ? old[2] : before ? chSleeps(role, before) : 0;
     if (b.kind === 'tick' && !same && !before) continue;
-    if (chWant(role, after) === day && (!nights || chSleeps(role, after) === nights)) continue;
+    if (want === day && (!nights || chSleeps(role, after) === nights)) continue;
     out[b.key] = [day, role, nights];
   }
   return out;
@@ -194,12 +209,14 @@ function chMoved(text) {
   } catch {
     return;
   }
-  if (!was?.trip?.length || !S.trip.length || chShape(was) === chShape(S)) return;
+  // What can be taken back is this plan's own: with another plan it would put the old trip over it.
+  if (!was?.trip?.length || !S.trip.length) return chForget();
   const waits = (p) => (p.aside || []).map((x) => x.id).join();
   // Another plan came to the front (src/aside.js): nothing about this one changed.
-  if (waits(was) !== waits(S) || (was.with && S.with && was.with !== S.with)) return;
+  if (waits(was) !== waits(S) || (was.with && S.with && was.with !== S.with)) return chForget();
+  if (chShape(was) === chShape(S)) return;
   const lay = chLay(was);
-  if (lay && lay.last < tlToday()) return;
+  if (lay && lay.last < tlToday()) return chForget();
   S.loose = chLoosen(was, S);
   if (chBy) return;
   if (!chQuiet) chKeep(was);
@@ -235,10 +252,11 @@ function chUndos() {
     return [];
   }
 }
+const chForget = () => void (lvGet(CH_UNDO) && lvSet(CH_UNDO, ''));
 function chKeep(was) {
   const list = chUndos(),
     keep = {};
-  for (const k of [...CH_SHAPE, 'agreed', 'stays', 'with'])
+  for (const k of [...CH_SHAPE, 'agreed', 'stays', 'ski', 'with'])
     keep[k] = BY_CITY.includes(k)
       ? Object.fromEntries(was.trip.filter((id) => was[k]?.[id]).map((id) => [id, was[k][id]]))
       : (was[k] ?? '');
@@ -251,6 +269,18 @@ function chKeep(was) {
   else list.unshift({ at: Date.now(), say: chSaid(keep, S), was: keep });
   lvSet(CH_UNDO, JSON.stringify(list.slice(0, 5)));
 }
+// Keeps the plan after the first city `id` began `by` days sooner while its days kept their dates (feSlide
+// in src/edges.js): day 3 there is day 4 now, so what is booked for it still fits.
+function chSlid(id, by) {
+  chSlides = { [id]: by };
+  try {
+    persist();
+  } finally {
+    chSlides = {};
+  }
+  const [u, ...rest] = chUndos();
+  if (u) lvSet(CH_UNDO, JSON.stringify([{ ...u, slid: [id, by] }, ...rest]));
+}
 // The changes that can still be taken back: this plan's, and never past what a friend did since.
 const chBack = () => chUndos().filter((u) => (u.was.with || '') === S.with && u.was.trip.length);
 function chUndo(i = 0) {
@@ -258,6 +288,10 @@ function chUndo(i = 0) {
   if (!u) return;
   const { agreed, stays } = u.was,
     shape = Object.fromEntries(CH_SHAPE.map((k) => [k, u.was[k]]));
+  // Days renumbered since go back to their numbers: every change up to this one, the last first.
+  const slid = chBack()
+    .slice(0, i + 1)
+    .filter((x) => x.slid);
   chQuiet = true;
   try {
     Object.assign(S, shape, {
@@ -267,9 +301,23 @@ function chUndo(i = 0) {
       agreed: { ...agreed, ...S.agreed },
       stays: { ...stays, ...S.stays },
     });
+    for (const x of slid) {
+      const [id, by] = x.slid;
+      if (x.was.agreed?.[id]) S.agreed[id] = x.was.agreed[id];
+      else delete S.agreed[id];
+      S.ski = cleanSki({ ...S.ski, days: x.was.ski?.days });
+      cmnSlide(id, -by);
+      chSlides[id] = (chSlides[id] || 0) - by;
+    }
     persist();
+    const trip = dyShared();
+    for (const {
+      slid: [id],
+    } of trip ? slid : [])
+      if (S.agreed[id]) dyQueue(trip, id, Object.keys(S.agreed[id]).map(Number));
   } finally {
     chQuiet = false;
+    chSlides = {};
   }
   lvSet(CH_UNDO, JSON.stringify(chUndos().filter((x) => x.at < u.at)));
   route();

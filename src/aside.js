@@ -23,9 +23,12 @@ const asEnd = (p) =>
 // Everything a change of plan touches, for Undo.
 const asSnap = () =>
   JSON.parse(JSON.stringify({ ...S, old: undefined, saved: undefined, past: undefined }));
-function asUndo(was) {
+function asBack(was) {
   for (const k of [...AS_FIELDS, 'aside']) S[k] = was[k];
   persist();
+}
+function asUndo(was) {
+  asBack(was);
   route();
 }
 // The open plan steps aside. True when there was one worth keeping.

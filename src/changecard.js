@@ -5,7 +5,9 @@ const chIcon = (b) =>
     ? 'friends'
     : b.kind === 'work'
       ? 'work'
-      : (TK_KINDS[b.of || b.kind] || TK_KINDS.other)[1];
+      : b.kind === 'huts'
+        ? 'home'
+        : (TK_KINDS[b.of || b.kind] || TK_KINDS.other)[1];
 // "10 Jul → 10 Aug", "5 nights → 3", "10 Jul · Kyoto is out".
 function chWhen(b) {
   const day = `<span>${esc(chDay(b.day))}</span>`,
@@ -102,10 +104,13 @@ function chSettle(key, how) {
     party = b.kind === 'party' && cgMine(),
     work = S.work,
     ticks = S.checklist,
+    huts = b.kind === 'huts' && cmnBooked(),
+    beds = huts && lvGet('tr-' + huts.id),
     undo = () => {
       S.loose = loose;
       S.work = work;
       S.checklist = ticks;
+      if (huts) lvSet('tr-' + huts.id, beds);
       if (ticket) tkWrite([...tkList().filter((t) => t.id !== ticket.id), ticket]);
       if (item) chEdit(b, was);
       if (party) plQueue(S.with, [{ k: 'p:gparty', row: cgRowOf(party) }]);
@@ -134,6 +139,7 @@ function chSettle(key, how) {
       };
       plQueue(S.with, [{ k: 'p:gparty', row: cgRowOf(y) }]);
     }
+    if (huts) cmnRebook(huts.id, tpDays(b.day, b.want));
     if (b.kind === 'work') {
       const by = tpDays(b.day, b.want);
       S.work = {
@@ -146,6 +152,7 @@ function chSettle(key, how) {
     if (ticket && !tkWrite(tickets.filter((t) => t !== ticket))) return;
     // Anyone may say a group booking is cancelled; only whoever added it can delete it.
     if (item) chEdit(b, { done: false, starts_on: null, ends_on: null, starts_at: null });
+    if (huts) cmnRebook(huts.id, null);
     if (b.kind === 'tick') S.checklist = S.checklist.filter((x) => x !== b.key);
   }
   chDrop(key);

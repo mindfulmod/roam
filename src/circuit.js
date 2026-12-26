@@ -46,7 +46,7 @@ function crcState() {
     d = crcData(),
     way = d.ways[a.way],
     cities = way.stops.map(([id]) => id),
-    on = a.on && cities.every((id) => S.trip.includes(id)),
+    on = wkOn('buddha', a.on) && cities.every((id) => S.trip.includes(id)),
     // Off the trip, a day to travel sits between two places, as it does on one.
     starts = {};
   let day = a.from;
@@ -60,7 +60,7 @@ function crcState() {
   return { ...a, d, wayId: a.way, way, cities, on, starts, from: first, end };
 }
 const crcStay = (id) => S.days[id] || C[id].days;
-const crcLive = () => (crcAll().on && crcData() && crcState().on ? crcState() : null);
+const crcLive = () => (crcData() && crcState().on ? crcState() : null);
 const crcNepal = (st) => st.cities.includes('lumbini');
 const crcDone = (st, id) => {
   const s = st.d.stages[id],

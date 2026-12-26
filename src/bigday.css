@@ -52,6 +52,14 @@
   min-height: 32px;
   font-size: 15px;
 }
+/* Large text: the hour stands over its words. */
+html.tight .wg-road li {
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 0 10px;
+}
+html.tight .wg-road li > span {
+  grid-column: 2;
+}
 .wg-road i {
   display: grid;
   place-items: center;

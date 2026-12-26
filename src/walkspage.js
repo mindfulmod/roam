@@ -90,7 +90,7 @@ function cmnBedsHtml(st, i) {
       '',
     )}</div><label class="cmn-own"><span>Somewhere else</span><input type="text" id="cmn-own" maxlength="60" placeholder="Name of the hut or hotel" value="${own ? esc(bed.n) : ''}"></label>${
     bed
-      ? `<label class="cmn-ok"><input type="checkbox" id="cmn-booked" ${bed.ok ? 'checked' : ''}><b>Booked</b></label>`
+      ? `<label class="cmn-ok"><input type="checkbox" id="cmn-booked" ${bed.ok ? 'checked' : ''}><b>Booked</b>${bed.was ? `<small>It was for ${esc(jnDay(bed.was))}</small>` : ''}</label>`
       : ''
   }<div class="cmn-book">${external(
     night.hut?.url || st.d.huts.site[1],
@@ -108,7 +108,7 @@ function cmnSendText(st) {
     ...st.way.stages.map((s, i) => {
       const day = cmnDay(st, i),
         bed = beds.get(i);
-      return `${day ? jnDay(day) : `Day ${i + 1}`}: ${cmnTitle(s)}, ${cmnKm(s.km)}.${beds.has(i) ? ` Sleeping: ${bed ? `${bed.n}${bed.ok ? '' : ' (not booked yet)'}` : 'not picked yet'}` : ''}`;
+      return `${day ? jnDay(day) : `Day ${i + 1}`}: ${cmnTitle(s)}, ${cmnKm(s.km)}.${beds.has(i) ? ` Sleeping: ${bed ? `${bed.n}${bed.ok ? '' : ` (${cmnNot(bed).replace(/^./, (x) => x.toLowerCase())})`}` : 'not picked yet'}` : ''}`;
     }),
     back && `${st.end ? jnDay(tpShift(st.end, 1)) : 'Then'}: ${back.t}`,
     mute.length &&
@@ -207,7 +207,7 @@ function cmnNotes(st) {
 }
 // `act` is whose sheet the row opens (src/circuit.js draws with it too).
 function cmnRow({ id, act = 'cmn-open', ico, t, s, right, done, now, bed }) {
-  return `<li class="${done ? 'done' : ''}${now ? ' now' : ''}"><button type="button" data-action="${act}" data-id="${id}"><i>${icon(done ? 'check' : ico)}</i><span><b>${esc(t)}</b><small>${esc(s)}</small>${bed ? `<small class="cmn-bed${bed.ok ? ' ok' : ''}">${icon(bed.ok ? 'check' : 'home')}${esc(bed.n || 'Pick a bed')}</small>` : ''}</span><time>${esc(now ? 'Today' : right)}</time>${done ? '<span class="sr-only">Done</span>' : ''}</button></li>`;
+  return `<li class="${done ? 'done' : ''}${now ? ' now' : ''}"><button type="button" data-action="${act}" data-id="${id}"><i>${icon(done ? 'check' : ico)}</i><span><b>${esc(t)}</b><small>${esc(s)}</small>${bed ? `<small class="cmn-bed${bed.ok ? ' ok' : ''}">${icon(bed.ok ? 'check' : 'home')}${esc(bed.n || 'Pick a bed')}${bed.was ? ` · ${esc(cmnNot(bed).replace('B', 'b'))}` : ''}</small>` : ''}</span><time>${esc(now ? 'Today' : right)}</time>${done ? '<span class="sr-only">Done</span>' : ''}</button></li>`;
 }
 function cmnPackHtml(st) {
   const { pack, kit } = st.d;
@@ -279,9 +279,11 @@ function renderWalk(id, params, keep = null) {
 }
 function cmnPlan(id) {
   const st = cmnState(id),
-    was = { trip: S.trip, days: { ...S.days }, startDate: S.startDate, with: S.with },
+    was = asSnap(),
+    { on } = cmnAll(id),
     joins = cmnJoins(st),
     here = S.trip.includes(st.city),
+    waits = joins ? '' : jnMakeRoom(),
     at = joins && !here ? cmnAfter(st) : -1;
   let days = { ...S.days, [st.city]: cmnDays(st, st.gap) },
     { gap } = st;
@@ -297,6 +299,7 @@ function cmnPlan(id) {
       Object.assign(S, { days, startDate: tpShift(st.from, -gap) });
     }
   }
+  wkSet(id, true);
   persist();
   cmnSave(id, { on: true, gap });
   closeModal();
@@ -307,28 +310,24 @@ function cmnPlan(id) {
       : joins
         ? 'is on your trip now.'
         : 'is your trip now.';
-  toast(`${st.d.short} ${say}`, {
+  toast(`${st.d.short} ${say}${waits}`, {
     label: 'Undo',
     run() {
-      Object.assign(S, was);
-      persist();
-      cmnSave(id, { on: st.on, gap: st.gap });
+      asBack(was);
+      cmnSave(id, { on, gap: st.gap });
       jnRedraw();
     },
   });
 }
+const cmnIdx = (at) => cmnState(at).way.stages.findIndex((s) => s.id === cmnOpen);
 // The bed for the night of the open sheet. The sheet and the page under it say it at once.
 function cmnBedSet(at, bed, from) {
   const beds = { ...cmnAll(at).beds },
     focus = from.id ? '#' + from.id : `#cmn-beds [data-key="${CSS.escape(from.dataset.key)}"]`;
-  if (bed) beds[cmnOpen] = bed;
+  if (bed) beds[cmnOpen] = bed.ok ? { ...bed, day: cmnDay(cmnState(at), cmnIdx(at)) } : bed;
   else delete beds[cmnOpen];
   cmnSave(at, { beds });
-  const st = cmnState(at);
-  $('#cmn-beds').outerHTML = cmnBedsHtml(
-    st,
-    st.way.stages.findIndex((s) => s.id === cmnOpen),
-  );
+  $('#cmn-beds').outerHTML = cmnBedsHtml(cmnState(at), cmnIdx(at));
   $(focus)?.focus({ preventScroll: true });
   jnRedraw();
 }
@@ -351,7 +350,7 @@ document.addEventListener('click', (e) => {
     return cmnBedSet(at, was?.n === b.dataset.key ? null : { n: b.dataset.key, ok: false }, b);
   }
   if (action === 'cmn-plan') {
-    if (!S.trip.length || a.on || cmnJoins(cmnState(at))) return cmnPlan(at);
+    if (!S.trip.length || cmnJoins(cmnState(at))) return cmnPlan(at);
     return showModal(jnReplaceHtml('cmn-plan-yes', cmnData(at).the), 'Your trip');
   }
   if (action === 'cmn-plan-yes') return cmnPlan(at);

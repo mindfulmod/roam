@@ -98,6 +98,7 @@ test('a bed for each night: picked, booked, typed by hand, and shut when the hut
   assert.deepEqual(await page.evaluate(() => cmnAll('tmb').beds['t-chapieux']), {
     n: 'Refuge des Mottets',
     ok: true,
+    day: '2027-07-11',
   });
   await page.fill('#cmn-own', 'My aunt’s <b>chalet</b>');
   await page.press('#cmn-own', 'Tab');

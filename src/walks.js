@@ -56,11 +56,13 @@ function cmnAll(id) {
   cmnMemo[id] = [text, out];
   return out;
 }
+// Is the open plan for this walk?
+const cmnMyWalk = (id) => wkOn(id, cmnAll(id).on);
 function cmnState(id) {
   const a = cmnAll(id),
     d = cmnData(id),
     city = CMN_CITIES[id],
-    on = a.on && S.trip.includes(city),
+    on = cmnMyWalk(id) && S.trip.includes(city),
     wayId = Object.hasOwn(d.ways, a.way) ? a.way : Object.keys(d.ways)[0],
     w = d.ways[wayId],
     // Ways that share stages name them, and `stages` beside them has each once.
@@ -83,27 +85,67 @@ function cmnState(id) {
 }
 // The walks on the trip. More than one can be: Japan has two.
 const cmnLive = () =>
-  CMN_IDS.filter((id) => cmnAll(id).on && cmnData(id) && S.trip.includes(CMN_CITIES[id])).map(
+  CMN_IDS.filter((id) => cmnMyWalk(id) && cmnData(id) && S.trip.includes(CMN_CITIES[id])).map(
     cmnState,
   );
 const cmnDay = (st, i) => st.from && tpShift(st.from, i);
 const cmnDone = (st, id, day) =>
   Boolean(st.done[id] || (st.on && day && nuDone(day).includes('walk-' + id)));
 // The nights between stages, each with the bed picked for it. A way that ends far from town (`out`)
-// sleeps there too, and goes back the next day.
+// sleeps there too, and goes back the next day. A bed is booked for a date (`day`): when the walk moves
+// it is not booked any more, and `was` says which night it was for.
 const cmnNights = (st) =>
   st.d.huts
     ? st.way.stages.slice(0, st.way.out ? undefined : -1).map((s, i) => {
-        const bed = st.beds[s.id] || null;
+        const day = cmnDay(st, i),
+          b = st.beds[s.id],
+          was = b?.ok && day && validDate(b.day) && b.day !== day ? b.day : '',
+          bed = b ? { ...b, ok: Boolean(b.ok && !was), was } : null;
         return {
           s,
           i,
-          day: cmnDay(st, i),
+          day,
           bed,
           hut: st.d.beds[s.beds].find((h) => h.n === bed?.n),
         };
       })
     : [];
+// The beds booked for a date still to come, as one booking for what no longer fits when the trip moves
+// (chKept in src/changed.js): { id, city, day: the first night, n }, or null.
+function cmnBooked() {
+  for (const id of CMN_IDS.filter(cmnMyWalk)) {
+    const days = Object.values(cmnAll(id).beds)
+      .filter((b) => b.ok && validDate(b.day) && b.day >= tlToday())
+      .map((b) => b.day)
+      .sort();
+    if (days.length) return { id, city: CMN_CITIES[id], day: days[0], n: days.length };
+  }
+  return null;
+}
+// Those beds, changed at the huts to `by` days later, or cancelled (null).
+function cmnRebook(id, by) {
+  const a = cmnAll(id),
+    move = (b) =>
+      !b.ok || !validDate(b.day)
+        ? b
+        : by === null
+          ? { n: b.n, ok: false }
+          : { ...b, day: tpShift(b.day, by) };
+  lvSet(
+    'tr-' + id,
+    JSON.stringify({
+      ...a,
+      beds: Object.fromEntries(Object.entries(a.beds).map(([k, b]) => [k, move(b)])),
+    }),
+  );
+}
+// The stay a walk is in begins `by` days sooner, and the walk keeps its dates.
+function cmnSlide(city, by) {
+  for (const id of CMN_IDS.filter((x) => CMN_CITIES[x] === city && cmnMyWalk(x))) {
+    const a = cmnAll(id);
+    lvSet('tr-' + id, JSON.stringify({ ...a, gap: Math.max(0, a.gap + by) }));
+  }
+}
 // The hut nights of a stay in this city, for its price: dinner, bunk and breakfast each, and the
 // little that is left to buy on those days.
 function cmnHutCost(c, days, people, nights) {
@@ -178,6 +220,8 @@ function cmnTrail(date) {
   }
   return null;
 }
+// "Not booked yet", or the night it was booked for before the walk moved.
+const cmnNot = (bed) => (bed.was ? `Booked for ${chDay(bed.was)}` : 'Not booked yet');
 // Today on the trail: tonight's bed, the way out, the cold at the top, and where the signal goes. The
 // town's shops, late streets and buses are somebody else's day (rdMoment in src/ready.js).
 function cmnTodayHtml(date, h) {
@@ -188,7 +232,7 @@ function cmnTodayHtml(date, h) {
     cold = Math.round(((s.high[1] - C[st.city].height) * 6.5) / 1000),
     row = (ico, b, small) =>
       `<a class="rd-line hi-today" href="#/journey/${st.id}?step=${s.id}">${icon(ico)}<span><b>${esc(b)}</b><small>${esc(small)}</small></span></a>`;
-  return `<div class="hi-todaybox">${sleeps ? row('home', bed ? `Tonight: ${bed.n}` : 'No bed picked for tonight', bed ? `${bed.ok ? 'Booked' : 'Not booked yet'}${h < 17 ? ' · be there by 6 pm' : ''}` : h < 12 ? 'Ring a hut before you set off' : 'Ring a hut now') : ''}${h < 17 ? row('route', 'Tired, or a storm coming?', 'Turn back early. See the ways out') : ''}${h < 15 && cold > 4 ? row('thermo', `About ${cold}° colder at the top`, `${s.high[0]}, ${s.high[1].toLocaleString('en-CA')} m`) : ''}${h < 12 && s.mute ? row('phone', 'Often no phone signal today', 'Send your “I’m OK” before you go') : ''}</div>`;
+  return `<div class="hi-todaybox">${sleeps ? row('home', bed ? `Tonight: ${bed.n}` : 'No bed picked for tonight', bed ? `${bed.ok ? 'Booked' : cmnNot(bed)}${h < 17 ? ' · be there by 6 pm' : ''}` : h < 12 ? 'Ring a hut before you set off' : 'Ring a hut now') : ''}${h < 17 ? row('route', 'Tired, or a storm coming?', 'Turn back early. See the ways out') : ''}${h < 15 && cold > 4 ? row('thermo', `About ${cold}° colder at the top`, `${s.high[0]}, ${s.high[1].toLocaleString('en-CA')} m`) : ''}${h < 12 && s.mute ? row('phone', 'Often no phone signal today', 'Send your “I’m OK” before you go') : ''}</div>`;
 }
 // Where you are, for the message to someone at home (src/safe.js).
 function cmnWhere(date) {
@@ -196,7 +240,8 @@ function cmnWhere(date) {
   return t
     ? [
         `I’m walking ${t.st.d.the}. Today: ${cmnTitle(t.s)}.`,
-        t.bed && `Tonight: ${t.bed.n}${t.bed.ok ? '' : ' (not booked yet)'}.`,
+        t.bed &&
+          `Tonight: ${t.bed.n}${t.bed.ok ? '' : ` (${cmnNot(t.bed).replace(/^./, (x) => x.toLowerCase())})`}.`,
         `The day ends here: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.s.q)}`,
       ].filter(Boolean)
     : null;
@@ -311,20 +356,23 @@ const cmnReadyRows = () =>
       first = late || left[0],
       fits = cmnFits(st),
       nights = cmnNights(st),
-      none = nights.filter((x) => !x.bed?.ok).length;
+      none = nights.filter((x) => !x.bed?.ok).length,
+      moved = nights.filter((x) => x.bed?.was).length;
     return {
       id: 'walk-' + st.id,
       ico: 'walk',
       title: `${st.d.short}: before you walk`,
       short: !fits
         ? `${C[st.city].name} needs more days for this walk`
-        : none && none < nights.length
-          ? `${none} night${none > 1 ? 's' : ''} still without a bed`
-          : first
-            ? `Next: ${first.t}${first.when ? ` · ${first.when}` : ''}`
-            : 'All ticked',
+        : moved
+          ? `${moved} bed${moved > 1 ? 's' : ''} booked for another night`
+          : none && none < nights.length
+            ? `${none} night${none > 1 ? 's' : ''} still without a bed`
+            : first
+              ? `Next: ${first.t}${first.when ? ` · ${first.when}` : ''}`
+              : 'All ticked',
       due: 200,
-      warn: !fits || Boolean(late),
+      warn: !fits || Boolean(late || moved),
       auto: fits && !left.length,
       more: `<p>${left.length ? `${left.length} of ${list.length} still to do.` : 'Everything is ticked.'}</p><a class="btn light small" href="#/journey/${st.id}">${icon('walk')} Open the plan</a>`,
     };

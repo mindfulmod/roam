@@ -19,6 +19,8 @@ People rely on this for an act of worship. Three rules:
   to go row, and `jnEntry` swaps the tourist visa for a Hajj visa.
 - A ticket or train within three hours still leads over a rite.
 - Choices, ticks and counts stay on the phone (`tr-journey`). They are never sent anywhere.
+- Which plan a journey is for is in the plan itself (`S.walks`, `wkOn`), so another trip to the same city is
+  not that journey. Putting one on in place of a trip sets that trip aside whole (`jnMakeRoom`).
 
 ## The data
 

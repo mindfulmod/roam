@@ -116,7 +116,8 @@ async function wgFind() {
 // What didn't fit, put right (wgWarn).
 function wgPutRight(id) {
   const first = S.trip[0],
-    last = S.trip.at(-1);
+    last = S.trip.at(-1),
+    trip = dyShared();
   if (id === 'start') {
     const from = wgStart();
     S.startDate = from < tlToday() ? tlToday() : from;
@@ -124,8 +125,22 @@ function wgPutRight(id) {
     // The same days as before, and one more in the first city.
     S.days = { ...S.days, [first]: tfDays(first) + 1 };
     S.startDate = tpShift(S.startDate, -1);
+    const set = S.agreed[first];
+    if (set)
+      S.agreed[first] = Object.fromEntries(
+        Object.entries(set).map(([n, list]) => [Number(n) + 1, list]),
+      );
+    feSlide(first, 1);
   } else S.days = { ...S.days, [last]: tfDays(last) + 1 };
-  persist();
+  if (id !== 'sooner') persist();
+  else {
+    chSlid(first, 1);
+    if (trip && S.agreed[first]) {
+      dyFreeze(first);
+      persist();
+      dyQueue(trip, first, Object.keys(S.agreed[first]).map(Number));
+    }
+  }
   rerenderTrip();
   chToast();
 }
