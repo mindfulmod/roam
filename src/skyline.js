@@ -372,7 +372,7 @@ const SKY_MARKS = {
 // the city's details (spec.d), so a phone only downloads the ones it shows. A recipe is a string of
 // one-letter steps, painted in order. Units are strip px, x from the landmark's centre line, y up
 // from the ground.
-//   Colours  F ink, S shaded ink, L paper (windows, joints), O white wall with an ink edge, W warm wall, A orange, Y gold,
+//   Colours  F ink, S shaded ink, L paper (windows, joints), H open air (a gap that is never lit), O white wall with an ink edge, W warm wall, A orange, Y gold,
 //            E green, B blue, K black in both themes
 //   T dx dy s  move and scale everything after it (T alone resets)
 //   Before a shape:  ~ also mirrored,  x n dx  n copies side by side,  + n dy  n copies upward
@@ -387,6 +387,7 @@ const SKY_TONES = {
   F: 'f',
   S: 's',
   L: 'l',
+  H: 'l sk-gap',
   O: 'o',
   W: 'w',
   A: 'a',
@@ -472,10 +473,23 @@ function skDraw(recipe) {
     T = [0, 0, 1],
     mirror = false,
     nx = [1, 0],
-    ny = [1, 0];
+    ny = [1, 0],
+    lit = '';
+  // In the evening more than half of its windows are lit (.sk-night in src/night.css). A window is an
+  // arch in paper colour, or a small upright block of it that comes in a row.
+  // A big piece in paper colour is a white wall or snow, not glass: in the evening it takes the dusk (.sk-th).
+  const lamp = skRand(recipe),
+    isWall = (k, size) =>
+      tone === 'l' && size > (k === 'g' || k === 'n' ? 520 : 130) && !(k === 'c' && size > 1900),
+    isWindow = (k, w, h) =>
+      tone === 'l' &&
+      w <= 14 &&
+      h <= 26 &&
+      (k === 'g' || k === 'n' || (k === 'r' && nx[0] * ny[0] > 1 && w >= 1.2 && h >= w * 0.7));
   const flush = () => {
     if (open) out += `<path class="sk-t${openTone}" d="${open}"/>`;
-    open = '';
+    if (lit) out += `<path class="sk-night sk-lit" d="${lit}"/>`;
+    open = lit = '';
   };
   const seen = (x, y) => {
     top = Math.max(top, y);
@@ -499,7 +513,9 @@ function skDraw(recipe) {
               oy = v * ny[1];
             const X = (x) => tx + s * side * (x + ox),
               Y = (y) => ty + s * (y + oy);
-            let d, w;
+            let d,
+              w,
+              size = 0;
             if (run) {
               const sym = k === 'q' || k === 'e',
                 from = line || sym ? 1 : 0;
@@ -513,6 +529,13 @@ function skDraw(recipe) {
               pts = pts.map(([x, y]) => [X(x), Y(y)]);
               pts.forEach((p) => seen(p[0], p[1]));
               pts = pts.map(([x, y]) => [x, -y]);
+              if (!line)
+                size = Math.abs(
+                  pts.reduce((sum, [x, y], i) => {
+                    const [x2, y2] = pts[(i + 1) % pts.length];
+                    return sum + (x * y2 - x2 * y) / 2;
+                  }, 0),
+                );
               d = SKY_RUNS[k === 'q' ? 'y' : k === 'e' ? 'b' : k](pts);
               w = line ? a[0] * s : 0;
             } else {
@@ -524,6 +547,8 @@ function skDraw(recipe) {
               for (let i = 2; i < b.length; i++) if (i < fixed) b[i] = a[i] * s;
               if (k === 't' && b[4]) b[4] *= side;
               d = SKY_SHAPES[k](...b);
+              size =
+                k === 'c' ? 3 * b[2] * (b[3] ?? b[2]) : k === 't' ? (b[2] * b[3]) / 2 : b[2] * b[3];
               if (k === 'c') seen(Math.abs(b[0]) + b[2], b[1] + (b[3] ?? b[2]));
               else seen(Math.abs(b[0]) + b[2] / 2, b[1] + (k === 'z' ? b[4] : b[3]));
             }
@@ -531,9 +556,11 @@ function skDraw(recipe) {
               flush();
               out += `<path class="sk-t${tone} sk-ln" stroke-width="${skN(w)}" d="${d}"/>`;
             } else {
-              if (openTone !== tone) flush();
-              openTone = tone;
+              const ink = isWall(k, size) ? 'l sk-th' : tone;
+              if (openTone !== ink) flush();
+              openTone = ink;
               open += d;
+              if (isWindow(k, a[2] * s, a[3] * s) && lamp() < 0.62) lit += d;
             }
           }
       mirror = false;
@@ -1037,7 +1064,7 @@ function skylineSvg(id, spec, title = '', se = null, part = null) {
   let sun =
     sx === null || se?.light === 'polar'
       ? ''
-      : `<mask id="${uid}s" maskUnits="userSpaceOnUse" x="0" y="0" width="${SKY_W}" height="${SKY_H}"><rect width="${SKY_W}" height="${SKY_H}" fill="#fff"/><path d="${sunCut}"/></mask><circle class="sk-sun" cx="${skN(sx)}" cy="${sy}" r="${sr}" mask="url(#${uid}s)"/>`;
+      : `<mask id="${uid}s" maskUnits="userSpaceOnUse" x="0" y="0" width="${SKY_W}" height="${SKY_H}"><rect width="${SKY_W}" height="${SKY_H}" fill="#fff"/><path d="${sunCut}"/></mask><circle class="sk-sun${bright ? ' sk-up' : ''}" cx="${skN(sx)}" cy="${sy}" r="${sr}" mask="url(#${uid}s)"/>`;
   let dash = '';
   for (let x = 8; x < SKY_W; x += 30) dash += skRect(x, SKY_G + 8.2, 15, 1.8);
   const frontCut = cut
@@ -1052,11 +1079,21 @@ function skylineSvg(id, spec, title = '', se = null, part = null) {
       se?.snow && d ? `<path class="sk-snow" d="${d}"${mask ? ` mask="url(#${mask})"` : ''}/>` : '',
     down = se?.snow ? ` transform="translate(0 ${se.snow === 2 ? 6 : 3})"` : '',
     // Lamps lit in the windows while the days are short.
-    lamps = (d) => (night && d ? `<path class="sk-lamps" d="${d}"/>` : '');
+    // In dark mode most of them are lit every month.
+    lamps = (d) =>
+      !d
+        ? ''
+        : night
+          ? `<path class="sk-lamps" d="${d}"/>`
+          : `<path class="sk-lamps sk-night" d="${skLit(d, skRand(id + 'lit'))}"/>`;
   const midD = skFieldPath(fields[2]) + mid[0];
+  const eve = part
+    ? { sky: '', street: '' }
+    : skEvening(id, se, { marks, inWater, bright, sx, sy });
   if (part) ((on.sky = on.clouds = on.falls = dash = ''), (sun = ''));
   return (
     `<svg class="skyline${se?.snow === 2 ? ' sk-deep' : ''}" viewBox="0 0 ${SKY_W} ${SKY_H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${title}">` +
+    `<g class="sk-eve">${eve.sky}</g>` +
     on.sky +
     sun +
     (on.clouds || '') +
@@ -1074,6 +1111,7 @@ function skylineSvg(id, spec, title = '', se = null, part = null) {
     white(midD) +
     `<g${down}>${lamps(mid[1])}<path class="sk-mid" d="${midD}"${mid[1] ? ` mask="url(#${uid}m)"` : ''}/></g>` +
     on.trees +
+    eve.street +
     frontCut +
     `<g${cut ? ` mask="url(#${uid}f)"` : ''}><g class="sk-front">${front}</g>${acc ? `<g class="sk-acc">${acc}</g>` : ''}</g>` +
     (own
@@ -1087,6 +1125,59 @@ function skylineSvg(id, spec, title = '', se = null, part = null) {
     on.falls +
     `</svg>`
   );
+}
+
+// ---------- The evening ----------
+// The same street after sunset, for dark mode: the last light in flat bands over the roofs, stars and
+// a moon, windows and street lamps lit. All of it is in every drawing and only shows in the dark
+// (.sk-night in src/night.css), so nothing is drawn again when the phone changes over.
+// Two windows in three.
+const skLit = (d, rnd) =>
+  d
+    .split(/(?=M)/)
+    .filter(() => rnd() < 0.66)
+    .join('');
+const skStar = (x, y, r) =>
+  `M${skN(x)} ${skN(y - 2 * r)}L${skN(x + r * 0.5)} ${skN(y - r * 0.5)}L${skN(x + 2 * r)} ${skN(y)}L${skN(x + r * 0.5)} ${skN(y + r * 0.5)}L${skN(x)} ${skN(y + 2 * r)}L${skN(x - r * 0.5)} ${skN(y + r * 0.5)}L${skN(x - 2 * r)} ${skN(y)}L${skN(x - r * 0.5)} ${skN(y - r * 0.5)}Z`;
+function skEvening(id, se, { marks, inWater, bright, sx, sy }) {
+  const rnd = skRand(id + 'evening');
+  let sky = '',
+    street = '';
+  // The glow, a band at a time, each a little closer to the ground.
+  for (const [n, y] of [118, 156, 190, 220].entries()) {
+    const a = 5 + rnd() * 6,
+      b = rnd() < 0.5 ? a : -a;
+    sky += `<path class="sk-night sk-dusk${n}" d="M0 ${y}C200 ${skN(y - b)} 400 ${skN(y - b)} 600 ${y}S1000 ${skN(y + b)} 1200 ${y}V${SKY_G}H0Z"/>`;
+  }
+  // Stars, unless it is raining or snowing, the night is white, or the month has drawn its own.
+  if (!bright && !se?.falls && !['polar', 'short'].includes(se?.light)) {
+    let d = '';
+    for (let i = 0; i < 24; i++) {
+      const x = ((i + rnd()) / 24) * SKY_W,
+        y = 62 + rnd() * 78;
+      if (sx === null || Math.abs(x - sx) > 48) d += skStar(x, y, 0.8 + rnd() * 1.3);
+    }
+    sky += `<path class="sk-night sk-star" d="${d}"/>`;
+  }
+  // The young moon of an evening, where the sun stood. Its lit side leans as it does there: to the
+  // right in the far north, lying like a boat at the equator, to the left in the south.
+  if (sx !== null && !bright && se?.light !== 'polar' && se?.falls !== 'rain')
+    sky += `<path class="sk-night sk-moon" transform="translate(${skN(sx)} ${skN(sy - 14)}) rotate(${skN(90 - (se?.lat ?? 40))})" d="M0 -23A23 23 0 0 1 0 23A29 29 0 0 0 0 -23Z"/>`;
+  // Street lamps, clear of the landmarks and the water.
+  let posts = '',
+    bulbs = '',
+    halos = '';
+  for (let x = 30 + rnd() * 40; x < SKY_W - 20; x += 88 + rnd() * 26) {
+    if (inWater(x)) continue;
+    if (marks.some((m) => Math.abs(m.x - x) < (m.own ? m.own.half * m.s * 0.9 : 26 * m.s)))
+      continue;
+    posts += `M${skN(x)} ${SKY_G}v-25q0 -5 5 -5h3`;
+    bulbs += skCirc(x + 9, SKY_G - 28.6, 2.7);
+    halos += skCirc(x + 9, SKY_G - 28.6, 11);
+  }
+  if (posts)
+    street = `<path class="sk-night sk-post" d="${posts}"/><path class="sk-night sk-halo" d="${halos}"/><path class="sk-night sk-lamps" d="${bulbs}"/>`;
+  return { sky, street };
 }
 
 // ---------- The month ----------
@@ -1207,7 +1298,7 @@ function skSeason(id, se, { fields, marks, inWater, ground, sx, sy, sr }) {
         y = 48 + rnd() * 80,
         r = 1.1 + rnd() * 1.5;
       if (se.light === 'short' && Math.abs(x - sx) < 60) continue;
-      d += `M${skN(x)} ${skN(y - 2 * r)}L${skN(x + r * 0.5)} ${skN(y - r * 0.5)}L${skN(x + 2 * r)} ${skN(y)}L${skN(x + r * 0.5)} ${skN(y + r * 0.5)}L${skN(x)} ${skN(y + 2 * r)}L${skN(x - r * 0.5)} ${skN(y + r * 0.5)}L${skN(x - 2 * r)} ${skN(y)}L${skN(x - r * 0.5)} ${skN(y - r * 0.5)}Z`;
+      d += skStar(x, y, r);
     }
     out.sky += path('sk-star', d);
   }

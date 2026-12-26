@@ -70,6 +70,7 @@ function citySeason(c, m) {
     light = seLight(lat, m),
     se = {
       m,
+      lat,
       light: light.sun,
       hours: light.hours,
       snow: 0,

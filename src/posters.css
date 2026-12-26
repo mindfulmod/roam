@@ -1,11 +1,11 @@
 /* A trip's drawn poster (src/posters.js, drawn by src/poster.js). Where one stands it takes the size of
-   the photo it stands for; it is a print, so it looks the same on a dark page. */
+   the photo it stands for. */
 .poster {
   background: #ecd9bd;
   object-fit: cover;
 }
 .po-wait {
-  background: linear-gradient(#ecd9bd 62%, #a9ab86 62%);
+  background: linear-gradient(var(--po-sky, #ecd9bd) 62%, var(--po-hill, #a9ab86) 62%);
 }
 .tripcover .tc-pics > .poster,
 .shared-hero > .poster {

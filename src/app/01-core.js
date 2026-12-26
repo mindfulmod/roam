@@ -1433,11 +1433,11 @@ function photoSrc(p, lazy, small) {
     if (imgs.length) fit(imgs);
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
-// A photo's own soft colour while it loads, and its focus point (data/photo-look.json), so a crop
+// A photo's own soft colour while it loads (img.photo in src/styles.css; deeper in dark mode), and its focus point (data/photo-look.json), so a crop
 // keeps the subject.
 function photoStyle(p) {
   const st = [];
-  if (/^#[0-9a-f]{6}$/.test(p.tone || '')) st.push(`background-color:${p.tone}`);
+  if (/^#[0-9a-f]{6}$/.test(p.tone || '')) st.push(`--tone:${p.tone}`);
   if (Array.isArray(p.f)) st.push(`object-position:${p.f[0]}% ${p.f[1]}%`);
   return st.length ? ` style="${st.join(';')}"` : '';
 }

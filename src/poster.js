@@ -69,8 +69,8 @@ const PO_CSS =
   '.sk-front{fill:var(--f)}.sk-acc{fill:var(--a)}.sk-own path{fill:currentColor}' +
   '.sk-own .sk-ln{fill:none;stroke:currentColor;stroke-linejoin:round}' +
   '.sk-tf,.sk-to{color:var(--f)}.sk-ts{color:var(--s)}.sk-tl{color:var(--p)}.sk-tw{color:var(--w)}' +
-  '.sk-ta{color:var(--a)}.sk-ty{color:var(--y)}.sk-te{color:var(--e)}.sk-tb{color:var(--b)}.sk-tk{color:var(--f)}' +
-  '.sk-own .sk-to:not(.sk-ln){fill:var(--p);stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}' +
+  '.sk-ta{color:var(--a)}.sk-ty{color:var(--y)}.sk-te{color:var(--e)}.sk-tb{color:var(--b)}.sk-tk{color:var(--k)}' +
+  '.sk-th{color:var(--h)}.sk-own .sk-to:not(.sk-ln){fill:var(--h);stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}' +
   '.sk-snow,.sk-cap{fill:#f7fafa}.sk-iced path,.sk-iced .sk-to:not(.sk-ln){color:#f7fafa!important;fill:#f7fafa!important}' +
   '.sk-iced .sk-ln{fill:none!important}.sk-wood,.sk-stem{fill:none;stroke-linecap:round;stroke-linejoin:round}' +
   '.sk-wood{stroke:var(--s)}.sk-stem{stroke:var(--e)}.sk-fresh{fill:#a9b876}.sk-green,.sk-yellow-lit{fill:var(--g)}' +
@@ -78,7 +78,20 @@ const PO_CSS =
   '.sk-violet,.sk-fl-v{fill:#8f6fba}.sk-red,.sk-gold2{fill:#c9402a}.sk-lamps,.sk-yellow,.sk-gold1,.sk-fl-y{fill:#e5a832}' +
   '.sk-gold,.sk-fl-a{fill:#e7764b}.sk-fl-b{fill:#3f6d8c}' +
   '.sk-fresh-lit,.sk-green-lit,.sk-violet-lit,.sk-red-lit,.sk-gold-lit{fill:#fff;opacity:.22}';
-function poTown(far, [out, near, , hill0, hill1, house]) {
+const PO_DAY_CSS = '.sk-night{display:none}',
+  PO_NIGHT_CSS =
+    '.sk-lit{fill:#f2b84f!important}.sk-lamps{fill:#f2b84f}.sk-snow,.sk-cap{fill:#a9b8c2}.sk-iced path,.sk-iced .sk-to:not(.sk-ln){color:#a9b8c2!important;fill:#a9b8c2!important}.sk-iced .sk-ln{fill:none!important}';
+// The same poster after sunset, for dark mode: every ink keeps a trace of itself, so a trip under the
+// blossom and one in the desert still differ.
+const poNight = ([out, near, , hill0, hill1, house], pale) => [
+  poMix(out, '#17120f', 0.8),
+  poMix(poMix(near, '#c2602f', 0.6), '#2a1a13', 0.5),
+  '#f6e7c6',
+  poMix(hill0, '#1d1713', pale ? 0.62 : 0.74),
+  poMix(hill1, '#14100e', pale ? 0.66 : 0.78),
+  poMix(house, '#2a1d17', 0.6),
+];
+function poTown(far, [out, near, , hill0, hill1, house], night) {
   const sky = poMix(out, near, 0.7),
     t = far * 0.42,
     v = {
@@ -86,10 +99,13 @@ function poTown(far, [out, near, , hill0, hill1, house]) {
       l1: poMix(poMix(hill0, hill1, 0.35), sky, 0.25 + t * 0.5),
       bk: poMix(house, sky, 0.5 + t * 0.3),
       md: poMix(house, sky, t * 0.7),
-      f: poMix(PO_INK, sky, t * 0.75),
-      s: poMix('#6f5a4e', sky, t * 0.8),
+      f: poMix(night ? '#e9dfd0' : PO_INK, sky, t * 0.75),
+      s: poMix(night ? '#a18d7f' : '#6f5a4e', sky, t * 0.8),
       w: poMix(poMix(house, PO_INK, 0.12), sky, t * 0.7),
-      p: poMix(PO_PAPER, sky, t * 0.4),
+      p: poMix(night ? '#2b1d15' : PO_PAPER, sky, t * 0.4),
+      // Black is black at any hour: the Kaaba.
+      k: poMix(night ? '#100d0b' : PO_INK, sky, t * 0.75),
+      h: poMix(night ? '#75767b' : PO_PAPER, sky, t * 0.4),
       a: poMix(PO_ORANGE, sky, t * 0.6),
       y: poMix('#d99a2b', sky, t * 0.6),
       e: poMix('#4d6b4a', sky, t * 0.8),
@@ -142,7 +158,7 @@ const poArch = (x, y, w, h) =>
 // none; main: the longest stay, whose season is the sky's), who: [{ pic, color }] }; `lands`: each country's pattern as SVG text, where it is to hand. w x h in the drawing's
 // own units: 1200 x 800 for a cover, 1200 x 1500 for one to send, 600 x 600 for a small ticket.
 let poSeq = 0;
-function posterSvg(trip, lands = {}, w = 1200, h = 800) {
+function posterSvg(trip, lands = {}, w = 1200, h = 800, evening = false) {
   const small = w <= 600,
     uid = 'po' + poSeq++,
     rnd = skRand('poster' + trip.seed + trip.ids.join()),
@@ -154,9 +170,11 @@ function posterSvg(trip, lands = {}, w = 1200, h = 800) {
     lead = seasons.get(main) || null,
     choice = poInks(lead, main.c),
     inkName = choice[Math.floor(deal[0] * choice.length)],
-    inks = PO_INKS[inkName],
+    // Where the sun hardly sets, the evening looks like the day.
+    night = evening && !['midnight', 'long'].includes(lead?.light),
+    inks = night ? poNight(PO_INKS[inkName], lead?.snow > 0) : PO_INKS[inkName],
     [out, near, sunInk, hill0, hill1] = inks,
-    dark = inkName === 'night' || inkName === 'polar',
+    dark = night || inkName === 'night' || inkName === 'polar',
     flip = deal[1] < 0.5,
     X = (x) => (flip ? w - x : x),
     tall = h > w,
@@ -213,7 +231,7 @@ function posterSvg(trip, lands = {}, w = 1200, h = 800) {
     // Rings of light round the sun.
     for (const [i, r] of [1, 0.74, 0.54, 0.38, 0.25, 0.15].entries())
       art += `<circle cx="${skN(sx)}" cy="${skN(sy)}" r="${skN(reach * r)}" fill="${poMix(out, near, (i + 1) / 6)}"/>`;
-  if (dark || lead?.aurora) {
+  if ((dark && !(night && lead?.falls === 'rain')) || lead?.aurora) {
     let d = '';
     for (let i = 0; i < (small ? 14 : 46); i++) {
       const x = rnd() * w,
@@ -237,7 +255,7 @@ function posterSvg(trip, lands = {}, w = 1200, h = 800) {
         .reverse();
       art += `<path d="${skSmooth(pts)}L${skSmooth(foot).slice(1)}Z" fill="${tone}" opacity=".5"/>`;
     }
-  if (lead?.light !== 'polar') {
+  if (lead?.light !== 'polar' && !(night && lead?.falls === 'rain')) {
     // The sun, cut by three lines as over every skyline; a moon in the dark months is whole.
     let gaps = '';
     if (!dark)
@@ -247,7 +265,12 @@ function posterSvg(trip, lands = {}, w = 1200, h = 800) {
         [0.75, 0.11],
       ])
         gaps += skRect(sx - sr - 2, sy + y * sr, 2 * sr + 4, t * sr);
-    art += `<mask id="${uid}s"><rect width="${w}" height="${h}" fill="#fff"/><path d="${gaps}"/></mask><circle cx="${skN(sx)}" cy="${skN(sy)}" r="${skN(sr)}" fill="${sunInk}" mask="url(#${uid}s)"/>`;
+    if (night) {
+      // A young moon, leaning as it does over that city.
+      const r = sr * 0.8;
+      art += `<path transform="translate(${poPt(sx, sy)}) rotate(${skN(90 - main.c.lat)})" d="M0 ${skN(-r)}A${skN(r)} ${skN(r)} 0 0 1 0 ${skN(r)}A${skN(r * 1.26)} ${skN(r * 1.26)} 0 0 0 0 ${skN(-r)}Z" fill="${sunInk}"/>`;
+    } else
+      art += `<mask id="${uid}s"><rect width="${w}" height="${h}" fill="#fff"/><path d="${gaps}"/></mask><circle cx="${skN(sx)}" cy="${skN(sy)}" r="${skN(sr)}" fill="${sunInk}" mask="url(#${uid}s)"/>`;
   }
   if (lead?.falls === 'rain' || (!dark && !small && deal[6] < 0.45 && cut !== 2)) {
     // Clouds as the skylines cut them; a dry month has a few, a wet one a skyful.
@@ -260,12 +283,12 @@ function posterSvg(trip, lands = {}, w = 1200, h = 800) {
       if (!wet && Math.abs(x - sx) < sr + 60 * s) continue;
       d += `M${poPt(x - 44 * s, y)}a${skN(13 * s)} ${skN(13 * s)} 0 0 1 ${poPt(9 * s, -24 * s)}a${skN(20 * s)} ${skN(20 * s)} 0 0 1 ${poPt(37 * s, -9 * s)}a${skN(17 * s)} ${skN(17 * s)} 0 0 1 ${poPt(30 * s, 10 * s)}a${skN(12 * s)} ${skN(12 * s)} 0 0 1 ${poPt(8 * s, 23 * s)}Z`;
     }
-    art += `<path d="${d}" fill="${poMix(near, '#ffffff', 0.45)}" opacity=".92"/>`;
+    art += `<path d="${d}" fill="${night ? poMix(near, '#6d7780', 0.6) : poMix(near, '#ffffff', 0.45)}" opacity=".92"/>`;
   }
 
   // ---- the far land: the sea where the trip keeps to the coast, else pale ranges ----
   if (sea) {
-    const blue = poMix(poMix(out, '#3f7f92', 0.6), near, 0.15),
+    const blue = poMix(poMix(out, night ? '#25424d' : '#3f7f92', 0.6), near, 0.15),
       y0 = yBack - h * 0.02;
     let glint = '';
     for (let i = 0; i < 9; i++) {
@@ -323,7 +346,9 @@ function posterSvg(trip, lands = {}, w = 1200, h = 800) {
     if (src) {
       const size = /width="([\d.]+)" height="([\d.]+)"/.exec(src),
         k = (small ? 2.6 : 1.7) * (1 - t.far * 0.45),
-        pen = poMix(tone, pale || dark ? PO_INK : PO_PAPER, pale ? 0.3 : 0.55),
+        pen = night
+          ? poMix(tone, PO_PAPER, 0.3)
+          : poMix(tone, pale || dark ? PO_INK : PO_PAPER, pale ? 0.3 : 0.55),
         lines = `${uid}l${countrySlug(t.c.country)}`;
       // Two cities of one country share its lines.
       if (!drawn.has(lines))
@@ -344,7 +369,7 @@ function posterSvg(trip, lands = {}, w = 1200, h = 800) {
     const t = towns[i],
       a = poStretch(t.c.skyline, t.u);
     // The town first, its foot behind the hill.
-    art += `<g style="${poTown(t.far, inks)}"><g class="${t.se?.snow === 2 ? 'sk-deep' : ''}" transform="translate(${skN(t.cx - (a[0] + t.u / 2) * t.s)} ${skN(t.y + 3 - SKY_G * t.s)}) scale(${skN(t.s * 1000) / 1000})">${skylineSvg(t.c.id, t.c.skyline, '', t.se, a).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></g>`;
+    art += `<g style="${poTown(t.far, inks, night)}"><g class="${t.se?.snow === 2 ? 'sk-deep' : ''}" transform="translate(${skN(t.cx - (a[0] + t.u / 2) * t.s)} ${skN(t.y + 3 - SKY_G * t.s)}) scale(${skN(t.s * 1000) / 1000})">${skylineSvg(t.c.id, t.c.skyline, '', t.se, a).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></g>`;
     art += hills[i];
     // The road down this hill, from its top to behind the next one (or the foot of the poster).
     const x1 = over[i],
@@ -353,9 +378,9 @@ function posterSvg(trip, lands = {}, w = 1200, h = 800) {
       y0 = i ? crest[i - 1](x0) + h * 0.05 : h + h * 0.04,
       swing = i ? (t.cx - (x0 + x1) / 2) * 0.55 : X(w * (small ? 0.75 : 0.86)) - x1;
     if (!small)
-      art += `<clipPath id="${uid}h${i}"><path d="${shapes[i]}"/></clipPath><g clip-path="url(#${uid}h${i})">${poRoad([x0, y0], [x1, y1], swing, wide)}</g>`;
+      art += `<clipPath id="${uid}h${i}"><path d="${shapes[i]}"/></clipPath><g clip-path="url(#${uid}h${i})">${poRoad([x0, y0], [x1, y1], swing, wide, night)}</g>`;
   }
-  if (small) art += poRoad([X(-30), h * 0.99], [X(w + 30), h * 0.89], 0, () => h * 0.085);
+  if (small) art += poRoad([X(-30), h * 0.99], [X(w + 30), h * 0.89], 0, () => h * 0.085, night);
 
   // ---- the travellers' milestones by the road ----
   const who = small ? [] : trip.who.slice(0, 8);
@@ -378,10 +403,10 @@ function posterSvg(trip, lands = {}, w = 1200, h = 800) {
 
   // ---- what is in the air ----
   const air = poAir(lead, rnd, w, h, unit);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>${PO_CSS}</style><defs>${defs.join('')}</defs>${art}${air}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>${PO_CSS}${night ? PO_NIGHT_CSS : PO_DAY_CSS}</style><defs>${defs.join('')}</defs>${art}${air}</svg>`;
 }
 // Two dark lanes, the pale gap and the orange dashes between them, narrowing as they go.
-function poRoad([x0, y0], [x1, y1], swing, wide) {
+function poRoad([x0, y0], [x1, y1], swing, wide, night) {
   const at = [],
     N = 40;
   for (let k = 0; k <= N; k++) {
@@ -420,7 +445,8 @@ function poRoad([x0, y0], [x1, y1], swing, wide) {
   };
   let dash = '';
   for (let k = 1; k < N; k += 4) dash += band(0.1, k, k + 2);
-  return `<path d="${band(1.14)}" fill="${PO_PAPER}"/><path d="${band(1)}" fill="${PO_INK}"/><path d="${band(0.2)}" fill="${PO_PAPER}"/><path d="${dash}" fill="${PO_ORANGE}"/>`;
+  const edge = night ? '#b5a48e' : PO_PAPER;
+  return `<path d="${band(1.14)}" fill="${edge}"/><path d="${band(1)}" fill="${PO_INK}"/><path d="${band(0.2)}" fill="${edge}"/><path d="${dash}" fill="${PO_ORANGE}"/>`;
 }
 // Snow, rain and petals, over everything but few enough to see through.
 function poAir(se, rnd, w, h, unit) {
@@ -459,7 +485,12 @@ function poAir(se, rnd, w, h, unit) {
 
 // ---------------------------------------------------------------- onto a canvas
 // Draws a poster onto a canvas, `px` wide.
-async function poCanvas(spec, shape, px = PO_SHAPES[shape][2] || PO_SHAPES[shape][0]) {
+async function poCanvas(
+  spec,
+  shape,
+  px = PO_SHAPES[shape][2] || PO_SHAPES[shape][0],
+  night = false,
+) {
   const [w, h] = PO_SHAPES[shape],
     small = shape === 'small',
     list = small ? spec.cities.filter((x) => x.id === spec.main) : spec.cities,
@@ -490,6 +521,7 @@ async function poCanvas(spec, shape, px = PO_SHAPES[shape][2] || PO_SHAPES[shape
       lands,
       w,
       h,
+      night,
     ),
     img = new Image(),
     cv = document.createElement('canvas');

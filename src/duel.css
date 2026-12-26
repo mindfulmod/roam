@@ -206,9 +206,9 @@
   margin: 0;
 }
 .du-winphoto .du-sky .skyline {
-  height: 52px;
-  width: 100%;
-  aspect-ratio: auto;
+  /* Whole landmarks, with the road along the foot of the photo. */
+  margin-bottom: -2.4%;
+  height: auto;
 }
 .du-win h1 {
   margin: 2px 0 0;

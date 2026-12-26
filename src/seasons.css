@@ -15,8 +15,8 @@
   --sk-wood: #6f5a4e;
 }
 :root[data-theme='dark'] .skyline-strip {
-  --sk-snow: #a9bac4;
-  --sk-cap: #dfe8ed;
+  --sk-snow: #8fa1ac;
+  --sk-cap: #b4c3cc;
   --sk-flake: #dfe8ed;
   --sk-rain: #7f9fb0;
   --sk-cloud: #46525a;
@@ -30,8 +30,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .skyline-strip {
-    --sk-snow: #a9bac4;
-    --sk-cap: #dfe8ed;
+    --sk-snow: #8fa1ac;
+    --sk-cap: #b4c3cc;
     --sk-flake: #dfe8ed;
     --sk-rain: #7f9fb0;
     --sk-cloud: #46525a;
@@ -72,6 +72,8 @@
   --sk-acc: var(--sk-snow);
   --sk-mid: var(--sk-snow);
   --paper: var(--sk-snow);
+  --sk-wall: var(--sk-snow);
+  --sk-pane: var(--sk-snow);
 }
 .sk-iced .sk-tk {
   color: var(--sk-snow);
