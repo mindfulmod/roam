@@ -215,7 +215,7 @@ function homeFresh() {
 }
 // `tile`: the sample trip story, beside the game, on a first visit.
 function homeStart(tile = '') {
-  return `<section class="home-start" aria-labelledby="home-start-h"><div class="rowhead"><h2 id="home-start-h">What sounds good?</h2><a class="inline-link" href="#/choose">More ways ${icon('arrow')}</a></div><div class="moodgrid mood-row">${MOODS.map(([k, l]) => `<button class="moodtile" data-action="home-mood" data-id="${k}">${photoTag(moodCover(k), '', true, true)}<span>${l}</span></button>`).join('')}</div><div class="home-more${tile ? '' : ' one'}">${duelLink()}${weekendLink()}${whereToLink()}${tile ? `<div class="home-quick one">${tile}</div>` : ''}</div></section>`;
+  return `<section class="home-start" aria-labelledby="home-start-h"><div class="rowhead"><h2 id="home-start-h">What sounds good?</h2><a class="inline-link" href="#/choose">More ways ${icon('arrow')}</a></div><div class="moodgrid mood-row">${MOODS.map(([k, l]) => `<button class="moodtile" data-action="home-mood" data-id="${k}">${photoTag(moodCover(k), '', true, true)}<span>${l}</span></button>`).join('')}</div><div class="home-more${tile ? '' : ' one'}">${duelLink()}${kindsLink()}${whereToLink()}${tile ? `<div class="home-quick one">${tile}</div>` : ''}</div></section>`;
 }
 // Too many places to pick from: a game of two pictures at a time (src/duel.js).
 function duelLink() {
@@ -224,6 +224,10 @@ function duelLink() {
 // Two to four days close to home (src/weekend.js).
 function weekendLink() {
   return `<a class="duel-link" href="#/weekend">${icon('car')}<span>Close to home?</span><b>A weekend away</b></a>`;
+}
+// A cruise, a ski week, a wedding, a trip with a baby: all the app can plan, drawn (src/kinds.js).
+function kindsLink() {
+  return `<a class="duel-link" href="#/kinds">${icon('ticket')}<span>What kind?</span><b>Every kind of trip</b></a>`;
 }
 // Two to six friends and one phone (src/whereto.js).
 function whereToLink() {
@@ -598,6 +602,8 @@ function searchSuggest(query) {
   if (fairs) return fairs;
   const near = gwAsk(q) || wtSaid(q);
   if (near) return [near];
+  const kind = knAsk(q);
+  if (kind) return kind;
   // "Nut allergy", "peanut allergy thailand": the food card first, then what else was said.
   if (FD_ASK.test(q)) {
     const rest = q.replace(FD_ASK_ALL, ' ').replace(ASK_FILL, ' ').replace(/ +/g, ' ').trim(),
@@ -868,6 +874,7 @@ document.addEventListener('click', (e) => {
       else location.hash = '#/trip';
     } else if (t.dataset.kind === 'weekend') location.hash = '#/weekend' + id;
     else if (t.dataset.kind === 'whereto') location.hash = '#/whereto';
+    else if (t.dataset.kind === 'kinds') location.hash = '#/kinds' + (id && '/' + id);
     else if (t.dataset.kind === 'city')
       location.hash = '#/city/' + id + (t.dataset.tab ? '?tab=' + t.dataset.tab : '');
     else {

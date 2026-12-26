@@ -223,6 +223,7 @@ const TAP_PAGES = [
   'compare',
   'now',
   'weekend',
+  'kinds',
   'journey',
 ];
 // The calendar shows friends' trips and the passport's tiles as well, from your own pages' script,
