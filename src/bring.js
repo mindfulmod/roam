@@ -110,7 +110,8 @@ function brNeeds(o) {
     if (kg) add('kg', 'bag', `Bags under ${kg} kg, soft ones`);
     add('charger', 'plug', 'Chargers and cables');
     // Leaving home, there is no room to hand back.
-    if (o.day > (S.startDate || '')) add('roomkey', 'key', 'Room key, to hand back');
+    if (o.day > (S.startDate || '') && !czAt(o.day))
+      add('roomkey', 'key', 'Room key, to hand back');
     return out;
   }
   // A medicine that falls due while you are out goes in the day bag, not only in the suitcase.
@@ -407,7 +408,7 @@ document.addEventListener('click', (e) => {
     scrollTo(0, 0);
   } else if (action === 'br-ticket') {
     closeModal();
-    tkForm();
+    withTap(() => tkForm());
   } else if (action === 'br-fix') {
     brMark(day, id, Number(key));
     if (!brMissing().length) return closeModal('user');

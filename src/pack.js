@@ -323,6 +323,8 @@ function pkList() {
   always.push(...bzPackRows());
   // A wedding (src/bigday.js).
   always.push(...wgPackRows());
+  // A cruise (src/cruisecard.js).
+  always.push(...czPackRows());
   return {
     stops,
     dated: dated.length > 0,

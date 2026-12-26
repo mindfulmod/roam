@@ -310,7 +310,7 @@ function cityCost(
     cars = carsFor(people),
     d = dailyUSD(c),
     // Nights in mountain huts have their own price, dinner and breakfast in (src/walks.js).
-    huts = cmnHutCost(c, days, people, nights),
+    huts = cmnHutCost(c, days, people, nights) || czCost(c, days, people, nights),
     beds = nights - (huts?.n || 0),
     fed = huts?.n || 0;
   // A safari park: the fee of that month, not the year's average, and the vehicle with its guide,
@@ -831,6 +831,16 @@ function tripCost() {
         'big',
       ),
     );
+  if (czOn() && S.cruise.fare)
+    plus(
+      add(
+        'cruise',
+        S.cruise.ship || 'Your cruise',
+        'what you paid',
+        Array(2).fill(toUSD(S.cruise.fare, budgetCurrency())),
+        'big',
+      ),
+    );
   stops.forEach((id, i) => {
     const c = C[id],
       x = route.cities[i],
@@ -842,18 +852,28 @@ function tripCost() {
       id,
       head: `${esc(c.name)}${last ? ' again' : ''} · ${nights} night${nights > 1 ? 's' : ''}${x.m ? ` · ${MONTHS[x.m - 1]}, ${SEASON_LABEL[x.season].toLowerCase()}` : ''}`,
     });
-    const stay = own ? Array(2).fill(toUSD(own, c.currency) * n * nights) : x.parts.stay;
+    const stay = own
+      ? Array(2).fill(toUSD(own, c.currency) * n * (nights - (x.huts?.cz ? x.huts.n : 0)))
+      : x.parts.stay;
     plus(
       add(
         'stay',
-        x.huts && !own ? 'Huts and hotel' : x.dorm && !own ? 'Hostel' : 'Hotel',
+        x.huts?.cz
+          ? 'Hotel and tips on board'
+          : x.huts && !own
+            ? 'Huts and hotel'
+            : x.dorm && !own
+              ? 'Hostel'
+              : 'Hotel',
         own
           ? 'your own hotel amount'
-          : x.huts
-            ? `${x.huts.n} nights in huts, dinner and breakfast in · ${nights - x.huts.n} in town`
-            : x.dorm
-              ? `a hostel bed · about ${cash(x.dorm)} a night`
-              : `${x.rooms} ${x.family ? 'family ' : ''}room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`,
+          : x.huts?.cz
+            ? `${nights - x.huts.n} night${nights - x.huts.n === 1 ? '' : 's'} in a hotel · on board, about €${CZ_TIPS} each a night (MSC)`
+            : x.huts
+              ? `${x.huts.n} nights in huts, dinner and breakfast in · ${nights - x.huts.n} in town`
+              : x.dorm
+                ? `a hostel bed · about ${cash(x.dorm)} a night`
+                : `${x.rooms} ${x.family ? 'family ' : ''}room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`,
         stay,
       ),
     );
@@ -861,7 +881,9 @@ function tripCost() {
       add(
         'daily',
         'Food, rides & sights',
-        `${range(dayMoney(x), c.currency)} a person a day${c.dayFee ? `, with ${esc(c.dayFee)}` : ''}`,
+        x.huts?.cz
+          ? 'half a day’s spending in each port, our guess · meals on board are in the fare'
+          : `${range(dayMoney(x), c.currency)} a person a day${c.dayFee ? `, with ${esc(c.dayFee)}` : ''}`,
         x.parts.daily,
       ),
     );

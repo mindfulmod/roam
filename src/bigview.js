@@ -274,7 +274,7 @@ function huHtml() {
 function renderBigView() {
   headerActive('trip');
   const wait = () => huOn() && !$('#hu') && ($('#app').innerHTML = loadingPage());
-  if (!withCities(S.trip, renderBigView, wait)) return;
+  if (!withCities(tripCities(), renderBigView, wait)) return;
   const dates = rdDates();
   // Only during the trip; any other day this link is the trip page.
   if (!dates || dates.today < dates.first || dates.today > dates.last)

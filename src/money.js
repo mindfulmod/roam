@@ -174,7 +174,9 @@ function mnTrip() {
     here = d ? d.to || d.city : C[S.trip[0]],
     style = B().style === 'comfort' ? 1 : 0;
   // The plan for one person: each day's city allowance, in US dollars.
-  const plan = days.map((x) => toUSD(x.city.dailyBudget[style], x.city.currency));
+  // On a cruise the meals are paid: half a day's in port, nothing on the ship (src/cruise.js).
+  const part = ({ day }) => ({ on: 0, sea: 0, port: 0.5 })[day?.cz?.kind] ?? 1,
+    plan = days.map((x) => part(x) * toUSD(x.city.dailyBudget[style], x.city.currency));
   const sum = (xs) => xs.reduce((s, v) => s + v, 0);
   const spent = mnLoad().filter((x) => x.d >= dates.first && x.d <= dates.last);
   return {

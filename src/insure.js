@@ -387,7 +387,7 @@ function isReadyRow() {
 
   const fine = `<p class="mv-fine">Checked ${IS_CHECKED} · ${external(IS_GC, 'travel.gc.ca ↗')}${prov ? ` · ${external(prov.url, prov.name + ' ↗')}` : home === 'United States' ? ` · ${external(IS_MEDICARE, 'Medicare ↗')}` : ''}${abroad ? ' · Care costs are our rough guide' : ''}</p>`;
 
-  const more = `<div class="is-wrap"><p class="is-say">${icon('shield')}<span>${esc(paid ? 'In hospital, and never up front.' : isHomeLine(home, prov, abroad))}</span></p>${tiles.length ? `<h5 class="is-h">Care for a visitor</h5><ul class="en-tiles is-tiles">${tiles.join('')}</ul>` : ''}<h5 class="is-h">Make sure it covers</h5>${list}${isRescue()}${warn}${card}${typeof hpInsRow === 'function' ? hpInsRow() : ''}${fine}</div>`;
+  const more = `<div class="is-wrap"><p class="is-say">${icon('shield')}<span>${esc(paid ? 'In hospital, and never up front.' : isHomeLine(home, prov, abroad))}</span></p>${tiles.length ? `<h5 class="is-h">Care for a visitor</h5><ul class="en-tiles is-tiles">${tiles.join('')}</ul>` : ''}<h5 class="is-h">Make sure it covers</h5>${list}${isRescue()}${czInsure()}${warn}${card}${typeof hpInsRow === 'function' ? hpInsRow() : ''}${fine}</div>`;
   return {
     id: 'insurance',
     ico: 'shield',

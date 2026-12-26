@@ -592,6 +592,8 @@ function searchSuggest(query) {
   if (slopes) return slopes;
   const wed = wgAsk(q);
   if (wed) return wed;
+  const sail = czAsk(q);
+  if (sail) return sail;
   const fairs = fwAsk(q);
   if (fairs) return fairs;
   const near = gwAsk(q) || wtSaid(q);

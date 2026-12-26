@@ -200,6 +200,8 @@ function nuTimed(dates, list, day, offset, from) {
   }
   // A wedding, the dinner before it, the brunch after (src/bigday.js).
   out.push(...wgEvents(day));
+  // Boarding a ship, back on it, off it (src/cruise.js).
+  out.push(...czEvents(day));
   // Hours at work (src/busy.js).
   const job = bzOn(day);
   if (job)
@@ -333,6 +335,8 @@ function nuPick(dates, now = new Date()) {
   // At a wedding, and the way back from it past midnight (src/bigday.js).
   const wed = wgNow(today, mins);
   if (wed) return wed;
+  const ship = czNow(today, mins);
+  if (ship) return ship;
   // Home from a night out for the lights: the way back, not tomorrow's plan.
   if (mins < 4 * 60 && wnLateNight(today) && stay && !done.includes(`late-${today}`))
     return {
@@ -442,10 +446,10 @@ function nuPick(dates, now = new Date()) {
         !d.day.at?.[p.id] &&
         soon >= (p.duration || 1.5) * 60 + 20,
     );
-  if (soon <= NU_NEAR && !fits) return next;
+  if (soon <= (next?.near ?? NU_NEAR) && !fits) return next;
   // The day hangs on a train or a flight whose time the app does not know: ask for it, first.
   const ask = `time-${today}`;
-  if (!done.includes(ask) && !d.day?.rite) {
+  if (!done.includes(ask) && (!d.day?.rite || d.day.cz)) {
     if (car && !ride && mins < Math.max(14 * 60, tvKit(d.city).out * 60 + nuRideMins(d))) {
       const shift = tvShift(d.city, d.to, today),
         set = scenic ? roLeave(scenic) : tvKit(d.city).out * 60;
@@ -703,7 +707,10 @@ function nuWords(e, mins = nuMins(tlNow())) {
               e.leave == null ? e.way : nuLeave(e.leave, far ? 0 : mins),
               e.leave != null && far && nuUp(e.leave),
               e.then && `then ${e.then}`,
-              e.later && `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`,
+              e.later &&
+                (e.later.near
+                  ? `turn back by ${lvClock(e.later.by).replace(' ', '\u00a0')}`
+                  : `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`),
             ]
           : [
               `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
@@ -811,9 +818,10 @@ document.addEventListener('click', (e) => {
   if (e.target.closest?.('[data-action="nu-missed"]')) return nuMissedOpen();
   const s = e.target.closest?.('[data-action="nu-set"]');
   if (s?.dataset.key === 'flight') {
-    tkForm();
-    $(`.tk-kind[data-key="flight"]`)?.click();
-    return;
+    return withTap(() => {
+      tkForm();
+      $(`.tk-kind[data-key="flight"]`)?.click();
+    });
   }
   const input = s && $(s.dataset.key);
   if (input) {

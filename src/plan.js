@@ -286,6 +286,13 @@ function plWed(w) {
   delete wed.on;
   return wed;
 }
+// The cruise (src/cruise.js), without what it cost: that is yours.
+function plCruise(z) {
+  const cruise = cleanCruise({ ...z, on: true });
+  delete cruise.on;
+  delete cruise.fare;
+  return cruise;
+}
 function plWaysClean(w) {
   if (!w || typeof w !== 'object') return null;
   const list = (v, re) =>
@@ -299,6 +306,7 @@ function plWaysClean(w) {
     ...(validCity(w.firm) && { firm: w.firm }),
     ...(w.ski && typeof w.ski === 'object' && { ski: plSki(w.ski) }),
     ...(w.wed && typeof w.wed === 'object' && { wed: plWed(w.wed) }),
+    ...(w.cruise && typeof w.cruise === 'object' && { cruise: plCruise(w.cruise) }),
     // Waiting, or called off (src/changed.js).
     ...(/^(hold|off):(\d{4}-\d\d-\d\d)?$/.test(w.hold || '') && { hold: w.hold }),
   };
@@ -316,6 +324,7 @@ const plWaysOfPhone = () =>
       days: Object.fromEntries(Object.entries(S.ski.days).filter(([id]) => S.trip.includes(id))),
     },
     wed: S.wed.on && S.wed,
+    cruise: S.cruise.on && S.cruise,
     hold: S.hold,
   });
 // Theirs onto this phone, once S.trip is theirs. What is kept for other cities stays.
@@ -328,6 +337,7 @@ function plWaysTake(w) {
   S.firm = w.firm && S.trip.includes(w.firm) ? w.firm : '';
   S.ski = cleanSki({ ...w.ski, on: Boolean(w.ski) });
   S.wed = cleanWed({ ...w.wed, on: Boolean(w.wed) });
+  S.cruise = cleanCruise({ ...w.cruise, fare: S.cruise.fare, on: Boolean(w.cruise) });
   S.hold = S.startDate ? '' : w.hold || '';
 }
 const plStartOf = (r) => r.starts || (r.ways?.hold ? '' : S.startDate);

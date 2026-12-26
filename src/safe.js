@@ -78,7 +78,7 @@ function sfMessage(cid) {
     } else if (eve?.there > nuMins(tlNow()))
       ride = `On the way from ${eve.from.name} to ${d.city.name}, there about ${lvClock(eve.there)}.`;
   }
-  const trail = cmnWhere(tlToday());
+  const trail = cmnWhere(tlToday()) || czWhere(tlToday());
   if (trail) return trail.join('\n');
   const lines = [
     ride || `I’m in ${c.name}, ${c.country}.`,

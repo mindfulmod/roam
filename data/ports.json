@@ -1,0 +1,446 @@
+{
+  "checked": "2026-12-26",
+  "src": {
+    "back": [
+      "Royal Caribbean",
+      "https://www.royalcaribbean.com/faq/questions/will-the-ship-wait-for-guests-on-a-shore-excursion"
+    ],
+    "aboard": ["Norwegian", "https://www.ncl.com/ca/en/faq/boarding-times"],
+    "board": ["MSC", "https://www.msccruises.ca/manage-booking/before-you-go/embarkation"],
+    "off": ["MSC", "https://www.msccruises.com/int/faq/disembarkation"],
+    "tips": ["MSC", "https://www.msccruises.ca/manage-booking/before-you-go/service-charges"],
+    "canada": [
+      "Government of Canada",
+      "https://travel.gc.ca/travelling/health-safety/advice-for-travellers/cruise-travel"
+    ],
+    "fee": [
+      "Protothema",
+      "https://en.protothema.gr/2025/07/21/in-force-from-today-monday-21-july-the-per-passenger-fee/"
+    ]
+  },
+  "fees": {
+    "gr-big": [4, 12, 20],
+    "gr": [1, 3, 5]
+  },
+  "ports": {
+    "barcelona": {
+      "name": "Barcelona",
+      "country": "Spain",
+      "how": "dock",
+      "go": {
+        "barcelona": {
+          "say": "Port bus or taxi from the pier",
+          "min": [20, 20]
+        }
+      },
+      "q": "Barcelona cruise terminal, Moll Adossat",
+      "url": "https://www.celebritycruises.com/ports/barcelona"
+    },
+    "marseille": {
+      "name": "Marseille",
+      "country": "France",
+      "alias": ["Provence"],
+      "how": "dock",
+      "go": {
+        "marseille": {
+          "say": "Free shuttle from Gate 4 to Joliette, then bus 55 or 82"
+        }
+      },
+      "q": "Marseille Provence Cruise Terminal",
+      "url": "https://www.marseille-tourisme.com/en/organize-your-stay/practical-information/arriving-in-marseille/access-to-marseille-cruise-port/"
+    },
+    "genoa": {
+      "name": "Genoa",
+      "country": "Italy",
+      "alias": ["Genova"],
+      "how": "dock",
+      "like": "cinque-terre",
+      "go": {},
+      "q": "Stazione Marittima, Ponte dei Mille, Genoa",
+      "url": "https://www.portsofgenoa.com/en/"
+    },
+    "la-spezia": {
+      "name": "La Spezia",
+      "country": "Italy",
+      "alias": ["Spezia", "Cinque Terre"],
+      "how": "dock",
+      "go": {
+        "cinque-terre": {
+          "say": "Free shuttle to the port gate, then the train",
+          "min": [30, 30]
+        },
+        "florence": {
+          "say": "Train, a long way for one day",
+          "min": [120, 120]
+        }
+      },
+      "q": "La Spezia cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/la-spezia"
+    },
+    "livorno": {
+      "name": "Livorno",
+      "country": "Italy",
+      "alias": ["Leghorn", "Florence Pisa", "Florence"],
+      "how": "dock",
+      "go": {
+        "pisa": {
+          "say": "Shuttle to town, taxi to the station, then the train"
+        },
+        "florence": {
+          "say": "Shuttle to town, taxi to the station, then the train",
+          "min": [120, 120]
+        }
+      },
+      "q": "Livorno cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/florence-pisa"
+    },
+    "civitavecchia": {
+      "name": "Civitavecchia",
+      "country": "Italy",
+      "alias": ["Rome"],
+      "how": "dock",
+      "go": {
+        "rome": {
+          "say": "Port shuttle, then the train to Rome",
+          "min": [65, 90]
+        }
+      },
+      "q": "Civitavecchia cruise terminal",
+      "url": "https://civitavecchia.portmobility.it/en"
+    },
+    "naples": {
+      "name": "Naples",
+      "country": "Italy",
+      "alias": ["Napoli"],
+      "how": "dock",
+      "go": {
+        "naples": {
+          "say": "On foot, about 10 minutes",
+          "min": [10, 10]
+        }
+      },
+      "q": "Stazione Marittima, Naples",
+      "url": "https://www.celebritycruises.com/ports/naples"
+    },
+    "palermo": {
+      "name": "Palermo",
+      "country": "Italy",
+      "alias": ["Sicily Palermo"],
+      "how": "either",
+      "go": {
+        "palermo": {
+          "say": "Buses run into town"
+        }
+      },
+      "q": "Palermo cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/sicily-palermo"
+    },
+    "messina": {
+      "name": "Messina",
+      "country": "Italy",
+      "alias": ["Taormina"],
+      "how": "either",
+      "go": {
+        "taormina": {
+          "say": "Train or a tour. The station is under a mile away"
+        }
+      },
+      "q": "Messina cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/messina"
+    },
+    "catania": {
+      "name": "Catania",
+      "country": "Italy",
+      "how": "dock",
+      "go": {
+        "catania": {
+          "say": "Ask on board for the way into town"
+        }
+      },
+      "q": "Catania cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/catania"
+    },
+    "venice-ravenna": {
+      "name": "Ravenna",
+      "country": "Italy",
+      "alias": ["Venice Ravenna", "Venice"],
+      "how": "dock",
+      "go": {
+        "venice": {
+          "say": "Transfer by road",
+          "min": [150, 150]
+        }
+      },
+      "q": "Ravenna cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/venice"
+    },
+    "palma": {
+      "name": "Palma",
+      "country": "Spain",
+      "alias": ["Palma de Mallorca", "Mallorca", "Majorca"],
+      "how": "dock",
+      "go": {
+        "palma": {
+          "say": "30 to 40 minutes on foot, or bus or taxi",
+          "min": [40, 40]
+        }
+      },
+      "q": "Estacio Maritima, Palma",
+      "url": "https://www.celebritycruises.com/ports/palma-de-mallorca"
+    },
+    "ibiza": {
+      "name": "Ibiza",
+      "country": "Spain",
+      "how": "dock",
+      "go": {
+        "ibiza": {
+          "say": "Close enough to walk"
+        }
+      },
+      "q": "Ibiza cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/ibiza"
+    },
+    "valencia": {
+      "name": "Valencia",
+      "country": "Spain",
+      "how": "dock",
+      "go": {
+        "valencia": {
+          "say": "Shuttle or taxi, about 5 km"
+        }
+      },
+      "q": "Valencia cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/valencia"
+    },
+    "malaga": {
+      "name": "Málaga",
+      "country": "Spain",
+      "how": "dock",
+      "go": {
+        "malaga": {
+          "say": "Walk, shuttle or taxi, under 2 km"
+        }
+      },
+      "q": "Málaga cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/malaga"
+    },
+    "cadiz": {
+      "name": "Cádiz",
+      "country": "Spain",
+      "alias": ["Seville"],
+      "how": "dock",
+      "go": {
+        "seville": {
+          "say": "Train from the station by the port",
+          "min": [90, 90]
+        }
+      },
+      "q": "Cádiz cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/cadiz"
+    },
+    "lisbon": {
+      "name": "Lisbon",
+      "country": "Portugal",
+      "alias": ["Lisboa"],
+      "how": "dock",
+      "go": {
+        "lisbon": {
+          "say": "Ask on board for the way into town"
+        }
+      },
+      "q": "Lisbon cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/lisbon"
+    },
+    "villefranche": {
+      "name": "Villefranche",
+      "country": "France",
+      "alias": ["Nice", "Nice Villefranche"],
+      "how": "tender",
+      "go": {
+        "nice": {
+          "say": "Train, bus or taxi",
+          "min": [20, 20]
+        }
+      },
+      "q": "Gare maritime, Villefranche-sur-Mer",
+      "url": "https://www.celebritycruises.com/ports/nice"
+    },
+    "valletta": {
+      "name": "Valletta",
+      "country": "Malta",
+      "alias": ["Malta"],
+      "how": "dock",
+      "go": {
+        "valletta": {
+          "say": "A lift goes up into the old town"
+        }
+      },
+      "q": "Valletta cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/valletta"
+    },
+    "piraeus": {
+      "name": "Piraeus",
+      "country": "Greece",
+      "alias": ["Athens"],
+      "how": "dock",
+      "go": {
+        "athens": {
+          "say": "Taxi or metro",
+          "min": [20, 40]
+        }
+      },
+      "fee": "gr",
+      "q": "Piraeus cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/athens-piraeus"
+    },
+    "santorini": {
+      "name": "Santorini",
+      "country": "Greece",
+      "alias": ["Thira", "Fira"],
+      "how": "tender",
+      "go": {
+        "santorini": {
+          "say": "Cable car from the old port. Queues of 1 to 2 hours in summer",
+          "min": [60, 120]
+        }
+      },
+      "fee": "gr-big",
+      "q": "Old Port of Fira, Santorini",
+      "url": "https://www.celebritycruises.com/ports/santorini"
+    },
+    "mykonos": {
+      "name": "Mykonos",
+      "country": "Greece",
+      "how": "either",
+      "go": {
+        "mykonos": {
+          "say": "Shuttle, bus or taxi, about 3 km"
+        }
+      },
+      "fee": "gr-big",
+      "q": "Mykonos New Port, Tourlos",
+      "url": "https://www.celebritycruises.com/ports/mykonos"
+    },
+    "corfu": {
+      "name": "Corfu",
+      "country": "Greece",
+      "alias": ["Kerkyra"],
+      "how": "dock",
+      "go": {
+        "corfu": {
+          "say": "Bus, or 30 minutes on foot",
+          "min": [30, 30]
+        }
+      },
+      "fee": "gr",
+      "q": "Corfu cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/corfu"
+    },
+    "rhodes": {
+      "name": "Rhodes",
+      "country": "Greece",
+      "alias": ["Rodos"],
+      "how": "dock",
+      "go": {
+        "rhodes": {
+          "say": "On foot, about 10 minutes",
+          "min": [10, 10]
+        }
+      },
+      "fee": "gr",
+      "q": "Rhodes cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/rhodes"
+    },
+    "souda": {
+      "name": "Souda",
+      "country": "Greece",
+      "alias": ["Chania", "Chania Souda"],
+      "how": "dock",
+      "go": {
+        "chania": {
+          "say": "Bus from outside the port",
+          "min": [15, 15]
+        }
+      },
+      "fee": "gr",
+      "q": "Souda cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/chania-souda"
+    },
+    "dubrovnik": {
+      "name": "Dubrovnik",
+      "country": "Croatia",
+      "how": "dock",
+      "go": {
+        "dubrovnik": {
+          "say": "Shuttle, bus or taxi to the old town, about 3 km"
+        }
+      },
+      "q": "Port of Gruz, Dubrovnik",
+      "url": "https://www.celebritycruises.com/ports/dubrovnik"
+    },
+    "split": {
+      "name": "Split",
+      "country": "Croatia",
+      "how": "either",
+      "go": {
+        "split": {
+          "say": "Close enough to walk"
+        }
+      },
+      "q": "Split cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/split"
+    },
+    "kotor": {
+      "name": "Kotor",
+      "country": "Montenegro",
+      "how": "tender",
+      "go": {
+        "kotor": {
+          "say": "The small boat lands by the old town walls"
+        }
+      },
+      "q": "Kotor cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/kotor"
+    },
+    "kusadasi": {
+      "name": "Kuşadası",
+      "country": "Türkiye",
+      "alias": ["Ephesus", "Kusadasi Ephesus"],
+      "how": "dock",
+      "go": {
+        "selcuk": {
+          "say": "Taxi or a tour to Ephesus"
+        }
+      },
+      "q": "Kuşadası cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/ephesus-turkey"
+    },
+    "istanbul": {
+      "name": "Istanbul",
+      "country": "Türkiye",
+      "how": "dock",
+      "go": {
+        "istanbul": {
+          "say": "Ask on board for the way into town"
+        }
+      },
+      "q": "Galataport, Istanbul",
+      "url": "https://www.celebritycruises.com/ports/istanbul-turkey"
+    }
+  },
+  "week": {
+    "ship": "MSC World Europa",
+    "from": "2027-05-08",
+    "url": "https://cruisesheet.com/msc-world-europa-7-night-barcelona-roundtrip-may-8-2027",
+    "days": [
+      ["barcelona", "08:00", "17:00"],
+      ["marseille", "09:00", "19:00"],
+      ["genoa", "08:00", "18:00"],
+      ["la-spezia", "07:00", "18:00"],
+      ["civitavecchia", "07:00", "19:00"],
+      [""],
+      ["palma", "09:00", "21:00"],
+      ["barcelona", "08:00", ""]
+    ]
+  }
+}

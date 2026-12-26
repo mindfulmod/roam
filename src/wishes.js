@@ -284,6 +284,66 @@ function wgAsk(q) {
     },
   ];
 }
+// "Cruise from Barcelona May 8 7 nights", "7 night cruise from Rome", "Mediterranean cruise": the port
+// it leaves from, a night there first (src/cruise.js). "Halong Bay cruise" is a boat trip, and stays one.
+const CZ_WORDS = / (?:cruises?|cruise ships?)(?= )/g,
+  CZ_LINES =
+    / (?:msc|royal caribbean|norwegian|ncl|celebrity|princess|carnival|costa|holland america|disney|cunard|virgin voyages)(?= )/g,
+  CZ_SEAS = [
+    [/ (?:caribbean|bahamas|bermuda|mexico) /, ['miami', 'fort-lauderdale', 'san-juan']],
+    [/ alaskan? /, ['vancouver', 'seattle']],
+    [/ (?:greek islands?|greece|aegean) /, ['athens']],
+    [/ (?:norway|norwegian fjords|fjords?|baltic|scandinavia) /, ['copenhagen', 'stockholm']],
+    [/ (?:western |eastern |the )?(?:mediterranean|med|europe) /, ['barcelona', 'rome', 'athens']],
+  ];
+function czAsk(q) {
+  const t = ` ${q} `;
+  if (!/ cruise/.test(t)) return null;
+  // "For 2" with nothing else said is still two.
+  const people = t.match(/ for (\d)(?= )/)?.[1],
+    bare = / \d.* for \d | for \d.* \d/.test(t) ? t : t.replace(/ for \d(?= )/, ' '),
+    rest = bare.replace(CZ_LINES, ' ').replace(CZ_WORDS, ' ').replace(/ +/g, ' '),
+    row = (id, x = {}) => ({
+      kind: 'soon',
+      id: String(
+        new URLSearchParams({
+          c: id,
+          d: x.d || 8,
+          z: 1,
+          ...(x.on && { on: x.on }),
+          ...(x.p && { p: x.p }),
+        }),
+      ),
+      pic: id,
+      label: `A cruise from ${shortName(C[id])}${x.on ? `, ${psDay(x.on)}` : ''}`,
+      sub: 'Days planned around the ship',
+    }),
+    sea = CZ_SEAS.find(([re]) => re.test(rest)),
+    starts = new Set([
+      ...CZ_SEAS.flatMap(([, l]) => l),
+      ...Object.values(COSTS.ports).flatMap((p) => p.c),
+    ]);
+  if (sea) return sea[1].filter((id) => C[id]).map((id) => row(id));
+  if (!rest.trim()) return ['barcelona', 'rome', 'athens'].map((id) => row(id));
+  const from = / (?:from|out of|leaving) /.test(rest),
+    plan = lmAsk(rest.replace(/ (?:from|out of|leaving) /, ' ').trim()),
+    x = plan && new URLSearchParams(plan.id),
+    id =
+      x?.get('c') ||
+      (from &&
+        CITIES.find(
+          (c) => rest.trim().replace(/^.*(?:from|out of|leaving) /, '') === plain(shortName(c)),
+        )?.id);
+  return id && starts.has(id) && (from || x)
+    ? [
+        row(id, {
+          ...(x && { d: Math.max(3, Number(x.get('d'))), on: x.get('on') }),
+          p: x?.get('p') || people,
+        }),
+        { kind: 'city', id, label: C[id].name, sub: `City in ${C[id].country}` },
+      ]
+    : null;
+}
 // "usj", "tokyo disney", "theme parks in japan", "roller coasters": the parks (data/parks.json).
 const FW_NICK = {
   'osaka-usj': /^(usj|universal (studios )?(japan|osaka))$/,

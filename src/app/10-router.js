@@ -125,7 +125,7 @@ const lightPage = () => {
 const tripDue = () => {
   const page = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   if (moreDone || (OWN_PAGES.includes(page) && bkSignedIn())) return [];
-  return [...S.trip, ...(page === 'saved' ? savedCities() : [])].filter(
+  return [...tripCities(), ...(page === 'saved' ? savedCities() : [])].filter(
     (id) => validCity(id) && !cityReady(id),
   );
 };

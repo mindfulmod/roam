@@ -1,4 +1,4 @@
-// Saved (#/saved) lives in src/saved.js.
+// About and sources (#/guide). Few people start here, so it is part of the last script (TAP_FILES).
 function sourceRecords() {
   const records = new Map();
   for (const c of CITIES) {

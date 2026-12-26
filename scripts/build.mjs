@@ -98,6 +98,7 @@ const guide = await readJson('data/guide.json'),
   roads = await readJson('data/roads.json'),
   safari = await readJson('data/safari.json'),
   ski = await readJson('data/ski.json'),
+  cruise = await readJson('data/ports.json'),
   themeParks = await readJson('data/parks.json'),
   connect = await readJson('data/connect.json'),
   drive = await readJson('data/drive.json'),
@@ -393,6 +394,12 @@ for (const c of cities) {
     }
   }
   if (ski.cities[c.id]) c.ski = ski.cities[c.id];
+  // The cruise ports people reach it from: how to get to town (data/ports.json, src/cruise.js).
+  const ports = Object.entries(cruise.ports).filter(([, p]) => p.go[c.id] || p.like === c.id);
+  if (ports.length)
+    c.ports = Object.fromEntries(
+      ports.map(([id, { go, q, url, fee }]) => [id, { go, q, url, ...(fee && { fee }) }]),
+    );
 }
 // Theme parks (data/parks.json, src/parks.js): the facts of a day there; `auto: false` ones wait to be asked for.
 for (const c of cities)
@@ -612,6 +619,7 @@ const CITY_DETAIL = [
   'walk',
   'circuit',
   'ski',
+  'ports',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
@@ -765,6 +773,22 @@ function withRides(costs) {
     passes: roads.passes,
     safari: parks,
     ski: slopes,
+    // Every cruise port by name, how ships stop there, and the cities people go to from it.
+    ports: Object.fromEntries(
+      Object.entries(cruise.ports).map(([id, p]) => [
+        id,
+        {
+          n: p.name,
+          how: p.how,
+          c: Object.keys(p.go),
+          ...(p.like && { like: p.like }),
+          ...(p.alias && { a: p.alias }),
+          ...(cruise.week.days.some(([x]) => x === id) && { w: 1 }),
+        },
+      ]),
+    ),
+    portFees: cruise.fees,
+    cruise: { week: cruise.week },
   };
 }
 
@@ -1204,6 +1228,8 @@ const CSS_FILES = [
   ['src/skisheet.css', 'tap'],
   ['src/bigday.css', 'town'],
   ['src/bigsheet.css', 'tap'],
+  ['src/cruise.css', 'town'],
+  ['src/cruisesheet.css', 'tap'],
   ['src/workdays.css', 'tap'],
   ['src/medsheet.css', 'tap'],
   ['src/papersheet.css', 'tap'],
