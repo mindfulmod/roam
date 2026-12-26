@@ -39,7 +39,7 @@ test('Hajj goes on the trip with its days, and Undo brings the old plan back', a
   assert.match(await text(page, '.jn-hero'), /14 to 19 May 2027, 1448 AH/);
   assert.match(await text(page, '.jn-hero'), /Expected dates/);
   await page.click('[data-action="jn-plan"]');
-  assert.match(await text(page, '#modal-heading'), /Tokyo/, 'says whose place it takes');
+  assert.match(await text(page, '.modal'), /Tokyo waits in Your trips/);
   await page.click('[data-action="jn-plan-yes"]');
   await page.waitForSelector('.jn-plan a[href="#/trip"]');
   let s = await trip(page);

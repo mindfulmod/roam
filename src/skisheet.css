@@ -25,6 +25,9 @@
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
 }
+html.tighter .sw-days {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .sw-day {
   display: grid;
   justify-items: center;

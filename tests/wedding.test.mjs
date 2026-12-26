@@ -39,10 +39,7 @@ const PLAN = {
 };
 const NOW = '2027-03-01T10:00:00-05:00';
 async function phone(iso, { state = PLAN, hash = '#/trip', tz = 'Europe/Rome' } = {}) {
-  const page = await openApp(browser, origin, { state, hash, tz });
-  await page.clock.install({ time: new Date(iso) });
-  await page.reload();
-  await drawn(page);
+  const page = await openApp(browser, origin, { state, hash, tz, now: iso });
   await page.waitForFunction(() => typeof moreDone !== 'undefined' && moreDone);
   return page;
 }

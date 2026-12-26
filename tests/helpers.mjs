@@ -67,12 +67,16 @@ export const PHONE = { width: 390, height: 844 };
 
 // A page on the built app. `state` is written to localStorage before the app starts.
 // `allow` lists other origins the page may reach (a real local accounts project, in
-// tests/e2e/browser.e2e.mjs). Collects uncaught errors in page.errors.
+// tests/e2e/browser.e2e.mjs). `keep` is what else the phone holds, by its key; `now` sets the clock before
+// the page opens, so no test has to open it twice (Safari's engine at times gives up on a reload
+// that comes while the page is still fetching). Collects uncaught errors in page.errors.
 export async function openApp(
   browser,
   origin,
   {
     state,
+    keep,
+    now,
     viewport = PHONE,
     hash = '#/',
     sw = false,
@@ -138,7 +142,14 @@ export async function openApp(
         sessionStorage.setItem('test-seeded', '1');
       }
     }, state);
+  if (keep)
+    await context.addInitScript((k) => {
+      if (sessionStorage.getItem('test-kept')) return;
+      for (const [key, v] of Object.entries(k)) localStorage.setItem(key, JSON.stringify(v));
+      sessionStorage.setItem('test-kept', '1');
+    }, keep);
   const page = await context.newPage();
+  if (now) await page.clock.install({ time: new Date(now) });
   // TEST_SLOW=4 runs every page at a quarter of this machine's speed, to bring out timing races
   // a slow CI runner meets but a fast laptop never does.
   if (process.env.TEST_SLOW && !IPHONE) {

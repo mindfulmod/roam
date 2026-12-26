@@ -46,25 +46,6 @@ function uvSwap(c) {
   });
 }
 
-const UV_STEPS = [
-  ['clock', 'Shade from 11 to 3', 'When your shadow is shorter than you'],
-  ['sun', 'Sunscreen SPF 30+', 'Every 2 hours, and after a swim'],
-  ['shirt', 'Hat, sunglasses, a light shirt', 'Covers what sunscreen misses'],
-  ['drop', 'Water as you go', 'Cool or cloudy days burn too'],
-];
-function uvOpen(id) {
-  const c = C[id];
-  if (!c) return;
-  const today = typeof wxIso === 'function' ? wxIso(new Date()) : '',
-    n = uvFor(c, today),
-    b = n == null ? null : UV_BAND(n);
-  const head = b
-    ? `<p class="uv-now"><b class="uv-n ${b[1]}">UV ${n}</b><span>${esc(b[0])} today</span></p>`
-    : '';
-  const html = `<div class="uv-sheet"><h2>Sun in ${esc(c.name)}</h2>${head}<ol class="uv-steps">${UV_STEPS.map(([ico, t, s]) => `<li>${icon(ico)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></li>`).join('')}</ol><p class="pk-foot">Forecast by ${external('https://open-meteo.com/', 'Open-Meteo ↗')} (CC BY 4.0) · ${external('https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index', 'UV index, WHO ↗')}</p></div>`;
-  showModal(html, `Sun in ${c.name}`);
-}
-
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action="uv-open"]');
   if (b) uvOpen(b.dataset.id);

@@ -19,9 +19,16 @@ for a date, and only the traveller can change it.
   with a picture opens, so the old code can be swapped for the new one.
 - Change the plan back, and what fits again leaves the list by itself.
 
+Beds booked in huts on a walk are one row ("2 beds on the walk"). Each bed keeps the date it was booked
+for (`day` in `tr-tmb`), so a walk that moves in any way never says "Booked" for a night that isn't.
+
+When the first city starts a day sooner or later while its days keep their dates ("Come a day sooner",
+"Start when you land"), `feSlide` renumbers what is kept by day number, and `chSlid` keeps the plan.
+
 ## Undo
 
-The last five shapes of the plan are kept on the phone (`tr-undo`). The message after a change has
+The last five shapes of the plan are kept on the phone (`tr-undo`), for the open plan only: when another
+plan comes to the front the list is emptied, or an Undo would put the old trip over the new one. The message after a change has
 Undo, and so does the sheet, later. A friend's change is not in the list: it is theirs to take back.
 
 ## On hold and called off

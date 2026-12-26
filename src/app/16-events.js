@@ -510,12 +510,15 @@ window.addEventListener('hashchange', () => {
   }
   if (still || !img?.isConnected) return route();
   img.style.viewTransitionName = 'cover';
-  document.startViewTransition(() => {
-    img.style.viewTransitionName = '';
-    route();
-    const hero = $('.cityhero img');
-    if (hero) hero.style.viewTransitionName = 'cover';
-  });
+  document
+    .startViewTransition(() => {
+      img.style.viewTransitionName = '';
+      route();
+      const hero = $('.cityhero img');
+      if (hero) hero.style.viewTransitionName = 'cover';
+    })
+    // The phone was turned, or another page tapped, before the photo arrived: no error.
+    .ready.catch(() => {});
 });
 window.addEventListener('online', () => {
   if (map && S.street) enableStreet();
