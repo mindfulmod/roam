@@ -1,0 +1,106 @@
+/* A cruise (src/cruisecard.js, src/cruisesheet.js). The road down a port day is the wedding's. */
+.cz-today {
+  margin: 10px 0 14px;
+}
+.cz-pic {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin-bottom: 14px;
+  border-radius: 14px 10px 16px 9px;
+  background: #dcebea;
+}
+.cz-pic.night {
+  background: #232c44;
+}
+.cz-sun {
+  fill: #f2a03d;
+}
+.cz-stars,
+.cz-moon {
+  fill: #f6e7c4;
+}
+.cz-far {
+  fill: #b9cfc4;
+}
+.night .cz-far {
+  fill: #2f3b59;
+}
+.cz-town {
+  fill: #e9b98a;
+}
+.night .cz-town {
+  fill: #46506f;
+}
+.cz-sea {
+  fill: #5f9aa0;
+}
+.night .cz-sea {
+  fill: #2b4a63;
+}
+.cz-wave,
+.cz-rope {
+  fill: none;
+  stroke: #cfe6e4;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.night .cz-wave {
+  stroke: #54789a;
+}
+.cz-white {
+  fill: #fffaf1;
+}
+.night .cz-white {
+  fill: #c9cbd6;
+}
+.cz-hull {
+  fill: #2a2724;
+}
+.cz-band {
+  fill: none;
+  stroke: #c8501f;
+  stroke-width: 3;
+}
+.cz-funnel {
+  fill: #c8501f;
+}
+.cz-win {
+  fill: #5f7f8a;
+}
+.night .cz-win {
+  fill: #f2c14d;
+}
+.cz-quay {
+  fill: #d8c6a8;
+}
+.night .cz-quay {
+  fill: #4b4a55;
+}
+.cz-rope {
+  stroke: #6b5a45;
+}
+.cz-boat {
+  fill: #c8501f;
+}
+.cz-bike {
+  fill: none;
+  stroke: #2a2724;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.night .cz-bike {
+  stroke: #f6e7c4;
+}
+.wg-road li > span > small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.wg-road .cz-turn:not(.past) span {
+  color: var(--teal);
+  font-weight: 650;
+}

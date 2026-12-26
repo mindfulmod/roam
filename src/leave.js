@@ -274,7 +274,9 @@ function lvTodayHtml(c, dates) {
       ? 'Ask for a late check-out, or leave your bags'
       : 'Ask them to keep your bags';
   const stops = [
-    ['key', 'Check out', out],
+    czAt(d)
+      ? ['ship', 'Off the ship', 'Collect your cases on the quay']
+      : ['key', 'Check out', out],
     [
       r ? AR_ICON[r.way.by] || 'route' : 'route',
       `<span class="lv-by">${esc(lvLeaveText(c, d))}</span>`,

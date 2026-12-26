@@ -46,6 +46,13 @@ select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wed":{
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wed":{"day":"2027-06-19","ride":"horse"}}')$$, :'trip'), 'the ride back is one of four');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wed":{"day":"2027-06-19","spot":{"label":"Villa","lat":"here","lon":11}}}')$$, :'trip'), 'a place is on the map');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wed":{"day":"2027-06-19","guests":["Jo"]}}')$$, :'trip'), '...and nobody else is listed');
+select public.set_trip_route(:'trip', '[{"city":"barcelona","days":9}]', current_date + 10,
+  '{"cruise":{"ship":"World Europa","city":"barcelona","p":"barcelona","day":"2027-05-08","gap":1,"board":"","sail":"17:00","off":"08:00","ports":[{"p":"marseille","n":"","go":"marseille","at":"09:00","to":"19:00","back":""},{"sea":true}]}}');
+select t.is(public.trip_plan(:'trip') -> 'ways' -> 'cruise' -> 'ports' -> 0 ->> 'to', '19:00', 'a cruise goes with the route');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"cruise":{"day":"2027-05-08","fare":4000,"ports":[]}}')$$, :'trip'), '...never what it cost');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"cruise":{"day":"2027-05-08"}}')$$, :'trip'), 'it calls somewhere');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"cruise":{"ports":["marseille"]}}')$$, :'trip'), 'a port has its own shape');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"cruise":{"ports":[{"p":"marseille","at":"early"}]}}')$$, :'trip'), 'its hours are times');
 select t.as('maya');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{}')$$, :'trip'), 'a viewer changes nothing');
 select t.refused(format($$select private.set_trip_route_before_ways(%L, '[]', null)$$, :'trip'), '...by no other door');

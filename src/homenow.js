@@ -399,7 +399,7 @@ function hnHome() {
   if (bkSignedIn()) setTimeout(hnPull, 0);
   // The trip's cities, for what they add to the strip.
   if (ph.k === 'plan' && S.startDate && v.since && !S.trip.every(cityReady))
-    loadCities(S.trip).then(hnNewsDraw, () => {});
+    loadCities(tripCities()).then(hnNewsDraw, () => {});
   return { ph, hero, top: focus || news ? focus + news : null };
 }
 // The strip again, with what has arrived since home was drawn.

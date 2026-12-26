@@ -294,6 +294,9 @@ const TAP_OPENS = [
   'fw-open', // a day at a theme park
   'wg-open', // the wedding
   'wg-fix',
+  'cz-open', // the cruise
+  'cz-fix',
+  'cz-late', // missed the ship
   'gk-open', // what you tell the group
   'trip-pick', // the quick list of a stop's places
   'qp-back',
@@ -750,6 +753,7 @@ const defaultState = () => ({
   ski: { on: false, first: 0, none: 0, days: {} },
   // A wedding on the trip (src/bigday.js): a date that never moves with the trip's.
   wed: { on: false },
+  cruise: { on: false },
   // A surprise for someone (src/app/09-hush.js): who for, and what is kept with it while put away.
   hush: { on: false },
   lodging: {},
@@ -819,6 +823,7 @@ const PLAN_FIELDS = {
     work: { on: false, days: {}, pays: [] },
     ski: { on: false, first: 0, none: 0, days: {} },
     wed: { on: false },
+    cruise: { on: false },
     hush: { on: false },
     saveup: defaultSaveup(),
   },
@@ -900,6 +905,7 @@ function cleanState(s) {
   d.work = cleanWork(s.work);
   d.ski = cleanSki(s.ski);
   d.wed = cleanWed(s.wed);
+  d.cruise = cleanCruise(s.cruise);
   d.hush = cleanHush(s.hush);
   d.back = d.trip.includes(s.back) ? s.back : '';
   d.firm = d.trip.includes(s.firm) ? s.firm : '';
@@ -954,6 +960,7 @@ function planEmpty(s) {
     work: { on: false, days: {}, pays: [] },
     ski: { on: false, first: 0, none: 0, days: {} },
     wed: { on: false },
+    cruise: { on: false },
     hush: { on: false },
     saveup: defaultSaveup(),
   };
@@ -1050,6 +1057,46 @@ function cleanWed(w) {
     spot: normalStay(w.spot),
   };
 }
+// The cruise: the port and city it sails from, its day, and where it calls (src/cruise.js). `gap` is
+// how many days into the stay it sails, while there are no dates. The fare stays on this phone.
+function cleanCruise(z) {
+  if (z?.on !== true) return { on: false };
+  const time = (t) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(t) ? t : ''),
+    name = (t) => (typeof t === 'string' ? t.trim().slice(0, 40) : ''),
+    slug = (t) => (/^[a-z-]{2,30}$/.test(t) ? t : ''),
+    whole = (n, most) => Math.min(most, Math.max(0, Math.round(Number(n)) || 0));
+  return {
+    on: true,
+    ship: name(z.ship),
+    city: validCity(z.city) ? z.city : '',
+    p: slug(z.p),
+    day: validDate(z.day) ? z.day : '',
+    gap: whole(z.gap ?? 1, 30),
+    board: time(z.board),
+    sail: time(z.sail),
+    off: time(z.off),
+    fare: whole(z.fare, 1e7),
+    ports: (Array.isArray(z.ports) ? z.ports : []).slice(0, 40).map((x) =>
+      x?.sea === true
+        ? { sea: true }
+        : {
+            p: slug(x?.p),
+            n: name(x?.n),
+            go: validCity(x?.go) ? x.go : '',
+            at: time(x?.at),
+            to: time(x?.to),
+            back: time(x?.back),
+          },
+    ),
+  };
+}
+// The trip's cities, and those a ship on it calls at: what a page about the trip needs loaded.
+const tripCities = () => [
+  ...S.trip,
+  ...(S.cruise.on ? S.cruise.ports : [])
+    .map((x) => x.go || COSTS.ports?.[x.p]?.c[0] || COSTS.ports?.[x.p]?.like)
+    .filter(validCity),
+];
 // The surprise: who it is for and from, whose passport, what goes in the note, and what was saved
 // for it while it is put away.
 function cleanHush(h) {

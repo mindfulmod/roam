@@ -59,7 +59,8 @@ function wgFit(win, date) {
   const w = wgOn();
   if (!w || !date) return win;
   const free = win || { from: FE_MORNING, to: FE_LATE };
-  if (date === w.day) return {
+  if (date === w.day)
+    return {
       ...free,
       from: Math.max(free.from, WG_CALM),
       to: Math.min(free.to, wgDress() / 60),

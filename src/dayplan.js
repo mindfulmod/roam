@@ -293,7 +293,7 @@ function dyChange(fn, focus) {
 // ---------------------------------------------------------------- on the Trip page
 // Today: the way into the day's stops and times.
 function dyTodayHtml(d, list) {
-  if (d.to || !d.day || d.day.blockDays) return '';
+  if (d.to || !d.day || d.day.blockDays || d.day.cz) return '';
   const n = list.filter((x) => x.day && x.city === d.city).findIndex((x) => x.day === d.day) + 1;
   return n
     ? `<button type="button" class="dy-today" data-action="dy-open" data-id="${d.city.id}" data-n="${n}">${icon('clock')} Stops and times</button>`
