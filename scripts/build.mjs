@@ -1079,7 +1079,7 @@ const CSS_FILES = [
   ['src/scenes.css', 'late'],
   ['src/story.css', 'own'],
   ['src/social.css', 'late'],
-  ['src/passport.css', 'late'],
+  ['src/passport.css', 'own'],
   ['src/feed.css', 'own'],
   ['src/log.css', 'late'],
   ['src/edit.css', 'own'],
@@ -1215,6 +1215,7 @@ const CSS_FILES = [
   ['src/finish.css', 'town'],
   ['src/film.css', 'tap'],
   ['src/pick.css', 'tap'],
+  ['src/tablet.css', 'late'],
   ['src/theme.css', false],
 ];
 const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await read(f), late]));

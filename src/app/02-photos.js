@@ -104,6 +104,11 @@ function galleryCarousel(id, firstSlide, label) {
 function galleryScope(el) {
   return el.closest('[data-gscope]') || document;
 }
+// A gallery runs sideways, or down beside the facts on a tablet held sideways (src/tablet.css).
+const galleryAxis = (t) =>
+  getComputedStyle(t).flexDirection === 'column'
+    ? ['offsetTop', 'scrollTop', 'scrollHeight', 'clientHeight', 'top']
+    : ['offsetLeft', 'scrollLeft', 'scrollWidth', 'clientWidth', 'left'];
 function galleryGo(scope, i) {
   const t = scope.querySelector('[data-gtrack]');
   if (!t) return;
@@ -111,10 +116,11 @@ function galleryGo(scope, i) {
   i = Math.max(0, Math.min(slides.length - 1, i));
   galleryWake(t, i);
   t.dataset.want = i;
-  const left = Math.min(slides[i].offsetLeft - slides[0].offsetLeft, t.scrollWidth - t.clientWidth);
+  const [start, now, size, view, to] = galleryAxis(t),
+    at = Math.min(slides[i][start] - slides[0][start], t[size] - t[view]);
   // Near the end the gallery may already be as far as it goes: nothing scrolls, so say it here.
-  if (Math.abs(left - t.scrollLeft) < 2) gallerySync(t, i);
-  else t.scrollTo({ left, behavior: smoothly() });
+  if (Math.abs(at - t[now]) < 2) gallerySync(t, i);
+  else t.scrollTo({ [to]: at, behavior: smoothly() });
 }
 // Thumbnails keep the number of the photo they show, so a photo that fails to load can drop
 // out without the strip pointing at the wrong slide.
@@ -278,15 +284,15 @@ const galleryDropWait = new Set();
 // the last.
 function galleryIndex(t) {
   const slides = t.querySelectorAll('[data-gslide]'),
-    x = t.scrollLeft,
+    [start, now, size, view] = galleryAxis(t),
+    x = t[now],
     n = slides.length;
   if (!n) return 0;
-  const base = slides[0].offsetLeft;
+  const base = slides[0][start];
   let best = 0;
   for (let j = 1; j < n; j++)
-    if (Math.abs(slides[j].offsetLeft - base - x) < Math.abs(slides[best].offsetLeft - base - x))
-      best = j;
-  if (n > 1 && x > 0 && x >= t.scrollWidth - t.clientWidth - 2) {
+    if (Math.abs(slides[j][start] - base - x) < Math.abs(slides[best][start] - base - x)) best = j;
+  if (n > 1 && x > 0 && x >= t[size] - t[view] - 2) {
     const want = Number(t.dataset.want);
     return want >= best && want < n ? want : n - 1;
   }
