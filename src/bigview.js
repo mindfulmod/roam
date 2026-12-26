@@ -65,7 +65,7 @@ const huSide = (deg) => {
 // The leave-by from where you stand, when that is clearly earlier than the plan's; else null.
 function huSooner(e, here) {
   if (!huPos || !e.go || e.by == null || e.at >= 1440 || hav(huPos, e.go) > 100) return null;
-  const by = nuBy(e.at, huPos, e.go, here);
+  const by = nuBy(e.at - (e.wed ? WG_EARLY : 0), huPos, e.go, here);
   return by != null && nuFive(by) < e.by - 5
     ? { by: nuFive(by), ride: e.at - by - NU_SPARE }
     : null;

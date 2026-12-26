@@ -34,7 +34,7 @@ Nobody is ranked: the plan never counts who did what, who voted most, or who ans
 - `trip_routes`: one row a trip, the cities in order with days in each, the start date, and who
   changed it last. Changed only through `set_trip_route()`, which checks its shape. `ways` is how the
   route is travelled: a last night back in the first city, moves by night, cars rented, how far
-  a long trip is fixed, who skis on a ski week (`ways.ski`), and whether it is on hold or called off (docs/changing-a-trip.md; `plWaysOfPhone` in `src/plan.js`). Null until a phone has said, and then
+  a long trip is fixed, who skis on a ski week (`ways.ski`), the wedding it is around (`ways.wed`), and whether it is on hold or called off (docs/changing-a-trip.md; `plWaysOfPhone` in `src/plan.js`). Null until a phone has said, and then
   each phone keeps its own.
 - `trip_plan_items`: everything else, each with a `kind`: `idea`, `poll`, `booking`, `todo`,
   `pack`, `note`, `question`. Each kind uses only its own fields (a check says which).

@@ -175,6 +175,16 @@ const LM_FIRST = new RegExp(
   ),
   LM_SKI =
     / (?:(?:for|on|a|an|to) )*(?:learn(?:ing)? to )?(?:ski(?:ing)?|snowboard(?:ing)?)(?: (week|trip|holiday|vacation|days))?(?= )/;
+// "Siena wedding june 19", "my friend's wedding in tuscany" (src/bigday.js).
+const LM_WED =
+  / (?:(?:for|to|at|in|on|a|an|the|my|our|of|friends?|best|s|cousins?|brothers?|sisters?|sons?|daughters?|family|destination|go|going|attend|attending) )*weddings?(?: (?:trip|guests?|abroad))?(?= )/;
+// Where weddings are held, by the city here you would sleep in.
+const LM_WED_NEAR = {
+  amalfi: 'ravello|positano',
+  siena: 'chianti|montalcino|montepulciano|val d orcia|san gimignano',
+  'lake-como': 'bellagio|varenna|como',
+  santorini: 'oia|imerovigli',
+};
 // "With a baby", "with our 10 month old", "with two kids": who is along, for the plan's pace
 // (S.kids), and the words without it. No age given is planned for the youngest who can walk.
 const LM_KIDS = new RegExp(
@@ -200,7 +210,8 @@ function lmAsk(q) {
     !/\d|day|week|night|tomorrow|today|tonight/.test(q) &&
     !LM_WORK.test(` ${q} `) &&
     !LM_SKI.test(` ${q} `) &&
-    !LM_KIDS.test(` ${q} `)
+    !LM_KIDS.test(` ${q} `) &&
+    !LM_WED.test(` ${q} `)
   )
     return null;
   lmNames ??= CITIES.flatMap((c) =>
@@ -211,6 +222,7 @@ function lmAsk(q) {
     days = 0,
     people = 0,
     ski = null,
+    wed = LM_WED.test(t),
     work = false;
   const take = (re, f) => {
       const was = t;
@@ -222,6 +234,11 @@ function lmAsk(q) {
     dow = new Date(today + 'T12:00:00Z').getUTCDay(),
     N = `(\\d{1,2}|${ASK_NUM.join('|')}|an?)`,
     M = MONTHS_LONG.map((m) => m.toLowerCase());
+  if (wed) {
+    t = t.replace(LM_WED, ' ');
+    for (const [id, near] of Object.entries(LM_WED_NEAR))
+      if (C[id]) t = t.replace(new RegExp(` (?:${near}) `), ` ${plain(C[id].name)} `);
+  }
   // Home may be named too: "montreal to lisbon". What is left is where to.
   const found = [];
   for (const [n, c] of lmNames)
@@ -290,19 +307,21 @@ function lmAsk(q) {
     () => (people = 2),
   );
   while (LM_FILL.test(t)) t = t.replace(LM_FILL, ' ');
-  if (t.trim() || !(on || days || work || kids || ski) || days > 30 || people > 12) return null;
+  if (t.trim() || !(on || days || work || kids || ski || wed) || days > 30 || people > 12)
+    return null;
   // A length alone, for a city that is a country too, stays the country's own plan.
   if (!on && !work && countryNames().has(plain(c.name))) return null;
   // Out of season it is a summer in the mountains.
   if (ski && on && !swOf(c).m.includes(Number(on.slice(5, 7)))) ski = null;
   if (ski) people = Math.max(people, ski.f + ski.x);
-  const n = days || (ski ? 7 : work ? 5 : c.days),
+  const n = days || (ski ? 7 : work || wed ? 5 : c.days),
     id = new URLSearchParams({
       c: c.id,
       d: n,
       ...(on && { on }),
       ...(people && { p: people }),
       ...(work && { w: 1 }),
+      ...(wed && { g: 1 }),
       ...(ski && { s: 1, ...(ski.f && { f: ski.f }), ...(ski.x && { x: ski.x }) }),
       ...(kids && { k: kids }),
     });
@@ -310,22 +329,28 @@ function lmAsk(q) {
     kind: 'soon',
     id: String(id),
     pic: c.id,
-    label: `Plan ${shortName(c)}: ${on ? `${psDay(on)}, ` : ''}${n} day${n > 1 ? 's' : ''}`,
+    label: `${wed ? `A wedding near ${shortName(c)}` : `Plan ${shortName(c)}`}: ${on ? `${psDay(on)}, ` : ''}${n} day${n > 1 ? 's' : ''}`,
     sub: ski
       ? 'Ski days, lessons and an easy day, easy to change'
-      : work
-        ? 'Evenings and free days planned around work'
-        : kids === 'baby'
-          ? 'Slow days with a baby, easy to change'
-          : kids
-            ? 'Lighter days with kids, easy to change'
-            : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
+      : wed
+        ? 'The days planned around it, easy to change'
+        : work
+          ? 'Evenings and free days planned around work'
+          : kids === 'baby'
+            ? 'Slow days with a baby, easy to change'
+            : kids
+              ? 'Lighter days with kids, easy to change'
+              : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
   };
 }
 function lmGo(id) {
   const x = new URLSearchParams(id),
     c = C[x.get('c')],
-    on = x.get('on') || '';
+    day = x.get('on') || '',
+    wed = x.get('g') === '1',
+    // Two nights there before a wedding: a late flight or bag is not the end of it.
+    early = wed && day && tpShift(day, -Math.min(2, Number(x.get('d')) - 1)),
+    on = early ? (early < tlToday() ? tlToday() : early) : day;
   if (!c) return;
   asStart(
     {
@@ -339,6 +364,7 @@ function lmGo(id) {
       ...(x.get('s') && {
         ski: { on: true, first: Number(x.get('f')) || 0, none: Number(x.get('x')) || 0, days: {} },
       }),
+      ...(wed && { wed: cleanWed({ on: true, day }) }),
       ...(x.get('w') && { work: { on: true, days: {}, pays: ['travel', 'stay'] } }),
     },
     `${shortName(c)}${on ? `, from ${psDay(on)}` : ''}.`,

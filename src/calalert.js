@@ -75,7 +75,7 @@ function caList(now = Date.now()) {
       // Until the train goes you are still in the city it leaves: its stay, and its clock.
       const at = ride && e.at <= ride.at ? d.city : here,
         stay = nuPoint(S.stays[at.id]);
-      if (e.go) {
+      if (e.go && !e.wed) {
         const by = nuBy(e.at, last && e.at - last.at < 240 ? last.go : stay, e.go, at);
         e.by = by == null ? null : nuFive(by);
         last = e;

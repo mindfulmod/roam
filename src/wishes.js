@@ -245,6 +245,43 @@ function swAsk(q) {
     },
   ];
 }
+// "Wedding in Tuscany", "friend's wedding Italy": the towns there to sleep in. A bare "wedding" goes
+// onto the trip there is (src/bigday.js).
+function wgAsk(q) {
+  const t = ` ${q} `;
+  if (!LM_WED.test(t)) return null;
+  const rest = t.replace(LM_WED, ' ').trim(),
+    ask = rest && searchAsk(rest),
+    land = ask && (ask.area || ask.country);
+  // Nowhere said, and no trip yet: the places weddings go to.
+  if (land || (!rest && !S.trip.length))
+    return (land ? cnCities(land) : Object.keys(LM_WED_NEAR).map((id) => C[id]))
+      .slice(0, 5)
+      .map((c) => ({
+        kind: 'soon',
+        id: String(
+          new URLSearchParams({
+            c: c.id,
+            d: (land && ask.days) || 5,
+            g: 1,
+            ...(land && ask.people && { p: ask.people }),
+          }),
+        ),
+        pic: c.id,
+        label: `A wedding near ${shortName(c)}`,
+        sub: 'The days planned around it, easy to change',
+      }));
+  if (rest) return null;
+  return [
+    {
+      kind: 'wed',
+      id: '',
+      pic: S.trip[0],
+      label: 'Add a wedding to your trip',
+      sub: rdListWords(S.trip.map((id) => shortName(C[id]))),
+    },
+  ];
+}
 // "usj", "tokyo disney", "theme parks in japan", "roller coasters": the parks (data/parks.json).
 const FW_NICK = {
   'osaka-usj': /^(usj|universal (studios )?(japan|osaka))$/,

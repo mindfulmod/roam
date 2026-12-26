@@ -1207,6 +1207,8 @@ const CSS_FILES = [
   ['src/safari.css', 'town'],
   ['src/ski.css', 'town'],
   ['src/skisheet.css', 'tap'],
+  ['src/bigday.css', 'town'],
+  ['src/bigsheet.css', 'tap'],
   ['src/parks.css', 'town'],
   ['src/parksheet.css', 'tap'],
   ['src/mapmade.css', 'late'],

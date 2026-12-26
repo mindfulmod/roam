@@ -131,7 +131,10 @@ function feAll(plan, run, some = false) {
 // day no flight touches. `land` is yours (feLanding), worked out once for all the days.
 function feHours(c, n, land = feLanding()) {
   const date = S.startDate && tpShift(tkFirstDay(c.id), n);
-  if (!date) return null;
+  // A wedding on the trip takes its own hours, whoever lands when (src/bigday.js).
+  return date ? wgFit(feHoursOf(c, date, land), date) : null;
+}
+function feHoursOf(c, date, land) {
   if (feGroup) return muHours(feGroup.plan, date, feGroup.some);
   const busy = bzOn(date),
     off = !busy && bzCity(c),
@@ -279,7 +282,8 @@ function feDays(c, sch) {
   for (const [win, i] of order) {
     const b = bins[i];
     if (fixed(b)) {
-      const theirs = b.agreed && !win.busy && !feGroup && dyShared();
+      const theirs =
+        b.agreed && !win.busy && !feGroup && (win.land || win.leave || !win.wed) && dyShared();
       bins[i] = {
         ...b,
         edge: win,
@@ -346,7 +350,9 @@ const fePeek = (win) =>
       ]
         .filter(Boolean)
         .map((t) => `<small class="day-peek">${icon(feIcon())}${esc(t)}</small>`)
-        .join('') + bzPeek(win)
+        .join('') +
+      bzPeek(win) +
+      wgPeek(win)
     : '';
 const feIcon = () => (gwLand() === null ? 'plane' : 'train');
 // What an empty first or last day is for, instead of "a free day".
@@ -359,7 +365,11 @@ const feEmpty = (win) =>
         ? 'Dinner close by, then an early night.'
         : win.leave
           ? 'Check out, then head home.'
-          : 'Drop your bags, eat something, sleep.';
+          : win.wed && !win.land
+            ? { day: 'A slow morning. Eat something.', eve: 'Keep it easy.', after: 'Sleep in.' }[
+                win.wed
+              ]
+            : 'Drop your bags, eat something, sleep.';
 const feTitle = (win) =>
   !win
     ? ''
@@ -369,7 +379,9 @@ const feTitle = (win) =>
         ? 'A work day'
         : win.leave
           ? 'Going home'
-          : 'Arriving';
+          : win.wed && !win.land
+            ? { day: 'The wedding', eve: 'The night before', after: 'A slow day' }[win.wed]
+            : 'Arriving';
 // The flight times, asked for where they change the plan: on the first and the last day.
 function feAsk(c, n, day) {
   if (!S.startDate) return '';

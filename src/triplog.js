@@ -603,13 +603,23 @@ function tlPickHtml(q) {
       'tlpick',
       (p) => [p.name, p.local?.name, p.area],
     ).slice(0, 30);
-  if (!list.length) return `<li class="tl-none">No match in your trip’s cities. Add it below.</li>`;
-  return list
-    .map(
-      (p) =>
-        `<li><button data-action="tl-choose" data-id="${p.id}">${lgThumb({ id: p.id })}<span><strong>${esc(p.name)}</strong><small>${esc(p.area || C[p.cityId].name)}${TL.picking < 0 && tlFresh() ? ' · ' + tlKm(stKm(TL.pos, p)) : S.saved.includes(p.id) ? ' · saved' : ''}</small></span></button></li>`,
-    )
-    .join('');
+  // The wedding is not in any guide (src/bigday.js).
+  const w = wgStop(tlPickDate()),
+    wed =
+      w && plain(w.name).includes(plain(q))
+        ? `<li><button data-action="tl-wed"><span class="tl-osmpin">${icon('rings')}</span><span><strong>${esc(w.name)}</strong><small>${esc(w.area)}</small></span></button></li>`
+        : '';
+  if (!list.length && !wed)
+    return `<li class="tl-none">No match in your trip’s cities. Add it below.</li>`;
+  return (
+    wed +
+    list
+      .map(
+        (p) =>
+          `<li><button data-action="tl-choose" data-id="${p.id}">${lgThumb({ id: p.id })}<span><strong>${esc(p.name)}</strong><small>${esc(p.area || C[p.cityId].name)}${TL.picking < 0 && tlFresh() ? ' · ' + tlKm(stKm(TL.pos, p)) : S.saved.includes(p.id) ? ' · saved' : ''}</small></span></button></li>`,
+      )
+      .join('')
+  );
 }
 // ---------- The whole map: OpenStreetMap search (Nominatim), one search per tap ----------
 // Its rules: no search-as-you-type, at most one request a second, and credit the data.
@@ -789,6 +799,7 @@ document.addEventListener('click', (ev) => {
   else if (a.startsWith('tl-c-')) tlCatchAction(a, b);
   else if (a === 'tl-locate') tlLocate();
   else if (a === 'tl-world') tlWorld($('.tl-search')?.value || '');
+  else if (a === 'tl-wed') tlPicked(wgStop(tlPickDate()));
   else if (a === 'tl-osm') {
     const r = TL.world?.[Number(b.dataset.i)];
     if (!r) return;

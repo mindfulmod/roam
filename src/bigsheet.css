@@ -1,0 +1,87 @@
+/* The wedding's sheet (src/bigsheet.js). */
+.wg-sheet {
+  padding: 22px 22px 26px;
+}
+.wg-sheet .field {
+  min-width: 0;
+  margin: 0 0 14px;
+}
+.wg-sheet .field input {
+  width: 100%;
+  min-width: 0;
+}
+.wg-sheet h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wg-sheet h3 {
+  margin: 20px 0 8px;
+  scroll-margin-top: 16px;
+}
+.wg-rides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wg-tip {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.wg-tip .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.wg-live > .wg-road {
+  margin-top: 16px;
+}
+.wg-meals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+.wg-meal {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.wg-meals > .field {
+  grid-column: 2;
+  width: 132px;
+  margin: 0;
+}
+.wg-know {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.wg-know li {
+  display: flex;
+  gap: 12px;
+}
+.wg-know li > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+}
+.wg-know small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.wg-know a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}

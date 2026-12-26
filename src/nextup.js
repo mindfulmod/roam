@@ -88,7 +88,11 @@ function nuFirst(p, from, here, until = Infinity, day = tlToday()) {
     return until < set + 2 * mvLeg(from, p, here).min + 60 ? {} : { leave: set, trip: true };
   }
   // The morning after a night out for the lights starts late.
-  const about = Math.max(nuAbout(p, day), wnLateNight(day) ? 600 : 0),
+  const about = Math.max(
+      nuAbout(p, day),
+      wnLateNight(day) ? 600 : 0,
+      wgAfter(day) ? WG_SLOW * 60 : 0,
+    ),
     by = nuBy(about, from, nuPoint(p), here);
   return by == null || until < about + 60 ? {} : { about, leave: nuFive(by) };
 }
@@ -194,6 +198,8 @@ function nuTimed(dates, list, day, offset, from) {
       by: nuBy(at, start(nuPoint(p)), nuPoint(p), here),
     });
   }
+  // A wedding, the dinner before it, the brunch after (src/bigday.js).
+  out.push(...wgEvents(day));
   // Hours at work (src/busy.js).
   const job = bzOn(day);
   if (job)
@@ -246,7 +252,7 @@ function nuTimed(dates, list, day, offset, from) {
   for (const e of out) {
     e.at += offset;
     // The ride itself, so someone running late can be told when they would get there.
-    if (e.go && e.by != null) e.ride = e.at - offset - e.by - NU_SPARE;
+    if (e.go && e.by != null) e.ride ??= e.at - offset - e.by - NU_SPARE;
     if (e.by != null) e.by = nuFive(e.by) + offset;
   }
   return out;
@@ -324,6 +330,9 @@ function nuPick(dates, now = new Date()) {
       quiet: true,
       end: true,
     };
+  // At a wedding, and the way back from it past midnight (src/bigday.js).
+  const wed = wgNow(today, mins);
+  if (wed) return wed;
   // Home from a night out for the lights: the way back, not tomorrow's plan.
   if (mins < 4 * 60 && wnLateNight(today) && stay && !done.includes(`late-${today}`))
     return {
@@ -636,7 +645,9 @@ function nuFits(p, from, here, mins, next) {
   if (!next || nuPlace(next) === p.id || next.at >= 1440 || !cityReady(p.cityId)) return true;
   const ride = from && nuPoint(p) ? mvLeg(from, p, here).min : 15;
   // An hour there, and the way back to where the next thing starts from.
-  return Math.max(nuAbout(p), mins + ride) + 60 + ride <= (next.by ?? next.gate ?? next.at);
+  return (
+    Math.max(nuAbout(p), mins + ride) + 60 + ride <= (next.hold ?? next.by ?? next.gate ?? next.at)
+  );
 }
 // The guide place an event is at: its own, or its ticket's.
 const nuPlace = (e) => e.place || e.ticket?.place || '';
