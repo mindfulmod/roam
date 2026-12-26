@@ -369,12 +369,12 @@ const jnBack = () =>
   `<div class="backline">${backLinkTo(routeTrail.findLast((p) => !p.startsWith('journey/')))}</div>`;
 
 const jnReplaceHtml = (action, name) =>
-  `<div class="modalcontent"><h2 id="modal-heading">Start a new plan?</h2><p>Your plan for ${esc(clNames(S.trip))} waits in Your trips.</p><div class="actions"><button class="btn" data-action="${action}">Yes, plan ${esc(name)}</button><button class="btn light" data-action="close-modal">Not now</button></div></div>`;
+  `<div class="modalcontent"><h2 id="modal-heading">Start a new plan?</h2><p>${esc(asWaits())}</p><div class="actions"><button class="btn" data-action="${action}">Yes, plan ${esc(name)}</button><button class="btn light" data-action="close-modal">Not now</button></div></div>`;
 // The open plan steps aside whole, with its own wedding, ski days and ticks (src/aside.js). What the
 // message says about it.
 function jnMakeRoom() {
-  const names = S.trip.length ? clNames(S.trip) : '';
-  return asPut() ? ` ${names} waits in Your trips.` : '';
+  const waits = asWaits();
+  return asPut() ? ' ' + waits : '';
 }
 // The open plan is for this journey, or not any more (wkOn in src/journey.js).
 const WK_IDS = ['journey', 'buddha', 'camino', 'kumano', 'shikoku', 'tmb'];

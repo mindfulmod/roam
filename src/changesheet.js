@@ -92,7 +92,7 @@ function chMenu() {
     on ? '' : tile('move', 'calendar', S.startDate ? 'Move the dates' : 'Pick dates')
   }${tile('days', 'clock', 'Shorter or longer')}${tile('swap', 'shuffle', 'Swap a city')}${
     S.people > 1 ? tile('who', 'friends', 'Someone can’t come') : ''
-  }${on ? '' : tile('hold', 'moon', 'Put it on hold') + tile('off', 'close', 'Call it off')}</div>${
+  }${on ? '' : tile('hold', 'moon', 'Put it on hold') + tile('off', 'close', 'Call it off')}${S.hush.on || on ? '' : `<button type="button" class="chg-tile" data-action="qt-open" data-id="start">${icon('gift')}<span>Keep it a surprise</span></button>`}</div>${
     backs.length
       ? `<h3 class="chg-h3">Take a change back</h3><ul class="chg-backs">${backs
           .map(

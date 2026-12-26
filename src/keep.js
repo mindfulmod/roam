@@ -66,7 +66,7 @@ function kpFacts(keys) {
     s,
     tickets,
     stops,
-    trip: s.trip.length ? tpTitle(s.trip.map((id) => shortName(C[id]))) : '',
+    trip: s.hush.on ? 'A trip' : s.trip.length ? tpTitle(s.trip.map((id) => shortName(C[id]))) : '',
     saved: s.saved.length + s.shops.length,
     stays: Object.keys(s.stays).length,
     notes: Object.values(s.notes).filter(Boolean).length,
@@ -513,9 +513,12 @@ const kpOld = (id) =>
   parseInt(id.slice(1, 9), 36) < Date.now() - KP_DAY &&
   !Object.keys(localStorage).some((k) => k.startsWith('tr-bad:'));
 
+// One that holds a surprise says nothing while that is put away (src/app/09-hush.js).
+const kpShown = async () =>
+  (await kpCopies().catch(() => [])).filter((c) => !kpFacts(c.keys).s.trip.some(qtAwayCity));
 let kpGone = null; // copies just deleted, while Undo shows
 async function kpEarlier() {
-  const list = await kpCopies().catch(() => []);
+  const list = await kpShown();
   kpDraw(
     `<div class="ca-sheet kp-sheet"><h2 tabindex="-1">${icon('clock')} Earlier copies</h2><p>${list.length ? 'Your trip as it was. Going back keeps today’s too.' : `None yet. This ${kpHere()} keeps one on the days you open your trip.`}</p>${
       list.length
@@ -572,7 +575,7 @@ function kpOfferHtml(dates) {
 const kpLastSlot = () => '<div class="kp-last" hidden></div>';
 async function kpLastFill() {
   if (!$('.kp-last')) return;
-  const c = (await kpCopies().catch(() => [])).find((x) => kpFacts(x.keys).trip),
+  const c = (await kpShown()).find((x) => kpFacts(x.keys).trip),
     at = $('.kp-last');
   if (!c || !at) return;
   at.innerHTML = `<button type="button" class="inline-link" data-action="kp-earlier">${icon('clock')} Go back to ${esc(kpFacts(c.keys).trip)}</button>`;

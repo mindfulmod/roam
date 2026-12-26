@@ -4,7 +4,8 @@ The look goes on past the app's own screens. All of it is made from the app's ow
 
 - **Shared links.** A chat asks for a link without what follows its `#`, so it cannot know which
   page of the app a link opens. Links made to be sent go by small pages of their own
-  (`/trip/japan/#/t/...`, `/join/#/join/...`, `/choose/#/choose?pick=...`), which hold a title and a
+  (`/trip/japan/#/t/...`, `/join/#/join/...`, `/choose/#/choose?pick=...`, `/note/` and `/open/` for a
+  surprise), which hold a title and a
   picture and pass the reader straight on. The list is `scripts/pictures/links.mjs`; `linkTo` in
   `src/share.js` makes the addresses. Links sent before December 2026 still open. The address names
   a trip's country, never its cities, dates or title.

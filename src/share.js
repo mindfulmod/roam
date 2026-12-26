@@ -224,7 +224,7 @@ function takeSharedTrip(mode) {
   }
   const add = mode === 'add',
     was = JSON.stringify(S),
-    waits = !add && S.trip.length ? clNames(S.trip) : '',
+    waits = asWaits(),
     kept = !add && asPut();
   S.trip = add ? [...new Set([...S.trip, ...st.trip])] : [...st.trip];
   Object.assign(S.days, st.days);
@@ -242,9 +242,7 @@ function takeSharedTrip(mode) {
   closeModal();
   location.hash = '#/trip';
   toast(
-    add
-      ? 'Added to your trip.'
-      : `This is now your trip. ${kept ? `${waits} waits in Your trips.` : 'Make it your own.'}`,
+    add ? 'Added to your trip.' : `This is now your trip. ${kept ? waits : 'Make it your own.'}`,
     {
       label: 'Undo',
       run() {
