@@ -247,7 +247,7 @@ const LATE_MAP_PAGES = [
 ];
 // Drawn with less than all of the town's code (scripts/code-place.mjs reads the same three kinds
 // from the drawing itself). Any other page waits for all of it.
-const TOWN_PAGES = ['', 'map', 'guide', 't'];
+const TOWN_PAGES = ['', 'map', 't'];
 const drawCodeDone = () =>
   TOWN_PAGES.includes(onPage())
     ? townDone

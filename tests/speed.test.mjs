@@ -577,9 +577,9 @@ test('each page opens on its own share of the code', async () => {
       ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/trip', '#/map/kyoto', '#/journey/hajj'],
     ],
     // The city page's own code, the trip page's, and what waits for a tap (scripts/code-place.mjs).
-    ['city', ['#/trip', '#/map', '#/guide', '#/feed']],
-    ['trip', ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/map/kyoto', '#/guide', '#/feed']],
-    ['act', ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/trip', '#/map', '#/guide', '#/feed']],
+    ['city', ['#/trip', '#/map', '#/feed']],
+    ['trip', ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/map/kyoto', '#/feed']],
+    ['act', ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/trip', '#/map', '#/feed']],
     ['town', ['#/feed', '#/me', '#/story/japan-sample', '#/account']],
     [
       'tap',
