@@ -48,11 +48,14 @@ test('Plan B row: six ticks, count, own words; ticks kept', async () => {
   );
   assert.equal(await row.locator('.aw-item').count(), 6);
   await row.locator('.aw-item').first().locator('label').click();
-  assert.match(await row.locator('.rd-short').textContent(), /1 of 6 · next: a screen lock/);
+  assert.match(
+    await row.locator('.rd-short').textContent(),
+    /1 of 6 · next: screen lock and SIM PIN/,
+  );
   // The Home while away row keeps its own words.
   const away = page.locator('details[data-keep="rd-away"]');
   await away.locator('.aw-item').first().locator('label').click();
-  assert.match(await away.locator('.rd-short').textContent(), /1 of 8 · next: a spare key/);
+  assert.match(await away.locator('.rd-short').textContent(), /1 of 8 · next: a key with/);
   while (await row.locator('.aw-item:not(.done)').count())
     await row.locator('.aw-item:not(.done) label').first().click();
   assert.match(await row.locator('.rd-short').textContent(), /Your plan B is ready/);

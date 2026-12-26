@@ -196,7 +196,12 @@ function dvReadyRow() {
   const more = `<ul class="ez-rows dv-ready">${list
     .map(([n, cs]) => {
       const d = cs[0].drive;
-      return `<li><span class="sl-rc"><b>${esc(n)}</b><small>${esc([`Keep ${d.side === 'L' ? 'left' : 'right'}${d.side !== home ? ' (opposite to home)' : ''}`, dvLicence(d)[0]].join(' · '))}</small><small>${esc(listNames(cs.map((c) => c.name)))}</small></span><button class="inline-link" data-action="qg-jump" data-id="${cs[0].id}" data-key="drive">Driving here</button></li>`;
+      return rdGo(
+        cs[0].id,
+        'drive',
+        `${n} · ${listNames(cs.map((c) => c.name))}`,
+        `Keep ${d.side === 'L' ? 'left' : 'right'}${d.side !== home ? ' (opposite to home)' : ''} · ${dvLicence(d)[0]}`,
+      );
     })
     .join(
       '',

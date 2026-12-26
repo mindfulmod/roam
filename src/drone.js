@@ -102,10 +102,7 @@ function drReadyRow() {
   if (!all.length) return null;
   const names = `${listNames(all.slice(0, 2).map((c) => c.country))}${all.length > 2 ? ` +${all.length - 2}` : ''}`;
   const more = `<ul class="ez-rows dr-ready">${all
-    .map(
-      (c) =>
-        `<li><span class="sl-rc"><b>${esc(c.country)}</b><small>${esc(drInfo(c).note || 'Not for visitors')}</small></span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="drone">Flying a drone</button></li>`,
-    )
+    .map((c) => rdGo(c.id, 'drone', c.country, drInfo(c).note || 'Not for visitors'))
     .join('')}</ul>`;
   return {
     id: 'drone',

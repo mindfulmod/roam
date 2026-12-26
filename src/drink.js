@@ -119,7 +119,7 @@ function dkReadyRow() {
     .map((c) => {
       const x = dkInfo(c);
       const why = x.law === 'none' ? 'Against the law' : 'Taken at the airport';
-      return `<li><span class="sl-rc"><b>${esc(c.country)}</b><small>${why}</small></span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="drink">A drink here</button></li>`;
+      return rdGo(c.id, 'drink', c.country, why);
     })
     .join('')}</ul>`;
   return {

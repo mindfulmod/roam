@@ -214,15 +214,11 @@ const slAsk = () =>
   ).join('')}</ul>`;
 
 const SL_FIRST = [
-  [
-    'friends',
-    'Lighter sleep the first night is normal',
-    'Half the brain keeps watch somewhere new. It settles by night two',
-  ],
-  ['heart', 'Bring a bit of home', 'Your pillowcase, a smell, the same bedtime routine'],
-  ['thermo', 'Room cool, about 18°', 'Cooler sleeps better than warm'],
-  ['sun', 'Morning light, a short nap only', 'Outside early; nap under 30 min'],
-  ['phone', 'Steady sound covers noise', 'A fan, or a rain sound on your phone'],
+  ['friends', 'Lighter sleep the first night is normal', 'It settles by night two'],
+  ['heart', 'Bring a bit of home', 'Your pillowcase, the same bedtime'],
+  ['thermo', 'Room cool, about 18°', ''],
+  ['sun', 'Outside early', 'Nap under 30 min'],
+  ['phone', 'Steady sound covers noise', 'A fan, or rain on your phone'],
 ];
 
 // The tile on the Practical tab.
@@ -268,12 +264,12 @@ function slSheet() {
     )
     .join('');
   const srcs = (SL.sources || []).map((s) => external(s.url, esc(s.title) + ' ↗'));
-  return `<div class="fl-sheet sl-sheet"><h2>Sleep well</h2><p class="fl-calm">${icon('friends')}Most bad nights away have a few plain causes. Each has an easy fix.</p>${cities}${slAsk()}<h3 class="dl-h">${icon('moon')}First nights</h3>${rsList(SL_FIRST)}<h3 class="dl-h">${icon('bag')}In the bag</h3>${rsList(
+  return `<div class="fl-sheet sl-sheet"><h2>Sleep well</h2>${cities}${slAsk()}<h3 class="dl-h">${icon('moon')}First nights</h3>${rsList(SL_FIRST)}<h3 class="dl-h">${icon('bag')}In the bag</h3>${rsList(
     [
-      ['ban', 'Earplugs', 'Soft foam, a few pairs'],
-      ['eye', 'An eye mask', 'For early light and bright rooms'],
+      ['ban', 'Earplugs', ''],
+      ['eye', 'An eye mask', ''],
     ],
-  )}<p class="pk-foot">${['Sun times worked out for the date; usual nights from NASA POWER', ...srcs].join(' · ')}</p></div>`;
+  )}<details class="soft-fold"><summary>Sources</summary><p class="pk-foot">${['Sun times worked out for the date; usual nights from NASA POWER', ...srcs].join(' · ')}</p></details></div>`;
 }
 function slOpen(from = '') {
   slFrom = from;
@@ -298,6 +294,37 @@ function slReadyRow() {
   const ear = all.some((x) => x.ear),
     mask = all.some((x) => x.mask),
     air = all.some((x) => x.rows.some((r) => r.why));
+  // Cities with the same kind of nights share a line of small facts; Tips has each one's hours. One
+  // city's facts are on the row.
+  const say = (r) =>
+      r.k === 'light'
+        ? /^light by/.test(r.short)
+          ? 'Early light'
+          : r.short
+            ? 'Light late'
+            : r.b
+        : r.k === 'warm'
+          ? r.short === 'check for air con'
+            ? 'Often no air con'
+            : 'Warm nights'
+          : r.k === 'call'
+            ? 'Dawn call to prayer'
+            : r.b,
+    by = new Map();
+  for (const x of all) {
+    const bits = x.keen.map((r) => `<span class="pm">${icon(r.ico)}${esc(say(r))}</span>`).join('');
+    by.set(bits, [...(by.get(bits) || []), x.c.name]);
+  }
+  const rows =
+    all.length === 1 && all[0].keen.length < 3
+      ? ''
+      : `<ul class="ez-rows sl-ready">${[...by]
+          .slice(0, 5)
+          .map(
+            ([bits, names]) =>
+              `<li><span class="sl-rc"><b>${esc(listNames(names))}</b><span class="pm-bits">${bits}</span></span></li>`,
+          )
+          .join('')}</ul>`;
   return {
     id: 'sleep',
     ico: 'moon',
@@ -306,15 +333,7 @@ function slReadyRow() {
       all.length === 1
         ? slShort(all[0])
         : `${all.length} cities: ${[ear && 'earplugs', mask && 'eye mask', air && 'air con'].filter(Boolean).join(', ')}`,
-    more: `<ul class="ez-rows sl-ready">${all
-      .slice(0, 5)
-      .map(
-        (x) =>
-          `<li><span class="sl-rc"><b>${esc(x.c.name)}</b><small>${esc(x.keen.map((r) => r.b).join(' · '))}</small></span></li>`,
-      )
-      .join(
-        '',
-      )}</ul><button class="btn light small" data-action="sl-open">${icon('moon')} Sleep well tips</button>`,
+    more: `${rows}<button class="btn light small" data-action="sl-open">${icon('moon')} Tips</button>`,
   };
 }
 

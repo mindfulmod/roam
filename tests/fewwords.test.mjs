@@ -63,6 +63,33 @@ for (const [name, hash, now, state, most] of [
     await page.context().close();
   });
 
+// Ready to go with every row open, two weeks before; the small folds inside rows stay shut.
+for (const [name, state, most] of [
+  ['Japan', TRIP, 880],
+  [
+    'five cities in Asia',
+    {
+      ...TRIP,
+      trip: ['bangkok', 'chiang-mai', 'hanoi', 'hoi-an', 'siem-reap'],
+      days: { bangkok: 3, 'chiang-mai': 3, hanoi: 3, 'hoi-an': 3, 'siem-reap': 3 },
+      saved: [],
+    },
+    1010,
+  ],
+])
+  test(`Ready to go, every row open, ${name}: at most ${most} words`, async () => {
+    const page = await at('#/trip', '2027-06-26T10:00:00-04:00', state);
+    const n = await page.evaluate(() => {
+      const card = document.querySelector('.rd-ready');
+      card.open = true;
+      for (const d of card.querySelectorAll('.rd-row, .rd-fold')) d.open = true;
+      return card.innerText.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+    });
+    assert.ok(n > 300 && n <= most, `${n} words`);
+    assert.deepEqual(page.errors, []);
+    await page.context().close();
+  });
+
 test('on a trip day the route waits in one line, and opens with its map', async () => {
   const page = await at('#/trip', '2027-07-15T08:30:00+09:00', TRIP);
   assert.equal(await page.locator('.routecard').filter({ visible: true }).count(), 0);

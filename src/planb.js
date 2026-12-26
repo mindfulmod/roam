@@ -13,12 +13,12 @@
 
 const PB_ITEMS = [
   // [id, icon, title, note, days before it is worth doing]
-  ['find', 'locate', 'Find My turned on', 'Find, lock or wipe it from any browser', 7],
-  ['lock', 'key', 'A screen lock and SIM PIN', 'Keeps your bank and mail closed', 7],
-  ['card', 'card', 'A second card, kept apart', 'Not in the same wallet or bag', 7],
-  ['pass', 'passport', 'A passport photo in your email', 'Speeds up a new one at the embassy', 7],
-  ['num', 'phone', 'One number by heart', 'Or written in your wallet', 3],
-  ['paper', 'print', 'The paper copy', 'Stays and help numbers, on paper', 3],
+  ['find', 'locate', 'Find My turned on', '', 7],
+  ['lock', 'key', 'Screen lock and SIM PIN', '', 7],
+  ['card', 'card', 'A second card, kept apart', '', 7],
+  ['pass', 'passport', 'Passport photo in your email', '', 7],
+  ['num', 'phone', 'One number by heart', '', 3],
+  ['paper', 'print', 'The paper copy', '', 3],
 ];
 const PB_NONE = 'Find My, a second card, a paper copy';
 const PB_DONE = 'Your plan B is ready';
@@ -45,7 +45,7 @@ function pbReadyRow() {
     done === list.length
       ? PB_DONE
       : done
-        ? `${done} of ${list.length} · next: ${next.title.toLowerCase()}`
+        ? `${done} of ${list.length} · next: ${awLow(next.title)}`
         : PB_NONE;
   return {
     id: 'planb',

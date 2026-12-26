@@ -151,6 +151,15 @@ const rdCountries = () => {
   }
   return seen;
 };
+// A line that opens a city's card with the rest of it: where, what, and the whole row to tap.
+const rdGo = (id, key, title, say = '') =>
+  `<li><button type="button" class="rd-go" data-action="qg-jump" data-id="${id}" data-key="${key}"><span class="sl-rc"><b>${esc(title)}</b>${say ? `<small>${esc(say)}</small>` : ''}</span>${icon('arrow')}</button></li>`;
+// Card or cash, drawn as a short road from a card to coins with a marker on it: 1 cards, 3 cash.
+const RD_PAY = ['', 'Mostly cards', 'Cards and cash', 'Mostly cash'];
+const rdPayPic = (n) =>
+  `<svg class="rd-pay-pic" viewBox="0 0 96 28" aria-hidden="true" focusable="false"><rect x="1.5" y="6" width="22" height="16" rx="3"/><path d="M1.5 11.5h22M5 17.5h6"/><path class="road" d="M30 11.5h36M30 16.5h36"/><path d="M73 9.5a10 3.5 0 0 1 20 0a10 3.5 0 0 1-20 0v10a10 3.5 0 0 0 20 0v-10M73 14.5a10 3.5 0 0 0 20 0"/><rect class="mark" x="${[0, 30, 44, 58][n]}" y="7" width="8" height="14" rx="3"/></svg>`;
+const rdPayHtml = (n, [lv, say]) =>
+  `<details class="rd-pay"><summary>${rdPayPic(lv)}<span class="sl-rc"><b>${esc(n)}</b><small>${RD_PAY[lv]}</small></span>${icon('down')}</summary><p>${esc(say)}</p></details>`;
 const rdJoin = (xs) => listNames([...new Set(xs)]);
 // A currency by the sign on its notes: "¥", "€", "MX$"; letters only where there is no sign.
 const rdCash = (cur) => priceFmt(0, cur).replace(/[\d.,\s]/g, '');
@@ -271,7 +280,7 @@ function rdItems() {
       `<ul class="rd-beds">${beds
         .map(
           (id) =>
-            `<li>${tkBed(id) ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${tkBed(id) ? `<span>${esc(tkBed(id))}</span>` : `${STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}">Which area?</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}">Add my stay</button>`}</li>`,
+            `<li>${tkBed(id) ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${tkBed(id) ? `<span>${esc(tkBed(id))}</span>` : `${STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}" aria-label="Which area in ${esc(C[id].name)}?">Areas</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}" aria-label="Add my stay in ${esc(C[id].name)}">${icon('plus')}Add</button>`}</li>`,
         )
         .join(
           '',
@@ -285,6 +294,14 @@ function rdItems() {
   if (!left.length && all.some((p) => tkFor(p.id)))
     add('book', 'calendar', 'Book ahead', 'Tickets kept', '', true);
   else if (left.length) {
+    // Tickets that open on a set day have a line of their own, so they aren't named twice.
+    const dated = bwTickets(),
+      line = (b, xs) => {
+        const rest = xs.filter((p) => !dated.some((x) => x.id === p.id));
+        return rest.length
+          ? `<p class="rd-places"><b>${b}</b> ${rest.map(link).join(' · ')}</p>`
+          : '';
+      };
     const link = (p) =>
       `<button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button>`;
     add(
@@ -294,7 +311,7 @@ function rdItems() {
       must.length
         ? `${must.length} must-book${worth.length ? `, ${worth.length} worth it` : ''}`
         : `${worth.length} worth booking`,
-      `${must.length ? `<p class="rd-places"><b>Must</b> ${must.map(link).join(' · ')}</p>` : ''}${worth.length ? `<p class="rd-places"><b>Worth it</b> ${worth.map(link).join(' · ')}</p>` : ''}${typeof bwTickets === 'function' && bwTickets().length ? bwTicketList(bwTickets()) : ''}`,
+      `${dated.length ? bwTicketList(dated) : ''}${line('Must', must)}${line('Worth it', worth)}`,
     );
   }
   // Lift passes, lessons and skis, by when they cost least (src/ski.js).
@@ -388,7 +405,7 @@ function rdItems() {
     cashy.length ? `Carry some ${rdJoin(money.map(rdCash))}` : 'Cards work almost everywhere',
     [...k]
       .filter(([, g]) => g.pay?.[1])
-      .map(([n, g]) => `<p><b>${esc(n)}</b> ${esc(g.pay[1])}</p>`)
+      .map(([n, g]) => rdPayHtml(n, g.pay))
       .join(''),
   );
   // Plug adapter and phone data, from each country's sockets and phone facts (src/connect.js).
@@ -430,7 +447,7 @@ function rdItems() {
     'download',
     'Offline copy',
     offReady() ? 'Kept on this phone' : 'Open the app once on wifi',
-    `<p>Pages you open stay on this phone. ${kpNote().at ? `Last copy of your trip: ${esc(kpWhen(kpNote().at))}.` : 'Save a copy of your trip too.'}</p><button class="btn light small" data-action="export">${icon('download')} Save a copy</button>`,
+    `${kpNote().at ? `<p>Last copy of your trip: ${esc(kpWhen(kpNote().at))}.</p>` : ''}<button class="btn light small" data-action="export">${icon('download')} Save a copy of my trip</button>`,
   );
   return rows.map((r) => ({
     ...r,

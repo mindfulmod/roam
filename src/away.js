@@ -13,13 +13,13 @@
 const AW_ITEMS = [
   // [id, icon, title, note, days before it is worth doing]
   ['mail', 'receipt', 'Hold your mail', null, 7],
-  ['key', 'key', 'A spare key with someone', 'Someone who can look in', 10],
-  ['care', 'leaf', 'Plants or pets looked after', 'Water, food, a visit', 10],
-  ['bills', 'card', 'Bills due while away', 'Paid or on autopay', 7],
-  ['fridge', 'food', 'Eat up the fridge, bins out', 'Nothing left to spoil', 2],
+  ['key', 'key', 'A key with someone', '', 10],
+  ['care', 'leaf', 'Plants and pets', '', 10],
+  ['bills', 'card', 'Bills paid', '', 7],
+  ['fridge', 'food', 'Fridge and bins empty', '', 2],
   ['heat', 'thermo', null, null, 1],
-  ['lamp', 'moon', 'A lamp on a timer', 'Looks like someone’s home', 1],
-  ['door', 'home', 'Taps off, plugs out, windows shut', 'Last look before the door', 0],
+  ['lamp', 'moon', 'A lamp on a timer', '', 1],
+  ['door', 'home', 'Taps, plugs, windows', '', 0],
 ];
 
 // Is it freezing at home in the month the trip starts? The home city's usual weather when it
@@ -42,13 +42,10 @@ function awList() {
       title = 'Someone to empty the mailbox';
       note = 'A mail hold takes days to start';
     } else if (id === 'mail')
-      note =
-        o?.country === 'Canada'
-          ? 'Canada Post Hold Mail, a week ahead'
-          : 'Ask the post office, a week ahead';
+      note = o?.country === 'Canada' ? 'Canada Post, a week ahead' : 'A week ahead';
     if (id === 'heat') {
-      title = cold ? 'Heat at 15°, not off' : 'Heat or air con turned down';
-      note = cold ? 'Pipes can freeze in an empty home' : 'Saves energy while you’re gone';
+      title = cold ? 'Heat at 15°, not off' : 'Heat or air con down';
+      note = cold ? 'Pipes can freeze' : '';
     }
     return { id, ico, title, note, due, on: S.checklist.includes('aw-' + id) };
   });
@@ -66,11 +63,13 @@ function awRowHtml(
   return `<ul class="aw-list" data-done="${esc(done)}" data-none="${esc(none)}">${list
     .map((x) => {
       const soon = !x.on && left != null && left <= x.due;
-      return `<li class="aw-item${x.on ? ' done' : ''}${soon ? ' soon' : ''}"><label><input type="checkbox" data-checklist="${pre}-${x.id}" ${x.on ? 'checked' : ''}><span class="aw-box" aria-hidden="true">${icon('check')}</span><span class="aw-ico">${icon(x.ico)}</span><span class="aw-what">${esc(x.title)}<small>${esc(x.note)}</small></span></label></li>`;
+      return `<li class="aw-item${x.on ? ' done' : ''}${soon ? ' soon' : ''}"><label><input type="checkbox" data-checklist="${pre}-${x.id}" ${x.on ? 'checked' : ''}><span class="aw-box" aria-hidden="true">${icon('check')}</span><span class="aw-ico">${icon(x.ico)}</span><span class="aw-what">${esc(x.title)}${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></label></li>`;
     })
     .join('')}</ul>`;
 }
 
+// "A lamp on a timer" after "next:", keeping names such as SIM.
+const awLow = (t) => t.replace(/^./, (x) => x.toLowerCase());
 function awReadyRow() {
   const list = awList(),
     done = list.filter((x) => x.on).length,
@@ -81,7 +80,7 @@ function awReadyRow() {
     done === list.length
       ? 'Home is sorted'
       : done
-        ? `${done} of ${list.length} · next: ${next.title.toLowerCase()}`
+        ? `${done} of ${list.length} · next: ${awLow(next.title)}`
         : 'Mail, a key, plants, the heating';
   return {
     id: 'away',
@@ -110,7 +109,7 @@ function awTicked(input) {
       done === all.length
         ? words.done
         : done
-          ? `${done} of ${all.length} · next: ${next.closest('label').querySelector('.aw-what').firstChild.textContent.toLowerCase()}`
+          ? `${done} of ${all.length} · next: ${awLow(next.closest('label').querySelector('.aw-what').firstChild.textContent)}`
           : words.none;
   const main = row.querySelector('.rd-tick input');
   if (main && main.checked !== (done === all.length)) {

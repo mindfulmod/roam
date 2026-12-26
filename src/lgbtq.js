@@ -112,7 +112,7 @@ function lqReadyRow() {
   const more = `<ul class="ez-rows lq-ready">${all
     .map((c) => {
       const x = lqInfo(c);
-      return `<li><span class="sl-rc"><b>${esc(c.country)}</b><small>${esc(x.note || LQ_LVL[3][1])}</small></span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="lgbtq">LGBTQ+ travellers</button></li>`;
+      return rdGo(c.id, 'lgbtq', c.country, x.note || LQ_LVL[3][1]);
     })
     .join('')}</ul>`;
   return {

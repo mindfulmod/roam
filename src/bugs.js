@@ -151,10 +151,7 @@ function bbReadyRow(clinic = false) {
     same.set(say, [...(same.get(say) || []), c]);
   }
   const more = `<ul class="ez-rows bb-ready">${[...same]
-    .map(
-      ([say, cs]) =>
-        `<li><span class="sl-rc"><b>${esc(listNames(cs.map((c) => c.name)))}</b><small>${esc(say)}</small></span><button class="inline-link" data-action="qg-jump" data-id="${cs[0].id}" data-key="bugs">Bites and bugs</button></li>`,
-    )
+    .map(([say, cs]) => rdGo(cs[0].id, 'bugs', listNames(cs.map((c) => c.name)), say))
     .join('')}</ul>`;
   return {
     id: 'bugs',

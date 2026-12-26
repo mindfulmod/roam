@@ -59,7 +59,7 @@ test('Ready to go: one row for Japan, fitting a 320 px phone; none for Paris', a
   const row = page.locator('details[data-keep="rd-quake"]');
   assert.match(
     await row.locator('.rd-short').textContent(),
-    /Safety tips app, and phone alerts on/,
+    /Safety tips app, and your phone’s emergency alerts on/,
   );
   await page.evaluate(() =>
     document.querySelectorAll('.rd-ready details, .rd-ready').forEach((d) => (d.open = true)),

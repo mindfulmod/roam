@@ -43,7 +43,7 @@ test('Ready to go: Japan needs a permit for some; picking ADHD says some are not
   assert.match(t, /Leave home/);
   assert.match(t, /Adderall and other amphetamines: never allowed/);
   assert.match(t, /Ask your doctor about one allowed there/);
-  assert.match(await page.textContent('.md-sheet .pk-foot'), /MHLW/);
+  assert.match(await page.textContent('.md-sheet .soft-fold .pk-foot'), /MHLW/);
   // The row behind the sheet already says it.
   assert.match(
     await page.textContent('details[data-keep="rd-medicine"] .rd-short'),

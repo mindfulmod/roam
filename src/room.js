@@ -200,26 +200,29 @@ function rmReadyRow() {
   const all = rmTripCities().filter((c) => !ltOpenStop(c.id));
   if (!all.length) return null;
   const set = all.filter((c) => rmDoor(c.id)),
-    taxed = all.filter((c) => rmInfo(c).tax);
+    taxed = all.filter((c) => rmInfo(c).tax),
+    ask = 'Message each stay your arrival time';
   const short =
     set.length === all.length
       ? 'Door notes for every stay'
       : taxed.length
         ? `City tax in ${listNames(taxed.slice(0, 2).map((c) => c.name))}${taxed.length > 2 ? ` +${taxed.length - 2}` : ''}`
-        : 'Message each stay your arrival time';
+        : ask;
   // The same hours everywhere are said once, above the cities.
   const hours = (c) => `In ${rmHour(rmInfo(c).in)} · out ${rmHour(rmInfo(c).out)}`,
     same = all.length > 1 && new Set(all.map(hours)).size === 1;
-  const more = `${same ? `<p class="rm-tip">${icon('clock')}<span>${esc(hours(all[0]))}, in every city</span></p>` : ''}<ul class="ez-rows rm-ready">${all
+  // The key is the city's door notes; the row's own line may be the arrival time already.
+  const more = `${same ? `<p class="rm-tip">${icon('clock')}<span>${esc(hours(all[0]))}, in every city</span></p>` : ''}<h5 class="rd-lab">Door codes and notes</h5><ul class="ez-rows rm-ready">${all
     .map((c) => {
       const x = rmInfo(c),
         tax = rmTax(x),
         has = rmDoor(c.id);
-      return `<li><span class="sl-rc"><b>${esc(c.name)}</b><small>${esc([!same && hours(c), tax && x.tax !== 1 ? tax[0] : ''].filter(Boolean).join(' · '))}</small></span><button class="inline-link" data-action="rm-door" data-id="${c.id}">${icon(has ? 'check' : 'plus')} Door notes</button></li>`;
+      const say = [!same && hours(c), tax && x.tax !== 1 ? tax[0] : ''].filter(Boolean).join(' · ');
+      return `<li><button type="button" class="rd-go" data-action="rm-door" data-id="${c.id}"><span class="sl-rc"><b>${esc(c.name)}</b>${say ? `<small>${esc(say)}</small>` : ''}</span>${icon(has ? 'check' : 'key')}</button></li>`;
     })
     .join(
       '',
-    )}</ul><p class="rm-tip">${icon('chat')}<span>Landing late? Message the stay your time</span></p>`;
+    )}</ul>${short === ask ? '' : `<p class="rm-tip">${icon('chat')}<span>Landing late? Message the stay your time</span></p>`}`;
   return { id: 'room', ico: 'key', title: 'Checking in', short, more };
 }
 
