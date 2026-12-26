@@ -27,7 +27,13 @@ function psSteps() {
       .slice(1)
       .map((id, i) => tvBy(C[S.trip[i]], C[id]) === 'ferry')
       .reduce((n, x) => n + x, 0),
-    ground = !boats ? 'Trains' : boats === S.trip.length - 1 ? 'Boats' : 'Boats and trains',
+    ground = !boats
+      ? 'Trains'
+      : S.van.on && vnStops().length === S.trip.length
+        ? 'The ferry'
+        : boats === S.trip.length - 1
+          ? 'Boats'
+          : 'Boats and trains',
     // Small planes between safari camps are booked with the camp, and far ahead (src/safari.js).
     planes = rides.planes,
     way = gwRow(),
@@ -36,11 +42,20 @@ function psSteps() {
       [
         'rd-stays',
         'moon',
-        'Stays',
+        S.van.on ? 'Campsites, and the first night' : 'Stays',
         `Right after ${way[0] === 'plane' ? 'flights' : 'that'}`,
         stays,
         slept && (stays ? 'Every city set' : `${slept} of ${beds.length} cities set`),
       ],
+      S.van.on &&
+        vnStops().length > 0 && [
+          'rd-van',
+          'camper',
+          'The van',
+          'Months ahead for December to March',
+          false,
+          '',
+        ],
       asks.length && [
         'rd-book',
         'calendar',
@@ -51,9 +66,9 @@ function psSteps() {
       ],
       (trains || planes > 0) && [
         'pl-trains',
-        planes ? 'plane' : ground === 'Boats' ? 'ship' : 'train',
+        planes ? 'plane' : /^(Boats|The ferry)$/.test(ground) ? 'ship' : 'train',
         planes ? (trains ? 'Flights and buses between' : 'Flights between') : ground,
-        'A few weeks before',
+        ground === 'The ferry' ? 'With the van: summer boats fill up' : 'A few weeks before',
         rides.all > 0 && rides.held === rides.all,
         rides.held &&
           (rides.held === rides.all ? 'Tickets kept' : `${rides.held} of ${rides.all} kept`),
@@ -131,11 +146,13 @@ function psPanel(st) {
                   `${icon('search')}<span class="sr-only">${land !== null ? 'See the way there' : 'Search flights'}</span>`,
                   'iconbtn',
                 )
-            : b.id === 'rd-stays' && STAY_CITIES.has(S.trip[0])
-              ? `<button class="iconbtn" data-action="ws-jump" data-id="${S.trip.find((id) => !tkBed(id)) || S.trip[0]}" aria-label="Which area to stay in">${icon('pin')}</button>`
-              : b.id === 'rd-book' && st.must[0]
-                ? `<button class="iconbtn" data-action="place" data-id="${st.must[0].id}" aria-label="Open ${esc(st.must[0].name)}">${icon('arrow')}</button>`
-                : ''
+            : b.id === 'rd-van'
+              ? `<button class="iconbtn" data-action="vn-open" aria-label="Open the van">${icon('arrow')}</button>`
+              : b.id === 'rd-stays' && !S.van.on && STAY_CITIES.has(S.trip[0])
+                ? `<button class="iconbtn" data-action="ws-jump" data-id="${S.trip.find((id) => !tkBed(id)) || S.trip[0]}" aria-label="Which area to stay in">${icon('pin')}</button>`
+                : b.id === 'rd-book' && st.must[0]
+                  ? `<button class="iconbtn" data-action="place" data-id="${st.must[0].id}" aria-label="Open ${esc(st.must[0].name)}">${icon('arrow')}</button>`
+                  : ''
         }</li>`,
     )
     .join('')}</ol>${psDone('rd-flights') ? '' : lmNightHtml()}${suLinkHtml()}${bwExtraHtml()}`;

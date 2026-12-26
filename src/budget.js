@@ -299,7 +299,7 @@ function cityCost(
     f = o ? fareUSD(o, c, m) : { lo: 0, hi: 0, km: 0 },
     nights = Math.max(0, stayNights(days, last) - (aboard ? 1 : 0)),
     dorm = dormBed(people) ? k.hotel[0] * COSTS.dorm.share : 0,
-    rent = (k.car || S.wheels.includes(c.id)) && !own,
+    rent = (k.car || S.wheels.includes(c.id)) && !own && !vnIn(c.id),
     // Rooms in Canada and the US have two big beds: a family of four shares one.
     family =
       Boolean(S.kids) &&
@@ -310,9 +310,13 @@ function cityCost(
     cars = carsFor(people),
     d = dailyUSD(c),
     // Nights in mountain huts have their own price, dinner and breakfast in (src/walks.js).
-    huts = cmnHutCost(c, days, people, nights) || czCost(c, days, people, nights),
+    // On a campsite in the van (src/van.js); food is still yours to buy.
+    huts =
+      cmnHutCost(c, days, people, nights) ||
+      czCost(c, days, people, nights) ||
+      vnSite(c.id, nights, people),
     beds = nights - (huts?.n || 0),
-    fed = huts?.n || 0;
+    fed = (!huts?.van && huts?.n) || 0;
   // A safari park: the fee of that month, not the year's average, and the vehicle with its guide,
   // shared by up to six (data/safari.json).
   const park = COSTS.safari?.[c.id],
@@ -445,6 +449,7 @@ function routeCost(
       safari: [0, 0],
       car: [0, 0],
       pass: [0, 0],
+      van: [0, 0],
     },
     plus = (p, r, n = 1) => (parts[p] = [parts[p][0] + r[0] * n, parts[p][1] + r[1] * n]),
     own = ownCar(stops, o),
@@ -472,6 +477,7 @@ function routeCost(
       b = C[id];
     // The ship is the way there; its coaches are in the cruise's own days (czCost).
     if (czHop(a, b)) return;
+    if (vnBoth(a, b)) return;
     if (own) plus('hops', driveUSD(o, hav(a, b) * COSTS.drive.roadPerKm, people));
     // A rental at both ends is one car, driven between them: its days, fuel in, are already counted.
     else if (canDrive(a, b) && [a, b].every((c) => COSTS.cities[c.id]?.car)) return;
@@ -486,7 +492,9 @@ function routeCost(
     for (const p of ['stay', 'daily', 'ski', 'parks', 'safari', 'car']) plus(p, x.parts[p]);
   const passes = parkPasses(stops, { people, o });
   plus('pass', passUSD(passes));
-  return { cities, parts, own, passes, total: sumParts(parts) };
+  const van = vnCost(stops, people, month);
+  if (van) plus('van', van.total);
+  return { van, cities, parts, own, passes, total: sumParts(parts) };
 }
 const passUSD = (passes) => Array(2).fill(passes.reduce((n, x) => n + toUSD(x.local, x.p.cur), 0));
 // What the parks on a route charge at the gate (data/roads.json passes), a row per country, the cheaper
@@ -743,6 +751,7 @@ function stopNights(i, start) {
 }
 function cityPriceLinks(c, days) {
   const o = budgetOrigin(),
+    van = vnIn(c.id),
     at = S.startDate ? S.trip.indexOf(c.id) : -1,
     from = searchStart(c.id),
     // Home on the last day of the trip, which is the day the room is given back.
@@ -752,7 +761,7 @@ function cityPriceLinks(c, days) {
         : from
           ? [from, addDays(from, stayNights(days))]
           : [];
-  return `<div class="pricelinks"><span>Check real prices${d ? ` · ${d.getMonth() === back.getMonth() ? d.getDate() : dateGB(d, { day: 'numeric', month: 'short' })}–${dateGB(back, { day: 'numeric', month: 'short' })}` : ''}</span><div>${o && !nearHome(o, c) ? priceBtn(flightsUrl(o.name, c.name, d, back), 'Flights') : ''}${priceBtn(hotelsUrl(c, d, back), dormBed() ? 'Hostels' : 'Hotels')}${priceBtn(homesUrl(c, d, back), 'Homes')}</div></div>`;
+  return `<div class="pricelinks"><span>Check real prices${d ? ` · ${d.getMonth() === back.getMonth() ? d.getDate() : dateGB(d, { day: 'numeric', month: 'short' })}–${dateGB(back, { day: 'numeric', month: 'short' })}` : ''}</span><div>${o && !nearHome(o, c) ? priceBtn(flightsUrl(o.name, c.name, d, back), 'Flights') : ''}${van ? priceBtn(vnParksUrl(c), 'Campsites') : priceBtn(hotelsUrl(c, d, back), dormBed() ? 'Hostels' : 'Hotels') + priceBtn(homesUrl(c, d, back), 'Homes')}</div></div>`;
 }
 function tripPriceLinks() {
   const o = budgetOrigin(),
@@ -777,9 +786,11 @@ function tripPriceLinks() {
     .map((id, i) => {
       const c = C[id],
         [inD, outD] = start ? stopNights(i, start) : [];
+      if (vnIn(id) && !(S.van.bed && !i))
+        return priceBtn(vnParksUrl(c), `Campsites in ${esc(c.name)}`);
       return priceBtn(
-        hotelsUrl(c, inD, outD),
-        `${dormBed() ? 'Hostels' : 'Hotels'} in ${esc(c.name)}`,
+        hotelsUrl(c, inD, inD && vnIn(id) ? addDays(inD, 1) : outD),
+        `${dormBed() ? 'Hostels' : 'Hotels'} in ${esc(c.name)}${vnIn(id) ? ', first night' : ''}`,
       );
     })
     .join('');
@@ -827,6 +838,16 @@ function tripCost() {
       ),
     );
   const hops = stops.length - (czTo() ? 2 : 1);
+  if (route.van)
+    plus(
+      add(
+        'van',
+        route.van.vans > 1 ? `${route.van.vans} camper vans` : 'Camper van',
+        `${route.van.days} days, fuel and road charge${route.van.part.ferry[1] ? ', the ferry' : ''} · our estimate`,
+        route.van.total,
+        'big',
+      ),
+    );
   if (route.parts.hops[1])
     plus(
       add(
@@ -864,22 +885,30 @@ function tripCost() {
     plus(
       add(
         'stay',
-        x.huts?.cz
-          ? 'Hotel and tips on board'
-          : x.huts && !own
-            ? 'Huts and hotel'
-            : x.dorm && !own
-              ? 'Hostel'
-              : 'Hotel',
-        own
-          ? 'your own hotel amount'
+        x.huts?.van
+          ? nights > x.huts.n
+            ? 'Campsite and hotel'
+            : 'Campsite'
           : x.huts?.cz
-            ? `${nights - x.huts.n} night${nights - x.huts.n === 1 ? '' : 's'} in a hotel · on board, about ${czUs() ? `US$${CZ_TIPS_US} each a night (Holland America)` : `€${CZ_TIPS} each a night (MSC)`}`
-            : x.huts
-              ? `${x.huts.n} nights in huts, dinner and breakfast in · ${nights - x.huts.n} in town`
-              : x.dorm
-                ? `a hostel bed · about ${cash(x.dorm)} a night`
-                : `${x.rooms} ${x.family ? 'family ' : ''}room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`,
+            ? 'Hotel and tips on board'
+            : x.huts && !own
+              ? 'Huts and hotel'
+              : x.dorm && !own
+                ? 'Hostel'
+                : 'Hotel',
+        own
+          ? x.huts?.van
+            ? 'your own amount'
+            : 'your own hotel amount'
+          : x.huts?.van
+            ? `${x.huts.n} night${x.huts.n === 1 ? '' : 's'} with power, about ${range(COSTS.van.site, 'NZD')} for two${nights > x.huts.n ? ` · ${nights - x.huts.n} in a room` : ''}`
+            : x.huts?.cz
+              ? `${nights - x.huts.n} night${nights - x.huts.n === 1 ? '' : 's'} in a hotel · on board, about ${czUs() ? `US$${CZ_TIPS_US} each a night (Holland America)` : `€${CZ_TIPS} each a night (MSC)`}`
+              : x.huts
+                ? `${x.huts.n} nights in huts, dinner and breakfast in · ${nights - x.huts.n} in town`
+                : x.dorm
+                  ? `a hostel bed · about ${cash(x.dorm)} a night`
+                  : `${x.rooms} ${x.family ? 'family ' : ''}room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`,
         stay,
       ),
     );

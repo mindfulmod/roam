@@ -165,9 +165,9 @@ function suWhenHtml(p) {
           p.flown,
         )
       : `<li>${icon('plane')}<span><b>Flights</b><small>Not in yet</small></span><button type="button" class="btn light small" data-action="bud-edit">Add your city</button></li>`
-  }${row('moon', 'Stays', part.stay, 'Many let you pay when you arrive')}${
+  }${row('moon', S.van.on ? 'Campsites and rooms' : 'Stays', part.stay, 'Many let you pay when you arrive')}${
     part.hops ? row('train', 'Between cities', part.hops, 'A few weeks before') : ''
-  }${part.parks ? row('ticket', 'Park tickets', part.parks, 'When they open, often two months before') : ''}${row('food', 'Your days there', there, 'As you go')}</ul>`;
+  }${part.van ? row('camper', 'Van and ferry', part.van, 'A part when you book, the rest later') : ''}${part.parks ? row('ticket', 'Park tickets', part.parks, 'When they open, often two months before') : ''}${row('food', 'Your days there', there, 'As you go')}</ul>`;
 }
 
 // ---------------------------------------------------------------- the card

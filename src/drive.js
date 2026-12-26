@@ -172,7 +172,11 @@ function dvTripCars() {
   return [...new Set(S.trip)]
     .map((id) => C[id])
     .filter(
-      (c) => c?.drive && c.country !== dvHome() && (dvCar(c) === 2 || wnRents(c)) && !c.drive.hire,
+      (c) =>
+        c?.drive &&
+        c.country !== dvHome() &&
+        (dvCar(c) === 2 || wnRents(c) || vnIn(c.id)) &&
+        !c.drive.hire,
     );
 }
 

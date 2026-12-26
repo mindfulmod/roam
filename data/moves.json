@@ -2485,6 +2485,105 @@
       },
       "tip": "Pick the ski bus first, then a flight that lands two hours before it.",
       "url": "https://teikan.chuo-bus.co.jp/en/course/7768"
+    },
+    "christchurch|wellington": {
+      "by": "ferry",
+      "line": "Ferry and drive",
+      "at": {
+        "christchurch": "Picton ferry terminal",
+        "wellington": "Wellington ferry terminal"
+      },
+      "min": [210, 525],
+      "seat": "book",
+      "opens": {
+        "text": "Months ahead for December to March"
+      },
+      "gate": 60,
+      "ride": {
+        "christchurch": 300,
+        "wellington": 30
+      },
+      "tip": "Interislander sails too. Turn the gas bottles off. Take jackets up with you: the car deck shuts at sea.",
+      "cars": true,
+      "sail": {
+        "wellington": [
+          [
+            "02:00",
+            525,
+            "Bluebridge, then the drive",
+            "2026-11-01",
+            "2027-04-30",
+            [0, 1, 2, 3, 4, 5]
+          ],
+          ["08:15", 525, "Bluebridge, then the drive", "2026-11-01", "2027-04-30"],
+          ["13:30", 525, "Bluebridge, then the drive", "2026-11-01", "2027-04-30"],
+          [
+            "20:30",
+            525,
+            "Bluebridge, then the drive",
+            "2026-11-01",
+            "2027-04-30",
+            [0, 1, 2, 3, 4, 5]
+          ]
+        ],
+        "christchurch": [
+          ["02:30", 210, "Bluebridge", "2026-11-01", "2027-04-30", [1, 2, 3, 4, 5, 6]],
+          ["07:45", 210, "Bluebridge", "2026-11-01", "2027-04-30", [0, 1, 2, 3, 4, 5]],
+          ["14:00", 210, "Bluebridge", "2026-11-01", "2027-04-30"],
+          ["19:15", 210, "Bluebridge", "2026-11-01", "2027-04-30"]
+        ]
+      },
+      "url": "https://www.bluebridge.co.nz/timetable/",
+      "van": true
+    },
+    "kaikoura|wellington": {
+      "by": "ferry",
+      "line": "Ferry and drive",
+      "at": {
+        "kaikoura": "Picton ferry terminal",
+        "wellington": "Wellington ferry terminal"
+      },
+      "min": [210, 350],
+      "seat": "book",
+      "opens": {
+        "text": "Months ahead for December to March"
+      },
+      "gate": 60,
+      "ride": {
+        "kaikoura": 125,
+        "wellington": 30
+      },
+      "tip": "Interislander sails too. Turn the gas bottles off. Take jackets up with you: the car deck shuts at sea.",
+      "cars": true,
+      "sail": {
+        "wellington": [
+          [
+            "02:00",
+            350,
+            "Bluebridge, then the drive",
+            "2026-11-01",
+            "2027-04-30",
+            [0, 1, 2, 3, 4, 5]
+          ],
+          ["08:15", 350, "Bluebridge, then the drive", "2026-11-01", "2027-04-30"],
+          ["13:30", 350, "Bluebridge, then the drive", "2026-11-01", "2027-04-30"],
+          [
+            "20:30",
+            350,
+            "Bluebridge, then the drive",
+            "2026-11-01",
+            "2027-04-30",
+            [0, 1, 2, 3, 4, 5]
+          ]
+        ],
+        "kaikoura": [
+          ["02:30", 210, "Bluebridge", "2026-11-01", "2027-04-30", [1, 2, 3, 4, 5, 6]],
+          ["07:45", 210, "Bluebridge", "2026-11-01", "2027-04-30", [0, 1, 2, 3, 4, 5]],
+          ["14:00", 210, "Bluebridge", "2026-11-01", "2027-04-30"],
+          ["19:15", 210, "Bluebridge", "2026-11-01", "2027-04-30"]
+        ]
+      },
+      "url": "https://www.bluebridge.co.nz/timetable/"
     }
   },
   "nights": {
