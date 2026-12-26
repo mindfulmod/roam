@@ -324,13 +324,18 @@ const TAP_OPENS = [
 ]
   .map((a) => `[data-action="${a}"]`)
   .join();
+// Its part of the page was drawn again while the tap waited: the same button, as it is now.
+const tapAgain = (b) => {
+  const key = (x) => JSON.stringify({ ...x.dataset });
+  return $$(`[data-action="${b.dataset.action}"]`).find((x) => key(x) === key(b));
+};
 window.addEventListener(
   'click',
   (e) => {
     const b = coreDone && !tapDone && e.target.closest?.(TAP_OPENS);
     if (!b) return;
     e.stopImmediatePropagation();
-    withTap(() => b.click());
+    withTap(() => (b.isConnected ? b : tapAgain(b))?.click());
   },
   true,
 );
