@@ -78,7 +78,8 @@ test('Practical tab: a few tiles, the rest in trip order behind one bar', async 
     const box = await (await t.$('summary')).boundingBox();
     assert.ok(box.height >= 44 && box.width >= 120, JSON.stringify(box));
   }
-  assert.match(await page.textContent('#pr-money .pr-fact'), /¥8,700–19,000 a day/);
+  // What a day costs is above the tabs; the tile says how you pay and tip.
+  assert.match(await page.textContent('#pr-money .pr-fact'), /Card and cash\s*No tipping/);
   assert.match(await page.textContent('#pr-arrive .pr-fact'), /HND · NRT/);
   // The quick guide tile puts one line a topic. How safe and how much English are in the stamps above.
   assert.deepEqual(await page.$$eval('#pr-guide .pr-line', (l) => l.map((x) => x.textContent)), [
@@ -105,12 +106,12 @@ test('Practical tab: a few tiles, the rest in trip order behind one bar', async 
   // Two tiles a row on a phone.
   const [a, b] = await page.$$('.pr-main .pr-tile');
   assert.equal((await a.boundingBox()).y, (await b.boundingBox()).y);
-  // A tap opens the card across the row with its own subtitle on the bar.
+  // A tap opens the card across the row ; its bar says its name once.
   await page.click('#pr-entry > summary');
   await page.waitForSelector('#qg-entry', { state: 'visible' });
   const open = await (await page.$('#pr-entry')).boundingBox();
   assert.ok(open.width > 300);
-  assert.match(await page.textContent('#pr-entry .pr-sub'), /Getting into Japan/);
+  assert.equal(await page.locator('#pr-entry .pr-sub').count(), 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   // Open all, then fold all.
   await page.click('[data-action="pr-all"]');

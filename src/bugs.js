@@ -199,7 +199,7 @@ function bbTodayHtml(c, date) {
       ? 'Repellent on now: dengue mosquitoes bite by day'
       : x.mos === 3
         ? 'Repellent and sleeves from dusk'
-        : 'Repellent before dusk: mosquitoes are out';
+        : 'Repellent before dusk';
   return `<button type="button" class="bb-today" data-action="qg-jump" data-id="${c.id}" data-key="bugs" aria-label="Bites and bugs in ${esc(c.name)}: ${esc(say)}">${BB_PICS.mos}<span><b>Mosquitoes</b><small>${esc(say)}</small></span>${icon('arrow')}</button>`;
 }
 function bbTodayNow(c) {

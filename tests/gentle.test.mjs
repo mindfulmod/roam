@@ -74,7 +74,7 @@ test('trip settings: slower walkers select, and off again', async () => {
   await page.selectOption('#trip-gentle', '1');
   await page.waitForFunction(() => S.gentle === true);
   await page.waitForSelector('.gn-rest', { state: 'attached' });
-  assert.match(await page.textContent('.trip-settings summary'), /gentle days/);
+  assert.match(await page.textContent('.trip-settings summary'), /Gentle days/);
   await page.evaluate(() => (document.querySelector('.trip-settings').open = true));
   await page.selectOption('#trip-gentle', '');
   await page.waitForFunction(() => S.gentle === false);

@@ -103,12 +103,12 @@ function psPanel(st) {
           // What most stay, said plainly; when yours differs it is one tap to take it.
           n !== c.days
             ? `<button type="button" class="ps-most" data-action="days" data-id="${id}" data-dir="${c.days - n}" aria-label="Set ${esc(c.name)} to ${c.days} days, what most stay">Most stay ${c.days}</button>`
-            : `<small>${icon('check')}Most stay ${n}</small>`
+            : ''
         }</li>`;
       })
       .join('');
     const move = transferDays() - (tripBack() ? 1 : 0);
-    return `<ul class="ps-days">${rows}</ul><p class="ps-line">${icon('route')}${totalDays() + transferDays()} days${move ? ` · ${move} on the move` : ''}</p><button class="btn small" data-action="ps-ok" data-id="pl-days">${icon('check')} Looks good</button>`;
+    return `<ul class="ps-days">${rows}</ul><p class="ps-line">${icon('route')}${totalDays() + transferDays()} days${move ? ` · ${move} on the move` : ''}${S.trip.every((id) => (S.days[id] || C[id].days) === C[id].days) ? ' · what most stay' : ''}</p><button class="btn small" data-action="ps-ok" data-id="pl-days">${icon('check')} Looks good</button>`;
   }
   if (st.key === 'dates') return psDatesHtml();
   const from = budgetOrigin()?.name,
