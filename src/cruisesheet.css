@@ -61,3 +61,11 @@
   color: var(--muted);
   font-size: 14px;
 }
+.cz-late h2 {
+  margin-bottom: 8px;
+}
+@media (max-width: 350px) {
+  .cz-sheet .field input {
+    padding-inline: 8px;
+  }
+}
