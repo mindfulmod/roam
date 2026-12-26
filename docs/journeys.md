@@ -55,7 +55,7 @@ over to `cmnNext` and `cmnSchedule` when no Hajj or Umrah is on the trip.
 - To add a walk: its JSON file, its city in `CMN_CITIES`, its id in `scripts/build.mjs` and
   `scripts/check-data.mjs`, and a door in `JN_DOORS`.
 
-### Hut to hut: the Tour du Mont Blanc
+### Hut to hut: the Tour du Mont Blanc and Alta Via 1
 
 `#/journey/tmb` is the same page over `data/tmb.json`, kept in Chamonix's file (state `tr-tmb`). `huts`
 in the file turns on what a hut walk needs:
@@ -71,8 +71,20 @@ in the file turns on what a hut walk needs:
   the town's lines (`cmnTodayHtml`). "Let someone know" says where the day ends.
 - `check-data` adds up each climb against the heights of both ends.
 
+`#/journey/av1` is the same again over `data/av1.json`, kept in the Dolomites' file (state `tr-av1`).
+
+- `base` names the town slept in first, as the city there is a whole range. `patchy` says the signal comes
+  and goes all the way, where no source names the quiet days (`mute`).
+- No way on it needs climbing gear. It leaves Nuvolau by Cinque Torri and Croda da Lago (the official
+  guide's variant II), not by the cables to Passo Giau, and never goes over Schiara.
+- It ends at Forno di Zoldo, not Belluno: the road from Rifugio Bianchet, the only finish without gear, was
+  closed to walkers on 20 November 2026. If it reopens, Pian de Fontana and La Pissa can come back.
+
 Look again each year:
 
+- Alta Via 1: the two rockfall closures (Val Travenanzes beside day 4, and the Bianchet road), the huts'
+  seasons, prices and booking days, the summer rules for Lago di Braies (spring), buses 442, 52, 25 and 72,
+  the Lagazuoi cable car and the Cinque Torri chairlift, and what a rescue costs in Veneto.
 - Tour du Mont Blanc: the French rules (booking every night, no wild camping, bags carried between huts;
   in force from 1 June 2027 once local orders are signed), when huts open their bookings, their
   seasons and prices, the closed hut at Croix du Bonhomme (2027 and 2028), the moved path near Prayon,

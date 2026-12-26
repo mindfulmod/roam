@@ -1,5 +1,6 @@
 // A week on the Tour du Mont Blanc, hut to hut, for three from Toronto: found by name, a bed for each
 // night, no sightseeing crammed around it, and trail days that don't talk about the town.
+// Then the same for a week on Alta Via 1 in the Dolomites, round two rockfalls and past no climbing gear.
 // Run `npm run build` first; `npm test` does both.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,10 +33,17 @@ const WALK = {
     't-elisabetta': { n: 'Rifugio Elisabetta', ok: false },
   },
 };
-async function phone(hash, iso, { state = PLAN, walk = WALK, tz = 'Europe/Paris' } = {}) {
+async function phone(
+  hash,
+  iso,
+  { state = PLAN, walk = WALK, tz = 'Europe/Paris', id = 'tmb' } = {},
+) {
   const page = await openApp(browser, origin, { state, hash, tz });
   await page.clock.install({ time: new Date(iso) });
-  await page.evaluate((j) => j && localStorage.setItem('tr-tmb', JSON.stringify(j)), walk);
+  await page.evaluate(
+    ([j, k]) => j && localStorage.setItem('tr-' + k, JSON.stringify(j)),
+    [walk, id],
+  );
   await page.reload();
   await drawn(page);
   await page.waitForFunction(() => typeof moreDone !== 'undefined' && moreDone);
@@ -57,9 +65,13 @@ test('found by the words people use, and honest about the walks not here', async
   const found = (q) => page.evaluate((x) => jnSearchHtml(x), q);
   for (const q of ['tour du mont blanc', 'tmb', 'hut to hut', 'mont blanc hike'])
     assert.match(await found(q), /journey\/tmb/, q);
-  assert.match(await found('alta via 1'), /isn’t here yet/);
+  for (const q of ['alta via 1', 'alta via', 'av1', 'dolomites hike', 'hut to hut'])
+    assert.match(await found(q), /journey\/av1/, q);
+  assert.match(await found('alta via 2'), /Only Alta Via 1/);
+  assert.match(await found('haute route'), /isn’t here yet/);
+  assert.equal(await found('dolomites'), '', 'the mountains are not the walk');
   assert.equal(await found('mont blanc'), '', 'the mountain is not the walk');
-  assert.doesNotMatch(await found('pilgrimage'), /tmb/);
+  assert.doesNotMatch(await found('pilgrimage'), /tmb|av1/);
   await done(page);
 });
 
@@ -165,4 +177,82 @@ test('landing on the day the walk starts is said before anything is booked', asy
   });
   assert.match(await text(page, '.jn-page'), /You land on your first day of walking/);
   await done(page);
+});
+
+const DOLO = {
+    trip: ['dolomites'],
+    days: { dolomites: 10 },
+    startDate: '2027-07-09',
+    people: 2,
+    budget: { origin: 'toronto', currency: 'CAD' },
+  },
+  AV1 = {
+    on: true,
+    way: 'week',
+    gap: 1,
+    beds: {
+      'd-biella': { n: 'Rifugio Biella', ok: true },
+      'd-nuvolau': { n: 'Rifugio Nuvolau', ok: false },
+    },
+  },
+  dolomites = { id: 'av1', state: DOLO, walk: AV1, tz: 'Europe/Rome' };
+
+test('Alta Via 1: three lengths, the closures said, and no climbing gear on any way', async () => {
+  const page = await phone('#/journey/av1', HOME, dolomites);
+  assert.equal(await page.locator('[data-action="cmn-way"]').count(), 3);
+  assert.match(await text(page, '.cmn-rise'), /2,752 m.*highest point is Rifugio Lagazuoi/);
+  assert.equal(await page.locator('.cmn-rise text:not(.hi-name)').count(), 1, 'one height, once');
+  await page.evaluate(() => cmnSheet('d-nuvolau'));
+  const day = await text(page, '.jn-sheet');
+  assert.match(day, /could not confirm it is open/);
+  assert.match(day, /cable car to Passo Falzarego/);
+  assert.match(day, /€73 with dinner/);
+  await page.evaluate(() => {
+    cmnSave('av1', { way: 'all' });
+    cmnSheet('d-forno');
+  });
+  assert.match(await text(page, '.jn-sheet'), /closed for falling rocks/);
+  // Nuvolau opens on 20 June: a night before that is shut.
+  await page.evaluate(() => {
+    S.startDate = '2027-06-12';
+    cmnSheet('d-nuvolau');
+  });
+  assert.match(await text(page, '[data-key="Rifugio Nuvolau"]'), /Shut that night/);
+  await done(page);
+});
+
+test('Alta Via 1 becomes a trip that starts with a night in Ortisei', async () => {
+  const page = await phone('#/journey/av1', HOME, {
+    ...dolomites,
+    state: { people: 2, budget: { origin: 'toronto', currency: 'CAD' } },
+    walk: null,
+  });
+  await page.fill('#cmn-from', '2027-07-10');
+  assert.match(await text(page, '.jn-plan'), /A night in Ortisei first/);
+  await page.click('[data-action="cmn-plan"]');
+  assert.deepEqual(await page.evaluate(() => [S.trip, S.days.dolomites, S.startDate]), [
+    ['dolomites'],
+    10,
+    '2027-07-09',
+  ]);
+  await done(page);
+});
+
+test('on Alta Via 1, Today has the bed, the way out, the cold and the signal', async () => {
+  const page = await phone('#/trip', '2027-07-13T06:45:00+02:00', dolomites);
+  const card = await text(page, '.rd-today');
+  assert.match(card, /Tonight: Rifugio Nuvolau ?Not booked yet/);
+  assert.match(card, /See the ways out/);
+  assert.match(card, /10° colder at the top/);
+  assert.match(card, /Phone signal comes and goes/);
+  assert.doesNotMatch(card, /shops|What now|Police/);
+  assert.match(
+    await page.evaluate(() => cmnSendText(cmnState('av1'))),
+    /Phone signal comes and goes/,
+  );
+  await done(page);
+
+  const back = await phone('#/trip', '2027-07-17T07:00:00+02:00', dolomites);
+  assert.match(await text(back, '#nu'), /Tissi to Palafavera/);
+  await done(back);
 });
