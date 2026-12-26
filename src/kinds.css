@@ -1,0 +1,204 @@
+/* Every kind of trip (src/kinds.js): the drawings as small tickets, each with a tear above its name. */
+.kindspage h1 {
+  margin: 14px 0 0;
+}
+.kindspage section {
+  margin-top: 26px;
+}
+.kindspage section > h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+.kn-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+.kn-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kn-tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.18s;
+}
+.kn-tile > span {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 44px;
+  padding: 7px 5px 9px;
+  border-top: 2px dotted var(--perf);
+  border-image: var(--tear-t);
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.15;
+  text-align: center;
+}
+.kn-tile > .kn-art {
+  padding: 6px 0 5px;
+}
+@media (hover: hover) {
+  .kn-tile:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.kn-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  max-width: 900px;
+  margin-top: 8px;
+}
+.kn-has {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+}
+.kn-has li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.kn-has .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--teal);
+}
+.kn-mine {
+  margin-top: 18px;
+}
+.kn-more {
+  border: 0;
+  background: none;
+}
+.kn-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.kn-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.kn-card > :is(img, .nophoto) {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.kn-card > span {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px 12px;
+  border-top: 2px dotted var(--perf);
+  border-image: var(--tear-t);
+}
+.kn-card b {
+  font-family: var(--display);
+  font-size: 18px;
+  line-height: 1.2;
+}
+.kn-card small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* On a feel's page: one ticket, its drawing on the left. */
+.kn-door {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  max-width: 420px;
+  margin: 14px 0;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+.kn-door span {
+  display: grid;
+  line-height: 1.25;
+}
+.kn-door small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.kn-door b {
+  font-family: var(--display);
+  font-size: 18px;
+}
+.kn-door > .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+
+@media (max-width: 760px) {
+  .kindspage section {
+    margin-top: 20px;
+  }
+  .kn-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kn-tile > span {
+    font-size: 15px;
+  }
+  .kn-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .kn-head > .kn-art {
+    max-width: 270px;
+    margin: 0 auto;
+  }
+  .kn-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+/* Large text, or a very small phone: two to a line, so no name is cut. */
+@media (max-width: 340px) {
+  .kn-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+html:is(.tight, .tighter) .kn-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html.tighter .kn-cards {
+  grid-template-columns: minmax(0, 1fr);
+}

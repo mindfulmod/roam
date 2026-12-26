@@ -97,7 +97,7 @@ function renderExplore() {
         : `${top}<div class="home-quick${tile ? '' : ' one'}"><a class="hq hq-choose" href="#/choose"><i>${icon('compass')}</i><span><strong>Help me choose</strong><small>Match my trip</small></span></a>${tile}</div>`;
   // Other ways to choose: under the month's ideas, and at the foot while you are on a trip.
   const on = back?.ph.k === 'on',
-    ways = fresh ? '' : `<div class="home-more">${weekendLink()}${whereToLink()}</div>`;
+    ways = fresh ? '' : `<div class="home-more">${kindsLink()}${weekendLink()}${whereToLink()}</div>`;
   // A picture of somewhere to dream about says where it is, and opens it.
   const where =
     hero.h1 === 'Where to next?' && validCity(hero.pic)

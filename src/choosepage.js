@@ -285,7 +285,7 @@ function renderChoose(params) {
     return renderChooseResults();
   }
   $('#app').innerHTML =
-    `<div class="wrap choosepage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><div class="choose-head"><h1>Help me choose</h1><p>Tap what you know. Skip the rest.</p><div class="home-more">${duelLink()}${weekendLink()}${whereToLink()}</div></div>${
+    `<div class="wrap choosepage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><div class="choose-head"><h1>Help me choose</h1><p>Tap what you know. Skip the rest.</p><div class="home-more">${duelLink()}${kindsLink()}${whereToLink()}</div></div>${
       shared.length
         ? `<section class="sharedpicks"><div class="rowhead"><h2>A friend sent you these</h2></div><div class="pickgrid">${chooseRank()
             .filter((x) => shared.includes(x.c.id))

@@ -108,7 +108,7 @@ function agSuggest() {
     )
     .join(
       '',
-    )}${asks.length ? `<p class="ag-sg-h">${list.length ? 'Or ask for' : 'Ask for a place, or…'}</p>${asks.map(sgRow).join('')}` : ''}`;
+    )}${asks.length ? `<p class="ag-sg-h">${list.length ? 'Or ask for' : 'Ask for a place, or…'}</p>${asks.map(sgRow).join('')}` : ''}${sgRow(KN_ALL)}`;
 }
 document.addEventListener('focusin', (e) => {
   if (e.target.id === 'browse-search' && !e.target.value.trim()) agSuggest();

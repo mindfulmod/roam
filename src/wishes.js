@@ -434,6 +434,64 @@ function fwAsk(q) {
     : [];
   return hits.length ? (fast.length ? fast : hits).map(row).slice(0, 7) : null;
 }
+// The kinds of trip whose name alone is no place and no plan yet ("sleeper trains", "work trip"), and
+// "types of trip" itself: their page of drawings (src/kinds.js).
+const KN_ALL = {
+    kind: 'kinds',
+    id: '',
+    pic: 'queenstown',
+    label: 'Every kind of trip',
+    sub: 'Cruise, ski week, wedding, with a baby…',
+  },
+  KN_SAID = [
+    [
+      /^(?:(?:every |all |different )?(?:kinds?|types?|sorts?|ideas?) (?:of|for) (?:a )?(?:trips?|travel|holidays?|vacations?)|trip (?:ideas?|types?|kinds?))$/,
+      KN_ALL,
+    ],
+    [
+      /^(?:(?:the )?(?:sleeper|night|overnight|sleeping)(?: cars?)? trains?|sleepers?)(?: trips?)?(?: in europe| in asia)?$/,
+      {
+        id: 'sleeper',
+        pic: 'vienna',
+        label: 'Sleeper trains',
+        sub: 'Fall asleep in one city, wake in the next',
+      },
+    ],
+    [
+      /^(?:a )?surprise (?:trips?|holidays?|vacations?|getaways?|weekends?)?(?: ?(?:for|with) .+)?$|^surprise (?:my|for) .+$/,
+      {
+        id: 'surprise',
+        pic: 'paris',
+        label: 'A surprise trip',
+        sub: 'Planned in secret, opened from an envelope',
+      },
+    ],
+    [
+      /^(?:a )?(?:work|business)(?: (?:trips?|travel))?$/,
+      {
+        id: 'work',
+        pic: 'singapore',
+        label: 'Work trip',
+        sub: 'Evenings and free days around your hours',
+      },
+    ],
+    [
+      /^(?:a )?(?:long(?:er)? (?:trips?|travels?)|sabbatical|career break|months away|round the world)$/,
+      {
+        id: 'months',
+        pic: 'cusco',
+        label: 'Months away',
+        sub: 'Fix the first weeks, decide the rest later',
+      },
+    ],
+  ];
+function knAsk(q) {
+  const hit = KN_SAID.find(([re]) => re.test(q))?.[1];
+  if (!hit) return null;
+  const row = { ...KN_ALL, ...hit };
+  // "Surprise trip" may also mean: pick one for me.
+  return /^(?:a )?surprise \S+$/.test(q) ? [row, askRow(searchAsk('surprise me'))] : [row];
+}
 // Feels, by the words people use for them.
 const IDEA_FEEL = {
   snow: ['snow', 'snowy'],

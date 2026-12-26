@@ -38,6 +38,7 @@ export const TAP_DRAW = [
   'renderCompare',
   'renderWhereTo',
   'renderJourney',
+  'renderKinds',
 ];
 // These wait for everything, and redrawing "this page" (tpRedraw) is the page that is open.
 export const OTHERS = [

@@ -113,7 +113,17 @@ test('search and home lead there', async () => {
     '2027-01-20T10:00:00',
     '#/',
   );
-  await page.waitForSelector('a[href="#/weekend"]');
+  // On a first visit it is one of the kinds of trip (src/kinds.js); later home has its own door.
+  await page.waitForSelector('a[href="#/kinds"]');
+  const doors = await page.evaluate(() => {
+    S.trip = ['rome'];
+    renderExplore();
+    const n = $$('a[href="#/weekend"]').length;
+    S.trip = [];
+    renderExplore();
+    return n;
+  });
+  assert.equal(doors, 1);
   await page.fill('#browse-search', 'long weekend');
   await page.waitForSelector('#search-suggest [data-kind="weekend"]');
   assert.match(await page.innerText('#search-suggest'), /A weekend away[\s\S]*Toronto/);
