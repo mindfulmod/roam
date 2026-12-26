@@ -470,6 +470,8 @@ function routeCost(
   stops.slice(1).forEach(([id], i) => {
     const a = C[stops[i][0]],
       b = C[id];
+    // The ship is the way there; its coaches are in the cruise's own days (czCost).
+    if (czHop(a, b)) return;
     if (own) plus('hops', driveUSD(o, hav(a, b) * COSTS.drive.roadPerKm, people));
     // A rental at both ends is one car, driven between them: its days, fuel in, are already counted.
     else if (canDrive(a, b) && [a, b].every((c) => COSTS.cities[c.id]?.car)) return;
@@ -727,7 +729,10 @@ function stopNights(i, start) {
     // After a night on the train you check in the morning after.
     aboard = i && nightRide(C[S.trip[i - 1]], C[S.trip[i]]) ? 1 : 0,
     before = days.slice(0, i).reduce((t, d) => t + d + 1, 0) - (i ? 1 : 0),
-    inD = addDays(start, before + aboard);
+    inD = addDays(start, before + aboard),
+    // From the day it sails, the ship is the hotel (src/cruise.js).
+    sails = czOn()?.city === S.trip[i] ? czFrom() : 0;
+  if (sails > 0) return [inD, addDays(inD, sails + (i ? 1 : 0) - aboard)];
   return [
     inD,
     addDays(
@@ -821,12 +826,13 @@ function tripCost() {
         'big',
       ),
     );
+  const hops = stops.length - (czTo() ? 2 : 1);
   if (route.parts.hops[1])
     plus(
       add(
         'hops',
         'Between cities',
-        `${stops.length - 1} hop${stops.length > 2 ? 's' : ''} by ${route.own ? 'car, fuel and tolls' : 'train, bus, boat or flight'}`,
+        `${hops} hop${hops > 1 ? 's' : ''} by ${route.own ? 'car, fuel and tolls' : 'train, bus, boat or flight'}`,
         route.parts.hops,
         'big',
       ),
@@ -882,7 +888,7 @@ function tripCost() {
         'daily',
         'Food, rides & sights',
         x.huts?.cz
-          ? 'half a day’s spending in each port, our guess · meals on board are in the fare'
+          ? `half a day’s spending in each port, our guess${czCoach() ? ` · the coach ${[czCoach().on && `to the ship, US$${czCoach().on} each`, czCoach().off && `from it, US$${czCoach().off} each`].filter(Boolean).join(', and ')}` : ''} · meals on board are in the fare`
           : `${range(dayMoney(x), c.currency)} a person a day${c.dayFee ? `, with ${esc(c.dayFee)}` : ''}`,
         x.parts.daily,
       ),

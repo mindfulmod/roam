@@ -305,7 +305,16 @@ function czAsk(q) {
   // "For 2" with nothing else said is still two.
   const people = t.match(/ for (\d)(?= )/)?.[1],
     bare = / \d.* for \d | for \d.* \d/.test(t) ? t : t.replace(/ for \d(?= )/, ' '),
-    all = bare.replace(CZ_LINES, ' ').replace(CZ_WORDS, ' ').replace(/ +/g, ' '),
+    words = bare.replace(CZ_LINES, ' ').replace(CZ_WORDS, ' ').replace(/ +/g, ' '),
+    // "To Seward", "Barcelona to Rome": where it ends, once something else says where it starts.
+    ends = Object.entries(COSTS.ports)
+      .filter(([, p]) => p.c.length)
+      .flatMap(([k, p]) => [
+        [k, plain(p.n)],
+        [k, plain(shortName(C[p.c[0]]))],
+      ])
+      .find(([, n]) => words.includes(` to ${n} `)),
+    all = ends ? words.replace(` to ${ends[1]} `, ' ') : words,
     // "From Fort Lauderdale": a port by its own name, and the city its days are spent in.
     port = Object.entries(COSTS.ports).find(
       ([, p]) =>
@@ -324,6 +333,7 @@ function czAsk(q) {
     long = (x) => (/ (?:day|night|week)s? /.test(t) ? Math.max(3, Number(x.get('d')) || 8) : 8),
     seaOnly = sea && !(FROM.test(past) || lmAsk(past.trim())),
     rest = seaOnly ? said : past,
+    end = (id) => ends && !COSTS.ports[ends[0]].c.includes(id),
     row = (id, x = {}) => ({
       kind: 'soon',
       id: String(
@@ -331,12 +341,13 @@ function czAsk(q) {
           c: id,
           d: x.d || 8,
           z: port?.[0] || 1,
+          ...(end(id) && { e: ends[0], t: COSTS.ports[ends[0]].c[0], td: 1 }),
           ...(x.on && { on: x.on }),
           ...(x.p && { p: x.p }),
         }),
       ),
       pic: id,
-      label: `A cruise from ${port?.[1].n || shortName(C[id])}${x.on ? `, ${psDay(x.on)}` : ''}`,
+      label: `A cruise from ${port?.[1].n || shortName(C[id])}${end(id) ? ` to ${plain(COSTS.ports[ends[0]].n) === ends[1] ? COSTS.ports[ends[0]].n : shortName(C[COSTS.ports[ends[0]].c[0]])}` : ''}${x.on ? `, ${psDay(x.on)}` : ''}`,
       sub: 'Days planned around the ship',
     }),
     starts = new Set([
@@ -355,15 +366,18 @@ function czAsk(q) {
           p: x.get('p') || people,
         });
       });
+  if (!rest.trim() && ends) return null;
   if (!rest.trim()) return ['barcelona', 'rome', 'athens'].map((id) => row(id));
-  const from = FROM.test(rest),
+  const from = FROM.test(rest) || Boolean(ends),
     plan = lmAsk(rest.replace(FROM, ' ').trim()),
     x = plan && new URLSearchParams(plan.id),
     id =
       x?.get('c') ||
       (from &&
         CITIES.find(
-          (c) => rest.trim().replace(/^.*(?:from|out of|leaving) /, '') === plain(shortName(c)),
+          (c) =>
+            rest.trim().replace(/^.*?(?:from|out of|leaving) |^\d+ (?:day|night)s? /g, '') ===
+            plain(shortName(c)),
         )?.id);
   return id && starts.has(id) && (from || x)
     ? [

@@ -302,6 +302,8 @@ const TAP_OPENS = [
   'cz-fix',
   'cz-late', // missed the ship
   'gk-open', // what you tell the group
+  'ge-money', // even up
+  'ge-meet', // meet again
   'trip-pick', // the quick list of a stop's places
   'qp-back',
   'qt-open', // a surprise

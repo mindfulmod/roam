@@ -773,11 +773,6 @@ function withRides(costs) {
   // Theme parks: a day ticket, [low, high] by date.
   const gates = {};
   for (const [id, x] of Object.entries(themeParks.places)) (gates[x.city] ??= {})[id] = x.cost;
-  const weekAt = (id) =>
-    Math.max(
-      cruise.weeks.findIndex((w) => w.days[0][0] === id),
-      cruise.weeks[0].days.some(([p]) => p === id) ? 0 : -1,
-    );
   return {
     ...costs,
     parks: gates,
@@ -797,7 +792,6 @@ function withRides(costs) {
           ...(p.like && { like: p.like }),
           ...(p.alias && { a: p.alias }),
           // Which real week can start here: the first is a loop you may join anywhere.
-          ...(weekAt(id) >= 0 && { w: weekAt(id) }),
           // Whose papers and whose suitcase.
           ...(['United States', 'Puerto Rico'].includes(p.country) && { us: 1 }),
           ...(p.like === 'anchorage' && { cold: 1 }),

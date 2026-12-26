@@ -95,6 +95,36 @@
         [""],
         ["miami", "07:00", ""]
       ]
+    },
+    {
+      "ship": "Anthem of the Seas",
+      "from": "2027-05-14",
+      "url": "https://cruisesheet.com/royal-caribbean-anthem-of-the-seas-7-night-vancouver-to-seward-may-14-2027.pdf",
+      "days": [
+        ["vancouver", "", "18:00"],
+        [""],
+        ["ketchikan", "07:00", "18:00"],
+        ["icy-strait-point", "11:59", "21:00"],
+        ["sitka", "07:00", "16:00"],
+        ["skagway", "07:00", "16:00"],
+        ["hubbard-glacier"],
+        ["seward", "05:00", ""]
+      ]
+    },
+    {
+      "ship": "Island Princess",
+      "from": "2027-05-19",
+      "url": "https://cruisesheet.com/princess-island-7-night-anchorage-to-vancouver-may-19-2027.pdf",
+      "days": [
+        ["whittier", "", "20:30"],
+        ["hubbard-glacier"],
+        [""],
+        ["skagway", "06:00", "20:30"],
+        ["juneau", "06:30", "16:15"],
+        ["ketchikan", "10:00", "17:00"],
+        [""],
+        ["vancouver", "07:30", ""]
+      ]
     }
   ],
   "views": {
@@ -118,6 +148,11 @@
       "name": "Tracy Arm",
       "say": "Many ships go to Endicott Arm instead, since a landslide in 2025",
       "url": "https://alaskapublic.org/news/alaska-desk/2026-04-10/after-last-years-historic-tsunami-some-cruise-lines-say-theyll-avoid-tracy-arm-this-year"
+    },
+    "college-fjord": {
+      "name": "College Fjord",
+      "say": "Several glaciers in one fjord",
+      "url": "https://www.princess.com/en-uk/blog/things-to-do-in-college-fjord"
     }
   },
   "ports": {
@@ -652,11 +687,49 @@
       "go": {
         "anchorage": {
           "say": "By road, a long way for one day",
-          "min": [150, 150]
+          "min": [150, 150],
+          "off": {
+            "say": "Coach from the dock at 9 am, mid May to mid September",
+            "usd": 99,
+            "min": 150,
+            "url": "https://www.alaskatravel.com/seward/anchorage-direct-cruise-transfer/"
+          },
+          "on": {
+            "say": "Coach at 7 am or 3 pm. Ask if yours stops at the dock",
+            "usd": 80,
+            "min": 165,
+            "url": "https://www.alaskatravel.com/park-connection-bus/anchorage-seward/"
+          }
         }
       },
       "q": "Seward cruise terminal",
       "url": "https://celebritycruises.com/ports/seward"
+    },
+    "whittier": {
+      "name": "Whittier",
+      "country": "United States",
+      "alias": ["Anchorage Whittier"],
+      "how": "dock",
+      "go": {
+        "anchorage": {
+          "say": "By road, through a tunnel that opens once an hour each way",
+          "min": [120, 120],
+          "off": {
+            "say": "Coach from the dock at 9:30 am, mid May to mid September",
+            "usd": 85,
+            "min": 120,
+            "url": "https://www.alaskatravel.com/whittier/anchorage-direct-cruise-transfer/"
+          },
+          "on": {
+            "say": "Coach from downtown at noon, from the airport at 12:45 pm",
+            "usd": 90,
+            "min": 120,
+            "url": "https://www.alaskatravel.com/anchorage/whittier-direct-cruise-transfer/"
+          }
+        }
+      },
+      "q": "Whittier cruise terminal, Alaska",
+      "url": "https://dot.alaska.gov/creg/whittiertunnel/schedule.shtml"
     },
     "miami": {
       "name": "Miami",
