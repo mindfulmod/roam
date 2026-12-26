@@ -7,7 +7,7 @@
 .modal-thumb {
   display: none;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (min-width: 761px) and (min-height: 560px) and (pointer: coarse) {
   .modal-thumb {
     display: block;
     position: sticky;
@@ -52,24 +52,11 @@
     bottom: calc(84px + env(safe-area-inset-bottom));
   }
 
-  /* Map: Overview, Street detail and Near me move from under the search to the lower right,
-     just above the list sheet, where the thumb already is when panning the map. */
-  .mapcanvas .map-top {
-    top: auto;
-    bottom: 112px;
-    transition: opacity 0.15s ease;
-  }
-  /* A place card covers that corner; the controls step aside until it closes. */
-  body:has(.mapaside.has-card) .mapcanvas .map-top {
-    opacity: 0;
-    pointer-events: none;
-  }
-
   /* Today on the trip: "What now?" plus "I'm here" and Help ride just above the tab bar while the
      top of the card is read, then settle into their place in the card as it scrolls by. */
   .rd-dock {
     position: sticky;
-    bottom: calc(var(--tabbar-h) + 8px);
+    bottom: calc(var(--tabbar-h, 6px) + 8px);
     z-index: 30;
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
@@ -150,7 +137,21 @@
   }
   /* A short message on Today lifts above the dock instead of covering Eat, Rest and See. */
   body:has(.rd-dock):not(:has(.modal-backdrop)) .toast {
-    bottom: calc(var(--tabbar-h) + 116px);
+    bottom: calc(var(--tabbar-h, 6px) + 116px);
+  }
+}
+@media (max-width: 760px) {
+  /* Map: Overview, Street detail and Near me move from under the search to the lower right,
+     just above the list sheet, where the thumb already is when panning the map. */
+  .mapcanvas .map-top {
+    top: auto;
+    bottom: 112px;
+    transition: opacity 0.15s ease;
+  }
+  /* A place card covers that corner; the controls step aside until it closes. */
+  body:has(.mapaside.has-card) .mapcanvas .map-top {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 /* The smallest phones (320px wide): Eat, Rest, See on one row, I'm here and Help under them. */
@@ -175,7 +176,7 @@
     box-shadow: none;
   }
 }
-@media (min-width: 761px) {
+@media (min-width: 761px) and (max-height: 559px), (min-width: 761px) and (pointer: fine) {
   .rd-dock-more {
     display: none;
   }
