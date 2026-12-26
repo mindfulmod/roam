@@ -23,7 +23,7 @@ function stDate(d, opts) {
   const k = JSON.stringify(opts || {});
   let f = stDateFmt.get(k);
   if (!f) stDateFmt.set(k, (f = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...opts })));
-  return f.format(new Date(d + 'T12:00:00Z'));
+  return dayPlain(f.format(new Date(d + 'T12:00:00Z')));
 }
 // The person using the app (the sample plays Alex) and whether they travelled on this trip.
 const stMe = () => DATA.social?.me || 'alex';

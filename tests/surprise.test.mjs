@@ -166,6 +166,28 @@ test('the plan that was open before it comes back', async () => {
   await done(page);
 });
 
+test('a new plan started while it is open puts it away whole, and Undo brings it back', async () => {
+  const page = await phone({
+      state: { ...PLAN, hush: HUSH },
+    }),
+    siena = await page.evaluate(() => Object.values(P).find((p) => p.cityId === 'siena').id);
+  await page.evaluate((id) => {
+    S.saved = ['tokyo-sensoji', id].filter((x) => P[x]);
+    persist();
+    asStart({ trip: ['kyoto'], days: { kyoto: 4 }, startDate: '2027-09-01' }, 'Kyoto.');
+  }, siena);
+  const had = await page.evaluate(() => S.aside[0].hush.kept.saved);
+  assert.deepEqual(had, [siena]);
+  assert.ok(!(await page.evaluate((id) => S.saved.includes(id), siena)));
+  assert.match(await page.innerText('.toast'), /Your other plan is put away/);
+  await page.waitForFunction(() => document.title.startsWith('Kyoto'));
+  assert.deepEqual(await says(page, PLACE), []);
+  await page.click('.toast button');
+  assert.deepEqual(await page.evaluate(() => [S.trip, S.aside.length]), [PLAN.trip, 0]);
+  assert.ok(await page.evaluate((id) => S.saved.includes(id), siena));
+  await done(page);
+});
+
 test('their note: days, passport, packing and what they must know, never where', async () => {
   const page = await phone({ state: { ...PLAN, hush: HUSH } });
   const n = await note(page);

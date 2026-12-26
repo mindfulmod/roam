@@ -647,7 +647,7 @@ function clStart() {
 }
 function clMoveSheet(plan) {
   showModal(
-    `<div class="modalcontent cl-sheet"><h2 id="modal-heading">From ${esc(clDay(clPick.a, { weekday: 'long', day: 'numeric', month: 'long' }))}</h2><button class="cl-choice" data-action="cl-move">${photoTag(S.trip[0], '', true, true)}<span><strong>${plan.from ? 'Move' : 'Start'} ${esc(clNames(S.trip))}</strong><small>${totalDays() + transferDays()} days${plan.id ? ' · for everyone on the trip' : ''}</small></span>${icon('arrow')}</button><button class="cl-choice" data-action="cl-fresh"><i>${icon('plus')}</i><span><strong>Somewhere new</strong><small>${esc(clNames(S.trip))} waits in Your trips</small></span>${icon('arrow')}</button></div>`,
+    `<div class="modalcontent cl-sheet"><h2 id="modal-heading">From ${esc(clDay(clPick.a, { weekday: 'long', day: 'numeric', month: 'long' }))}</h2><button class="cl-choice" data-action="cl-move">${photoTag(S.trip[0], '', true, true)}<span><strong>${plan.from ? 'Move' : 'Start'} ${esc(clNames(S.trip))}</strong><small>${totalDays() + transferDays()} days${plan.id ? ' · for everyone on the trip' : ''}</small></span>${icon('arrow')}</button><button class="cl-choice" data-action="cl-fresh"><i>${icon('plus')}</i><span><strong>Somewhere new</strong><small>${esc(asWaits().slice(0, -1))}</small></span>${icon('arrow')}</button></div>`,
     'Start here',
   );
 }

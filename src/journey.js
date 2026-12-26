@@ -56,13 +56,20 @@ function jnAll() {
   jnMemo = [text, out];
   return out;
 }
+// Which of these journeys the open plan is for: 'journey' (Hajj, Umrah), 'buddha', and the walks. What
+// is ticked and picked for one stays on the phone, but another plan with the same city is not that
+// walk: a ski week in Chamonix is not the Tour du Mont Blanc. A plan from before S.walks (null) goes by
+// the journey's own `on`.
+const wkOn = (id, on) => (S.walks ? S.walks.includes(id) : Boolean(on));
+// The journey the plan is for, 'hajj' or 'umrah', or ''.
+const jnOn = () => (wkOn('journey', jnAll().on) ? jnAll().on : '');
 const jnWrite = (a) => lvSet(JN_KEY, JSON.stringify(a));
 // One journey with everything worked out: its days, who is going and how.
 function jnState(id) {
   const a = jnAll(),
     x = a[id],
     data = jnData(),
-    st = { ...x, id, school: a.school, who: a.who, on: a.on === id && jnTripOn() };
+    st = { ...x, id, school: a.school, who: a.who, on: jnOn() === id && jnTripOn() };
   if (id === 'hajj') {
     const years = Object.keys(data.years),
       next = years.find((y) => tpShift(data.years[y].d8, 7) >= tlToday()) || years.at(-1);
@@ -82,8 +89,7 @@ function jnState(id) {
 const jnTripOn = () => S.trip.includes('mecca') && Boolean(S.startDate);
 // The journey on the trip now, or null.
 function jnLive() {
-  const a = jnAll();
-  return a.on && jnTripOn() && jnData() ? jnState(a.on) : null;
+  return jnOn() && jnTripOn() && jnData() ? jnState(jnOn()) : null;
 }
 // Change some of it. `x` belongs to one journey, `more` (school, who, on) to both.
 function jnSave(id, x = {}, more = {}) {

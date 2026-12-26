@@ -424,6 +424,17 @@ const feMoveHtml = (words) =>
     : `<button type="button" class="btn light small fe-move" data-action="fe-move">${icon('calendar')} ${words}</button>`;
 // The trip starts the day you land: a day later, with one day fewer in its first city, so every other
 // day keeps its date. Days already set move with their dates; what stood on the lost day joins the next.
+// The stay in the trip's first city begins `by` days sooner (or later, below 0) while everything in it
+// keeps its date: the numbers of the ski days and the start of a walk move with it.
+function feSlide(id, by) {
+  const ski = S.ski.days[id];
+  if (ski)
+    S.ski = {
+      ...S.ski,
+      days: { ...S.ski.days, [id]: ski.map((n) => n + by).filter((n) => n > 0) },
+    };
+  cmnSlide(id, by);
+}
 function feMoveOn() {
   const id = S.trip[0],
     n = S.days[id] || C[id].days,
@@ -441,9 +452,10 @@ function feMoveOn() {
   }
   S.startDate = tpShift(S.startDate, 1);
   S.days[id] = n - 1;
+  feSlide(id, -1);
   if (land) lvSet(jlLandKey(), land);
   lvSet(LM_LAND, S.startDate);
-  persist();
+  chSlid(id, -1);
   const trip = dyShared(),
     tell = (list) =>
       trip &&
@@ -457,6 +469,7 @@ function feMoveOn() {
   toast(`Your trip starts ${feDay(S.startDate)}, the day you land.`, {
     label: 'Undo',
     run: () => {
+      cmnSlide(id, 1);
       asUndo(was);
       tell(set);
     },

@@ -50,7 +50,7 @@ const swIs = (p) => Boolean(p && swOf(C[p.cityId])?.p === p.id && swHere(C[p.cit
 // Somewhere for whoever doesn't ski, a new one each ski day, never on a day it is shut.
 function swOff(c) {
   const out = new Map();
-  if (!S.ski.none) return out;
+  if (!swWho().none) return out;
   const set = Object.values(S.agreed[c.id] || {}).flatMap((l) => l.map(([id]) => id)),
     pool = (c.ski?.off || [])
       .map((id) => P[id])
@@ -68,7 +68,7 @@ function swTracks(c, n) {
     at = swDays(c).indexOf(n),
     k = c.ski || {},
     lifts = swHours(c, date),
-    { first, none } = S.ski,
+    { first, none } = swWho(),
     good = Math.max(0, S.people - first - none),
     out = [];
   if (good || !first)
@@ -148,7 +148,7 @@ function swPaceHtml() {
   if (!S.ski.on)
     return `<button type="button" class="kd-pace bz-pace" data-action="sw-open">${icon('ski')}<span><b>Here to ski?</b></span><small>Plan it</small></button>`;
   const n = towns.reduce((t, c) => t + swDays(c).length, 0),
-    { first, none } = S.ski;
+    { first, none } = swWho();
   return `<button type="button" class="kd-pace bz-pace" data-action="sw-open">${icon('ski')}<span><b>${n} ski day${n === 1 ? '' : 's'}</b>${first ? `, ${first} for the first time` : ''}${none ? `, ${none} not skiing` : ''}</span><small>Change</small></button>`;
 }
 
@@ -182,7 +182,7 @@ function swTodayHtml(c, date) {
     links = [
       live && external(live, 'What’s open ↗'),
       avalanche &&
-        S.people > S.ski.first + S.ski.none &&
+        S.people > swWho().first + swWho().none &&
         external(avalanche, 'Leaving the runs? Avalanche forecast ↗'),
     ].filter(Boolean);
   return `<section class="sw-today" aria-label="${down ? 'After skiing' : 'A ski day'}">${swPic(mins, hours)}${
@@ -220,7 +220,7 @@ function swMeetSpot() {
   return {
     time: mtClock(swMeetAt(c, date)),
     off: swOff(c).get(tpDays(tkFirstDay(c.id), date) + 1),
-    lesson: S.ski.first > 0,
+    lesson: swWho().first > 0,
     spot: m && { key: 'ski', label: m.label, lat: m.at[0], lon: m.at[1], ic: 'ski' },
   };
 }
@@ -233,7 +233,7 @@ function swReadyRow() {
   if (!c) return null;
   const k = c.ski || {},
     // Where passes don't sell out, the lessons are what fills up.
-    teach = Boolean(k.pass?.open && S.ski.first && k.lesson?.ahead),
+    teach = Boolean(k.pass?.open && swWho().first && k.lesson?.ahead),
     ahead = (teach ? k.lesson : k.pass)?.ahead || 14,
     what = teach ? 'lessons' : 'passes',
     day = S.startDate && swDate(c, swDays(c)[0]),
@@ -242,7 +242,7 @@ function swReadyRow() {
   return {
     id: 'ski',
     ico: 'ski',
-    title: S.ski.first ? 'Passes, lessons, skis' : 'Passes and skis',
+    title: swWho().first ? 'Passes, lessons, skis' : 'Passes and skis',
     short: !by
       ? teach
         ? 'Lessons fill up first'

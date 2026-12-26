@@ -241,6 +241,14 @@
   gap: 8px;
   align-items: start;
 }
+/* Large text: the hour stands over its words. */
+html.tight .fw-steps li {
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 0 10px;
+}
+html.tight .fw-steps li > span {
+  grid-column: 2;
+}
 .fw-steps .icon {
   width: 24px;
   height: 24px;
