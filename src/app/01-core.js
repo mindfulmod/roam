@@ -274,6 +274,8 @@ const TAP_OPENS = [
   'say-here-play',
   'food',
   'fd-edit',
+  'pk-open', // what to pack
+  'su-edit', // what is put aside
   'rs-open',
   'md-open',
   'pt-add',

@@ -2910,7 +2910,7 @@ if (festOld.length)
 
 // The pilgrim walks (src/walks.js): stages that join up, end where they should and are long enough
 // to count, each with a source.
-for (const walk of ['camino', 'kumano', 'shikoku']) {
+for (const walk of ['camino', 'kumano', 'shikoku', 'tmb']) {
   const c = await readJson(`data/${walk}.json`),
     here = new Set((await readJson(`data/cities/${c.city}.json`)).items.map((p) => p.id)),
     ids = new Set(),
@@ -2918,6 +2918,9 @@ for (const walk of ['camino', 'kumano', 'shikoku']) {
       for (const k of x.src || []) if (!c.src[k]) err(`${walk} ${w}: unknown source ${k}`);
     };
   for (const [k, w] of Object.entries(c.ways)) {
+    // Ways that share stages name them, and each is written once.
+    if (c.stages)
+      w.stages = w.stages.map((id) => c.stages[id] || (err(`${walk} ${k}: no stage ${id}`), {}));
     const km = w.stages.reduce((a, s) => a + s.km, 0);
     if (km < c.minKm) err(`${walk} ${k}: ${km} km is too short`);
     if (Math.abs(km - w.km) > 1) err(`${walk} ${k}: the stages add up to ${km}, not ${w.km}`);
@@ -2929,13 +2932,29 @@ for (const walk of ['camino', 'kumano', 'shikoku']) {
       for (const b of s.bring || []) if (!c.kit[b]) err(`${walk} ${s.id}: unknown ${b}`);
       src(s.id, s);
       ids.add(s.id);
+      if (!c.huts) return;
+      // The climb and the way down have to end at the height of the next bed.
+      const net = c.alt[s.b] - c.alt[s.a];
+      if (!(Math.abs(s.up - s.down - net) <= 100))
+        err(`${walk} ${s.id}: up ${s.up}, down ${s.down}, but the ends are ${net} m apart`);
+      if (!(s.high?.[1] >= Math.max(c.alt[s.a], c.alt[s.b]))) err(`${walk} ${s.id}: high point?`);
+      if (!s.out) err(`${walk} ${s.id}: no way out`);
+      if ((i < w.stages.length - 1 || w.out) && !c.beds[s.beds]?.length)
+        err(`${walk} ${s.id}: nowhere to sleep`);
     });
+    if (w.out && !c.arrive.some((x) => x.id === 'back-' + k)) err(`${walk} ${k}: no way back`);
   }
+  for (const x of [...(c.huts ? c.before : []), ...c.arrive])
+    for (const k of x.way || []) if (!c.ways[k]) err(`${walk} ${x.id}: unknown way ${k}`);
+  for (const h of Object.values(c.beds || {}).flat())
+    if (!h.n || h.n.length > 60 || !h.s || (h.open && !(h.open[0] < h.open[1])))
+      err(`${walk}: hut ${h.n}`);
+  if (c.huts) src('huts', c.huts);
   src('rules', { src: c.rulesSrc });
   for (const p of c.skip || []) if (!here.has(p)) err(`${walk}: unknown place ${p}`);
   for (const b of [...c.day, ...c.pack]) if (!c.kit[b]) err(`${walk}: unknown ${b}`);
   for (const x of c.before) {
-    if (!(x.by > 0)) err(`${walk} ${x.id}: by when?`);
+    if (!(x.by > 0) && !x.opens) err(`${walk} ${x.id}: by when?`);
     src(x.id, x);
   }
   for (const x of c.arrive) {

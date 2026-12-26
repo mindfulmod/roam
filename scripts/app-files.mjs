@@ -165,6 +165,7 @@ export const FEATURE_FILES = [
   'src/menu.js',
   'src/money.js',
   'src/saveup.js',
+  'src/savesheet.js',
   'src/taste.js',
   'src/words.js',
   'src/arrive.js',
@@ -174,6 +175,7 @@ export const FEATURE_FILES = [
   'src/wherestay.js',
   'src/nownear.js',
   'src/pack.js',
+  'src/packsheet.js',
   'src/wx.js',
   'src/wxsheet.js',
   'src/jetlag.js',
@@ -360,6 +362,8 @@ export const OWN_FILES = [
   'src/saved.js',
 ];
 export const TAP_FILES = [
+  'src/packsheet.js',
+  'src/savesheet.js',
   'src/pick.js',
   'src/film.js',
   'src/facepick.js',

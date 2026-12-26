@@ -70,7 +70,7 @@ test('pack: summer trip and no dates yet', async () => {
     '2026-12-20T10:00:00',
   );
   await page.waitForSelector('.rd-ready');
-  await page.evaluate(() => pkOpen());
+  await page.evaluate(() => withTap(() => pkOpen()));
   await page.waitForSelector('.pk-sheet .pk-months');
   await page.click('.pk-months [data-id="7"]');
   await page.waitForSelector('.pk-months [data-id="7"].on');

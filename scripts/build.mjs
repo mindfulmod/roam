@@ -446,7 +446,7 @@ for (const c of cities) if (c.id === journeys.city) c.journeys = journeys;
 // city's file the same way.
 const circuit = await readJson('data/buddha.json');
 for (const c of cities) if (c.id === circuit.city) c.circuit = circuit;
-for (const id of ['camino', 'kumano', 'shikoku']) {
+for (const id of ['camino', 'kumano', 'shikoku', 'tmb']) {
   const walk = await readJson(`data/${id}.json`);
   for (const c of cities) if (c.id === walk.city) c.walk = walk;
 }

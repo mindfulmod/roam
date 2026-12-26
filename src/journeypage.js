@@ -470,3 +470,38 @@ document.addEventListener('change', (e) => {
     jnRedraw('#jn-at');
   }
 });
+
+// ---------------------------------------------------------------- shared with the walks' pages
+const jnLinks = (keys, src = jnData().src) =>
+  `<p class="jn-src">${(keys || [])
+    .map((k) => src[k])
+    .map(([t, u]) => external(u, `${esc(t)} ↗`))
+    .join('')}</p>`;
+const jnBeforeHtml = (st) => jnRowsHtml(jnBefore(st), st.tick, 'jn', jnData().src);
+// `pre` names whose ticks they are (the walks draw their own, src/walks.js).
+function jnRowsHtml(list, ticked, pre, src) {
+  return list
+    .map(
+      (x) =>
+        `<details class="rd-row jn-row${ticked[x.id] ? ' done' : ''}${x.late && !ticked[x.id] ? ' warn' : ''}" data-keep="${pre}-${x.id}"><summary><label class="tick rd-tick"><input type="checkbox" data-${pre}-tick="${x.id}" aria-label="${esc(x.t)} done" ${ticked[x.id] ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(x.ico)}</span><span class="qg-main"><span class="qg-top"><h3>${esc(x.t)}</h3>${x.late && !ticked[x.id] ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(x.s)}${x.when ? `<b class="jn-by">${esc(x.when)}</b>` : ''}</span></span>${icon('down')}</summary><div class="qg-more">${x.p.map((p) => `<p>${esc(p)}</p>`).join('')}${x.url ? external(x.url, `${esc(x.go)} ↗`, 'btn light small') : ''}${x.src ? jnLinks(x.src, src) : ''}</div></details>`,
+    )
+    .join('');
+}
+
+const jnDay = (iso, o = { weekday: 'short', day: 'numeric', month: 'short' }) => stDate(iso, o);
+
+function jnMark(id, step, on) {
+  const st = jnState(id),
+    done = { ...st.done };
+  if (on) done[step] = true;
+  else {
+    delete done[step];
+    if (st.at)
+      for (let d = st.at; d <= st.leave; d = tpShift(d, 1)) {
+        const was = nuDone(d);
+        if (was.includes('rite-' + step))
+          lvSet(nuDoneKey(d), was.filter((x) => x !== 'rite-' + step).join(','));
+      }
+  }
+  jnSave(id, { done });
+}

@@ -155,11 +155,13 @@ function cwFact(c) {
 function cwDays() {
   if (!S.trip.length || typeof rdDayList !== 'function') return [];
   const list = rdDayList(),
-    worn = list.filter((d) => !d.to).length;
+    // From hut to hut you wash a pair of socks in the sink and wear the rest again.
+    off = (d) => d.to || d.day?.trail,
+    worn = list.filter((d) => !off(d)).length;
   if (worn <= CW_WEEK + 1) return [];
   // Nights still to come in the same city after each day (-1 on a travel day).
   const left = list.map((d, j) => {
-    if (d.to) return -1;
+    if (off(d)) return -1;
     let n = 0;
     for (let k = j + 1; k < list.length && !list[k].to; k++) n++;
     return n;
@@ -167,7 +169,7 @@ function cwDays() {
   const out = [];
   let t = CW_WEEK - 2; // day 6: a clean set again for day 7
   // Wear left after the last wash: past a week and a day, another wash.
-  const rest = (from) => list.filter((d, k) => k > from && !d.to).length;
+  const rest = (from) => list.filter((d, k) => k > from && !off(d)).length;
   while (t <= list.length - 2 && rest(out.at(-1)?.i ?? -1) > CW_WEEK + 1) {
     let best = -1,
       score = -Infinity;

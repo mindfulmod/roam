@@ -1,0 +1,809 @@
+{
+  "checked": "2026-12-26",
+  "city": "chamonix",
+  "id": "tmb",
+  "tag": "Mont Blanc",
+  "skip": ["chamonix-skiing"],
+  "name": "Tour du Mont Blanc",
+  "short": "The Tour du Mont Blanc",
+  "the": "the Tour du Mont Blanc",
+  "lede": "Hut to hut, through three countries",
+  "goal": "Les Houches",
+  "arriveT": "Getting back",
+  "rest": 2,
+  "minKm": 50,
+  "after": ["geneva", "annecy"],
+  "rulesIn": 1,
+  "rescue": {
+    "say": "A mountain rescue in Switzerland is billed to you or your insurer, about CHF 4,500 for a usual helicopter flight. Ask for cover for walking up to 2,700 m.",
+    "src": "rega"
+  },
+  "rulesT": "On the trail",
+  "rulesSrc": ["charter", "ohm", "faq", "storm", "rega"],
+  "follow": "Follow the red and white marks and the TMB signs. Help is 112 in all three countries, or 144 in this part of Switzerland.",
+  "huts": {
+    "bed": [65, 90],
+    "day": [20, 40],
+    "site": ["Hut booking site", "https://www.montourdumontblanc.com/en/availability"],
+    "say": "Dinner, a bunk and breakfast: about €65 to €90 each",
+    "src": ["faq", "tmbg", "book"]
+  },
+  "season": ["2027-06-15", "2027-09-15"],
+  "warn": [
+    {
+      "m": [10, 11, 12, 1, 2, 3, 4, 5],
+      "ico": "snow",
+      "b": "Not the season for this walk.",
+      "t": "Most huts are shut and snow covers the passes. They open from mid-June to mid-September.",
+      "bad": true
+    },
+    {
+      "m": [6],
+      "ico": "snow",
+      "b": "Snow can lie on the passes",
+      "t": "until late June or early July. Some huts open only in mid-June. Ask the mountain office in Chamonix before you set off."
+    },
+    {
+      "m": [7, 8],
+      "ico": "storm",
+      "b": "The busiest weeks.",
+      "t": "Beds go first, and storms often build in the afternoon. Start early each day."
+    },
+    {
+      "m": [9],
+      "ico": "home",
+      "b": "Quieter, with shorter days.",
+      "t": "Many huts close from mid-September. Check each one’s last night."
+    }
+  ],
+  "calm": "Turning back is part of walking in the mountains, not a failure.",
+  "src": {
+    "cmb": [
+      "Courmayeur tourist office: the stages",
+      "https://www.courmayeurmontblanc.it/en/sport/trekking-and-hiking/tour-du-mont-blanc/"
+    ],
+    "guide": [
+      "TMB Trail Guide: the stages",
+      "https://tmbtrailguide.com/stages-of-the-tour-du-mont-blanc/"
+    ],
+    "book": [
+      "Hut keepers: when booking opens",
+      "https://www2.montourdumontblanc.com/en/actualites/when-refuge-bookings-open-for-the-season"
+    ],
+    "faq": ["Hut keepers: questions and answers", "https://www.montourdumontblanc.com/en/faq"],
+    "ready": ["Hut keepers: get ready", "https://www.montourdumontblanc.com/en/get-ready"],
+    "camp": ["Hut keepers: camping rules", "https://www.montourdumontblanc.com/en/wild-camping"],
+    "ohm": [
+      "La Chamoniarde: mountain office, Chamonix",
+      "https://www.chamoniarde.com/en/your-activities/tour-du-mont-blanc"
+    ],
+    "charter": [
+      "Haute-Savoie tourism: the 2027 rules",
+      "https://www.tourisme-haute-savoie.com/actualites-de-haute-savoie/tour-mont-blanc-charte-bivouac-reservation-2027/"
+    ],
+    "detour": [
+      "French hiking federation: the moved path",
+      "https://www.ffrandonnee.fr/s-informer/actualites/deviation-du-sentier-de-grande-randonnee-tour-du-mont-blanc-orsieres-en-suisse"
+    ],
+    "transit": [
+      "Buses and lifts along the way, 2026",
+      "https://tourdumontblanchike.com/tour-du-mont-blanc-public-transport/"
+    ],
+    "tunnel": [
+      "SAT: Chamonix to Courmayeur bus",
+      "https://www.sat-montblanc.com/horaire-timetables/ligne-internationale-chamonix-courmayeur-aoste.aspx"
+    ],
+    "tmbg": [
+      "TMB Guide: beds and prices",
+      "https://www.tmb-guide.com/en/blog/where-to-stay-tour-du-mont-blanc/"
+    ],
+    "back": [
+      "TMB Guide: getting there and back",
+      "https://www.tmb-guide.com/en/blog/getting-to-the-tour-du-mont-blanc/"
+    ],
+    "elis": ["Rifugio Elisabetta", "https://www.rifugioelisabetta.com/"],
+    "fleg": ["Refuge de la Flégère", "https://www.refuge-de-la-flegere.com/"],
+    "rega": ["Rega: who pays for a rescue", "https://www.rega.ch/en/questions-and-answers"],
+    "aosta": [
+      "Montagna.tv: rescue costs in Italy",
+      "https://www.montagna.tv/223952/sempre-piu-interventi-del-soccorso-alpino-ma-chi-paga/"
+    ],
+    "storm": [
+      "Zermatt: safe in the mountains",
+      "https://www.matterhorn.ch/en/verhalten-am-berg.html"
+    ]
+  },
+  "alt": {
+    "Les Houches": 1007,
+    "Les Contamines": 1167,
+    "Les Chapieux": 1554,
+    "Val Veny": 2195,
+    "Courmayeur": 1224,
+    "Rifugio Bonatti": 2025,
+    "La Fouly": 1600,
+    "Champex-Lac": 1470,
+    "Trient": 1300,
+    "Tré-le-Champ": 1417,
+    "La Flégère": 1877
+  },
+  "stages": {
+    "t-contamines": {
+      "id": "t-contamines",
+      "a": "Les Houches",
+      "b": "Les Contamines",
+      "km": 17,
+      "up": 1000,
+      "down": 900,
+      "h": 5.5,
+      "high": ["Col de Voza", 1653],
+      "see": [
+        "The first big view, from Col de Voza",
+        "Bionnassay glacier above the woods",
+        "Villages with shops: your last for two days"
+      ],
+      "do": [
+        "Get to Les Houches by valley bus or train. The Bellevue cable car skips most of the first climb."
+      ],
+      "out": "The Bellevue cable car goes back down to Les Houches. Buses run from Les Contamines.",
+      "q": "Les Contamines-Montjoie, France",
+      "src": ["cmb", "guide"],
+      "beds": "contamines"
+    },
+    "t-chapieux": {
+      "id": "t-chapieux",
+      "a": "Les Contamines",
+      "b": "Les Chapieux",
+      "km": 18,
+      "up": 1350,
+      "down": 950,
+      "h": 6,
+      "high": ["Col de la Croix du Bonhomme", 2479],
+      "see": [
+        "Notre-Dame de la Gorge, and its Roman road",
+        "Two passes in one day",
+        "Marmots whistling at you"
+      ],
+      "do": [
+        "The hut at the pass is closed for building work in 2027 and 2028. Carry food and water for the whole climb.",
+        "There is no phone signal from here to Lac Combal, most of the next two days."
+      ],
+      "out": "If a storm is coming, wait or turn back before the pass: there is no hut open up there. From Les Chapieux, a summer shuttle goes down to Bourg-Saint-Maurice.",
+      "bring": ["food", "map"],
+      "q": "Les Chapieux, Bourg-Saint-Maurice, France",
+      "src": ["cmb", "ready", "tmbg", "ohm"],
+      "beds": "chapieux",
+      "mute": true
+    },
+    "t-elisabetta": {
+      "id": "t-elisabetta",
+      "a": "Les Chapieux",
+      "b": "Val Veny",
+      "km": 14,
+      "up": 1000,
+      "down": 350,
+      "h": 5,
+      "high": ["Col de la Seigne", 2516],
+      "see": [
+        "A stone at the pass: France one side, Italy the other",
+        "The south face of Mont Blanc, all at once",
+        "Lac Combal, below the hut"
+      ],
+      "do": [
+        "A summer shuttle skips the road walk to Ville des Glaciers.",
+        "No phone signal until Lac Combal."
+      ],
+      "out": "Before the pass, go back down to the shuttle at Ville des Glaciers. After it, keep going: the hut is an hour or so below.",
+      "bring": ["food", "map"],
+      "q": "Rifugio Elisabetta, Courmayeur, Italy",
+      "src": ["cmb", "ready", "transit"],
+      "beds": "veny",
+      "mute": true
+    },
+    "t-courmayeur": {
+      "id": "t-courmayeur",
+      "a": "Val Veny",
+      "b": "Courmayeur",
+      "km": 16,
+      "up": 500,
+      "down": 1500,
+      "h": 5.5,
+      "high": ["Mont Favre shoulder", 2430],
+      "see": [
+        "Glaciers across the whole valley",
+        "Coffee on a hut terrace",
+        "Courmayeur: a real shower, a pharmacy, gelato"
+      ],
+      "do": ["The long way down is hard on knees. Poles help."],
+      "out": "In bad weather, stay low in Val Veny: a free summer bus runs from La Visaille to Courmayeur.",
+      "q": "Courmayeur, Italy",
+      "src": ["cmb", "transit"],
+      "beds": "courmayeur"
+    },
+    "t-bonatti": {
+      "id": "t-bonatti",
+      "a": "Courmayeur",
+      "b": "Rifugio Bonatti",
+      "km": 12,
+      "up": 1100,
+      "down": 300,
+      "h": 5,
+      "high": ["Rifugio Bonatti", 2025],
+      "see": [
+        "The Grandes Jorasses, straight across",
+        "A balcony path, almost level once you are up",
+        "Sunset from the hut"
+      ],
+      "do": ["The climb out of town is steep and sunny. Start early."],
+      "out": "Paths drop to Val Ferret, where a free summer bus goes back to Courmayeur.",
+      "q": "Rifugio Walter Bonatti, Courmayeur, Italy",
+      "src": ["cmb", "transit"],
+      "beds": "bonatti"
+    },
+    "t-fouly": {
+      "id": "t-fouly",
+      "a": "Rifugio Bonatti",
+      "b": "La Fouly",
+      "km": 19,
+      "up": 900,
+      "down": 1300,
+      "h": 7.5,
+      "high": ["Grand Col Ferret", 2537],
+      "see": [
+        "The highest pass of the week",
+        "Switzerland on the far side",
+        "Cows with bells, and cheese at La Peule"
+      ],
+      "do": [
+        "The longest day. Leave early, to be over the pass before the afternoon.",
+        "Switzerland uses francs."
+      ],
+      "out": "Before the pass, go back down to Arnouva for the bus to Courmayeur. After it, a bus runs from Ferret to La Fouly.",
+      "bring": ["food", "chf"],
+      "q": "La Fouly, Orsières, Switzerland",
+      "src": ["cmb", "transit"],
+      "beds": "fouly"
+    },
+    "t-champex": {
+      "id": "t-champex",
+      "a": "La Fouly",
+      "b": "Champex-Lac",
+      "km": 15,
+      "up": 500,
+      "down": 650,
+      "h": 5,
+      "high": ["La Fouly", 1600],
+      "see": [
+        "Old wooden villages",
+        "A gentle day, for tired legs",
+        "A swim in the lake at Champex"
+      ],
+      "do": [
+        "Part of the path moved in July 2026, because of falling rocks. Follow the new signs."
+      ],
+      "out": "The easiest day to skip: a bus goes from La Fouly to Champex.",
+      "bring": ["chf"],
+      "q": "Champex-Lac, Orsières, Switzerland",
+      "src": ["cmb", "detour", "transit"],
+      "beds": "champex"
+    },
+    "t-trient": {
+      "id": "t-trient",
+      "a": "Champex-Lac",
+      "b": "Trient",
+      "km": 16,
+      "up": 900,
+      "down": 1000,
+      "h": 6,
+      "high": ["Bovine", 2049],
+      "see": ["High pastures at Bovine", "The Rhône valley, far below", "A pink church in Trient"],
+      "do": [
+        "This is the gentler way. The Fenêtre d’Arpette is higher, steep and rocky: only for clear, dry days.",
+        "The hours are our own estimate."
+      ],
+      "out": "There is no bus on the way. From Col de la Forclaz, buses go to Trient and Martigny.",
+      "bring": ["food", "chf"],
+      "q": "Trient, Switzerland",
+      "src": ["guide", "cmb", "transit"],
+      "beds": "trient"
+    },
+    "t-champ": {
+      "id": "t-champ",
+      "a": "Trient",
+      "b": "Tré-le-Champ",
+      "km": 14,
+      "up": 1100,
+      "down": 1000,
+      "h": 6.5,
+      "high": ["Col de Balme", 2191],
+      "see": [
+        "Mont Blanc again, from Col de Balme",
+        "Back in France at the pass",
+        "The Chamonix valley, end to end"
+      ],
+      "do": ["The top is open and windy. Don’t linger there in a storm."],
+      "out": "In summer, lifts go down from Col de Balme to Le Tour. From there it is a bus to Chamonix.",
+      "q": "Tré-le-Champ, Chamonix, France",
+      "src": ["cmb", "transit"],
+      "beds": "champ"
+    },
+    "t-flegere": {
+      "id": "t-flegere",
+      "a": "Tré-le-Champ",
+      "b": "La Flégère",
+      "km": 9,
+      "up": 1050,
+      "down": 600,
+      "h": 4.5,
+      "high": ["Tête aux Vents", 2132],
+      "see": [
+        "Ibex on the ledges",
+        "Metal ladders and handrails",
+        "The whole range, across the valley"
+      ],
+      "do": [
+        "The ladders are steep. If heights worry you, or the rock is wet, take the way round by Col des Montets."
+      ],
+      "out": "The Flégère cable car goes down to Les Praz in summer.",
+      "q": "Refuge de la Flégère, Chamonix, France",
+      "src": ["cmb", "transit", "guide"],
+      "beds": "flegere"
+    },
+    "t-houches": {
+      "id": "t-houches",
+      "a": "La Flégère",
+      "b": "Les Houches",
+      "km": 17,
+      "up": 950,
+      "down": 1800,
+      "h": 6,
+      "high": ["Le Brévent", 2525],
+      "see": [
+        "Le Brévent, face to face with Mont Blanc",
+        "Paragliders below your boots",
+        "The arch where you began"
+      ],
+      "do": ["Snow can stay late near Le Brévent.", "A very long way down. Go slowly."],
+      "out": "Cable cars go down to Chamonix from Le Brévent and Planpraz in summer.",
+      "q": "Les Houches, France",
+      "src": ["cmb", "transit", "ohm"]
+    }
+  },
+  "beds": {
+    "contamines": [
+      {
+        "n": "Refuge de Nant Borrant",
+        "m": 1459,
+        "eur": 65,
+        "open": ["2027-06-02", "2027-09-26"],
+        "cash": 1,
+        "url": "https://www.montourdumontblanc.com/en/refuges/refuge-de-nant-borrant",
+        "s": "An hour past the village, so tomorrow is shorter"
+      },
+      {
+        "n": "Refuge des Prés",
+        "m": 1935,
+        "eur": 74,
+        "url": "https://www.montourdumontblanc.com/en/refuges/refuge-des-pres",
+        "s": "Higher up, for strong first days"
+      },
+      {
+        "n": "Gîte Le Pontet",
+        "m": 1170,
+        "s": "In the valley"
+      }
+    ],
+    "chapieux": [
+      {
+        "n": "Auberge-Refuge de la Nova",
+        "m": 1554,
+        "eur": 72,
+        "url": "https://www.montourdumontblanc.com/en/refuges/auberge-refuge-de-la-nova",
+        "s": "In Les Chapieux"
+      },
+      {
+        "n": "Les Chambres du Soleil",
+        "m": 1550,
+        "s": "In Les Chapieux"
+      },
+      {
+        "n": "Refuge des Mottets",
+        "m": 1864,
+        "eur": 85,
+        "open": ["2027-06-10", "2027-09-20"],
+        "cash": 1,
+        "url": "https://www.montourdumontblanc.com/en/refuges/refuge-des-mottets",
+        "s": "Further on, so tomorrow is shorter"
+      }
+    ],
+    "veny": [
+      {
+        "n": "Rifugio Elisabetta",
+        "m": 2195,
+        "own": 1,
+        "cash": 1,
+        "url": "https://www.rifugioelisabetta.com/",
+        "s": "Its card machine often fails, so bring cash"
+      },
+      {
+        "n": "Cabane du Combal",
+        "m": 1968,
+        "url": "https://www.montourdumontblanc.com/en/refuges/cabane-du-combal",
+        "s": "By the lake, a little lower"
+      }
+    ],
+    "courmayeur": [
+      {
+        "n": "Hotel in Courmayeur",
+        "m": 1224,
+        "town": 1,
+        "s": "A rest from bunk beds"
+      },
+      {
+        "n": "Rifugio Maison Vieille",
+        "m": 1956,
+        "url": "https://www.montourdumontblanc.com/en/refuges/rifugio-maison-vieille",
+        "s": "Before town, up on the pass"
+      },
+      {
+        "n": "Rifugio Bertone",
+        "m": 2000,
+        "url": "https://www.montourdumontblanc.com/en/refuges/rifugio-g-bertone",
+        "s": "After town: a big climb, but tomorrow is shorter"
+      }
+    ],
+    "bonatti": [
+      {
+        "n": "Rifugio Bonatti",
+        "m": 2025,
+        "own": 1,
+        "url": "https://www.rifugiobonatti.it/prenota-ora/",
+        "s": "You ask, and the hut answers. Up to 10 people"
+      },
+      {
+        "n": "Hôtel Chalet Val Ferret",
+        "m": 1780,
+        "s": "Down at Arnouva, near the bus"
+      }
+    ],
+    "fouly": [
+      {
+        "n": "Gîte Alpage de La Peule",
+        "m": 2100,
+        "s": "Before La Fouly, on a farm"
+      },
+      {
+        "n": "Auberge Maya-Joie",
+        "m": 1600,
+        "s": "In La Fouly"
+      },
+      {
+        "n": "La Fouly Lodge",
+        "m": 1590,
+        "s": "In La Fouly"
+      }
+    ],
+    "champex": [
+      {
+        "n": "Pension en Plein Air",
+        "m": 1467,
+        "open": ["2027-06-01", "2027-09-30"],
+        "url": "https://www.montourdumontblanc.com/en/refuges/pension-en-plein-air",
+        "s": "In Champex"
+      },
+      {
+        "n": "Relais d’Arpette",
+        "m": 1631,
+        "s": "Above Champex, at the foot of the Arpette way"
+      }
+    ],
+    "trient": [
+      {
+        "n": "Auberge Mont-Blanc",
+        "m": 1300,
+        "chf": 70,
+        "url": "https://www.montourdumontblanc.com/en/refuges/auberge-mont-blanc",
+        "s": "In Trient"
+      },
+      {
+        "n": "Refuge Le Peuty",
+        "m": 1328,
+        "s": "Just past Trient"
+      }
+    ],
+    "champ": [
+      {
+        "n": "Auberge La Boërne",
+        "m": 1395,
+        "eur": 72,
+        "open": ["2027-06-01", "2027-09-30"],
+        "url": "https://www.montourdumontblanc.com/en/refuges/auberge-la-boerne",
+        "s": "In Tré-le-Champ"
+      },
+      {
+        "n": "Gîte Le Moulin",
+        "m": 1350,
+        "s": "A little down the valley"
+      }
+    ],
+    "flegere": [
+      {
+        "n": "Refuge de la Flégère",
+        "m": 1877,
+        "own": 1,
+        "open": ["2027-06-12", "2027-09-25"],
+        "opens": "2027-01-05",
+        "url": "https://www.refuge-de-la-flegere.com/",
+        "s": "Beside the cable car"
+      }
+    ]
+  },
+  "ways": {
+    "week": {
+      "name": "A week",
+      "start": "Les Houches",
+      "end": "Champex-Lac",
+      "note": "Three countries and the highest pass, with an easy last day.",
+      "stages": [
+        "t-contamines",
+        "t-chapieux",
+        "t-elisabetta",
+        "t-courmayeur",
+        "t-bonatti",
+        "t-fouly",
+        "t-champex"
+      ],
+      "km": 111,
+      "out": 1
+    },
+    "half": {
+      "name": "Half the loop",
+      "start": "Les Houches",
+      "end": "Courmayeur",
+      "note": "The wild side, then a bus home under the mountain.",
+      "stages": ["t-contamines", "t-chapieux", "t-elisabetta", "t-courmayeur"],
+      "km": 65
+    },
+    "all": {
+      "name": "The whole loop",
+      "start": "Les Houches",
+      "end": "Les Houches",
+      "note": "All the way round, on foot.",
+      "stages": [
+        "t-contamines",
+        "t-chapieux",
+        "t-elisabetta",
+        "t-courmayeur",
+        "t-bonatti",
+        "t-fouly",
+        "t-champex",
+        "t-trient",
+        "t-champ",
+        "t-flegere",
+        "t-houches"
+      ],
+      "km": 167
+    }
+  },
+  "kit": {
+    "water": ["drop", "Water, 1½ to 2 litres", "supermarket"],
+    "rain": ["umbrella", "Rain jacket and a dry bag", "outdoor store"],
+    "warm": ["shirt", "A warm layer and a hat", "outdoor store"],
+    "sun": ["sun", "Sunscreen and sunglasses", "pharmacy"],
+    "food": ["food", "Lunch and snacks", "supermarket"],
+    "map": ["map", "A paper map, or one saved on your phone", "outdoor store"],
+    "chf": ["coin", "Swiss francs", "ATM"],
+    "boots": ["shoe", "Boots you have worn in", "outdoor store"],
+    "poles": ["sticks", "Walking poles", "outdoor store"],
+    "liner": ["bag", "Sleeping bag liner: the huts ask for one", "outdoor store"],
+    "torch": ["moon", "Head torch", "outdoor store"],
+    "ears": ["quiet", "Earplugs, for the bunk room", "pharmacy"],
+    "feet": ["rash", "Blister plasters and spare socks", "pharmacy"],
+    "cash": ["coin", "Cash: euros and francs", "ATM"],
+    "papers": ["passport", "Passport, insurance card, hut bookings", ""],
+    "power": ["plug", "Power bank, and a slim two-pin plug for Switzerland", "electronics store"],
+    "towel": ["shirt", "Small towel and light hut shoes", "outdoor store"],
+    "trash": ["trash", "A bag for your rubbish", "supermarket"]
+  },
+  "day": ["water", "rain", "warm", "sun"],
+  "pack": [
+    "boots",
+    "rain",
+    "warm",
+    "sun",
+    "poles",
+    "water",
+    "food",
+    "map",
+    "liner",
+    "torch",
+    "ears",
+    "towel",
+    "feet",
+    "cash",
+    "papers",
+    "power",
+    "trash"
+  ],
+  "before": [
+    {
+      "id": "beds",
+      "ico": "home",
+      "t": "Book every bed",
+      "s": "Summer 2027 is open now",
+      "by": 250,
+      "p": [
+        "From 1 June 2027 every night on the French side has to be booked before you go. Most huts share one site. It opened for summer 2027 on 15 October 2026. Take the busiest nights first: Les Chapieux, Val Veny and the Italian side.",
+        "Cancel more than 30 days before and 80% of the deposit comes back. After that, none."
+      ],
+      "url": "https://www.montourdumontblanc.com/en/availability",
+      "go": "See free beds",
+      "src": ["book", "faq"]
+    },
+    {
+      "id": "own",
+      "ico": "chat",
+      "t": "Ask the huts that book on their own",
+      "s": "Elisabetta and Bonatti",
+      "by": 200,
+      "p": [
+        "They are not on the shared site. We found no opening date for summer 2027 at either, so write to them now. Half the loop only needs Elisabetta."
+      ],
+      "url": "https://www.rifugiobonatti.it/prenota-ora/",
+      "go": "Ask Bonatti",
+      "src": ["elis"]
+    },
+    {
+      "id": "flegere",
+      "ico": "calendar",
+      "t": "La Flégère opens its beds",
+      "s": "On its own site",
+      "opens": "2027-01-05",
+      "p": [
+        "It takes its own bookings, from 5 January, and is open from 12 June to 25 September 2027."
+      ],
+      "url": "https://www.refuge-de-la-flegere.com/",
+      "go": "Refuge de la Flégère",
+      "src": ["fleg"],
+      "way": ["all"]
+    },
+    {
+      "id": "rescue",
+      "ico": "shield",
+      "t": "Insurance that covers a rescue",
+      "s": "A helicopter can be billed to you",
+      "by": 60,
+      "p": [
+        "In Switzerland you or your insurer pay: about CHF 4,500 for a usual flight. In Italy’s Aosta Valley a call judged needless costs €120 a minute.",
+        "Ask your insurer about walking up to 2,700 m, and carry its phone number."
+      ],
+      "src": ["rega", "aosta"]
+    },
+    {
+      "id": "esim",
+      "ico": "phone",
+      "t": "Phone data for all three countries",
+      "s": "Switzerland is often left out",
+      "by": 7,
+      "p": [
+        "Switzerland is not in the EU, and many European plans skip it. Pick one that names France, Italy and Switzerland.",
+        "Save the trail map on your phone while you have wifi."
+      ]
+    },
+    {
+      "id": "legs",
+      "ico": "walk",
+      "t": "Practise with your full bag",
+      "s": "Two long days in a row",
+      "by": 45,
+      "p": [
+        "You climb about 1,000 m on most days. Try hills or stairs with 8 to 10 kg, in the boots you will wear."
+      ],
+      "src": ["faq", "ready"]
+    },
+    {
+      "id": "bus",
+      "ico": "bus",
+      "t": "Seats on the tunnel bus",
+      "s": "Courmayeur back to Chamonix",
+      "by": 30,
+      "p": [
+        "You need a booking. About €15 one way, and up to six buses a day in summer 2026. The 2027 summer times aren’t confirmed here."
+      ],
+      "src": ["tunnel", "back"],
+      "way": ["half"]
+    },
+    {
+      "id": "case",
+      "ico": "key",
+      "t": "Leave your suitcase in Chamonix",
+      "s": "Walk with one bag, 12 kg at most",
+      "by": 14,
+      "p": [
+        "Ask your hotel to keep it until you are back.",
+        "Some companies move bags between stops. New French rules for 2027 will limit that, and the details aren’t out yet, so ask before you pay."
+      ],
+      "src": ["charter", "ready"]
+    },
+    {
+      "id": "cash",
+      "ico": "coin",
+      "t": "Take out euros and francs",
+      "s": "Some huts take no cards",
+      "by": 2,
+      "p": [
+        "Nant Borrant and Les Mottets take cash or a French cheque only. At Elisabetta the card machine often fails. Showers and drinks can cost extra."
+      ],
+      "src": ["elis", "tmbg"]
+    },
+    {
+      "id": "tell",
+      "ico": "share",
+      "t": "Send your plan to someone at home",
+      "s": "Two days have no signal",
+      "by": 1,
+      "p": ["Tell them where you sleep each night, and when you will write again."],
+      "src": ["ready"]
+    },
+    {
+      "id": "snow",
+      "ico": "cloud",
+      "t": "Ask about snow and weather",
+      "s": "The day before you walk",
+      "by": 1,
+      "p": ["The mountain office in Chamonix tells you how the passes are: +33 4 50 53 22 08."],
+      "url": "https://www.chamoniarde.com/en/your-activities/tour-du-mont-blanc",
+      "go": "La Chamoniarde",
+      "src": ["ohm"]
+    }
+  ],
+  "arrive": [
+    {
+      "id": "back-half",
+      "ico": "bus",
+      "t": "Courmayeur to Chamonix",
+      "s": "A bus through the tunnel",
+      "q": "Courmayeur bus station, Italy",
+      "way": ["half"],
+      "p": ["Book your seat before you walk. Keep your passport handy: it crosses a border."],
+      "src": ["tunnel", "back"]
+    },
+    {
+      "id": "back-week",
+      "ico": "train",
+      "t": "Champex to Chamonix",
+      "s": "Bus, then trains",
+      "q": "Champex-Lac, Orsières, Switzerland",
+      "way": ["week"],
+      "p": [
+        "Sleep in Champex and go back the next day. Take the bus to Orsières, a train to Martigny (you change at Sembrancher), then the Mont-Blanc Express to Chamonix.",
+        "Allow half a day, and check the times the night before."
+      ],
+      "src": ["back"]
+    },
+    {
+      "id": "back-all",
+      "ico": "bus",
+      "t": "Les Houches to Chamonix",
+      "s": "A short ride up the valley",
+      "q": "Les Houches, France",
+      "way": ["all"],
+      "p": ["Valley buses and the Mont-Blanc Express both go."],
+      "src": ["back"]
+    },
+    {
+      "id": "rest",
+      "ico": "cup",
+      "t": "A day for your legs",
+      "s": "Rest, or a spare for bad weather",
+      "at": "chamonix-cha-centre",
+      "p": ["Collect your suitcase, eat something enormous, and put your feet up."]
+    }
+  ],
+  "rules": [
+    "Leave early. Storms often build in the afternoon, so be off the passes and ridges before then.",
+    "Each morning, agree where you would turn back. Thunder means go down, away from ridges, cables and lone trees.",
+    "No bed, no walk: on the French side every night must be booked, and wild camping is banned from 1 June to 30 September 2027. Local orders are still being signed.",
+    "Be at the hut by 6 pm. Dinner is at 7. Boots stay at the door.",
+    "Hurt, with no signal? Shout, whistle or flash a light six times a minute, wait a minute, and repeat."
+  ]
+}
