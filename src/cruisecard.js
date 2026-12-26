@@ -37,7 +37,11 @@ function czRoad(d, now = -1) {
   if (d.kind !== 'port') return '';
   return `<ol class="wg-road">${czStep(now, d.at, 'ship', 'The ship is in', d.how === 'tender' ? 'Small boats take you in. Get a number early' : '')}${d.go || d.say ? czStep(now, d.by, 'route', 'Turn back', d.known ? '' : 'Ride time not confirmed. Ask on board', ' cz-turn') : ''}${czStep(now, d.back, 'key', 'Back on board')}${czStep(now, d.to, 'wave', 'The ship leaves')}</ol>`;
 }
+// The coach between a far port and the city, on the day you board or get off.
+const czRideHtml = (d) =>
+  `<p class="wg-say">${icon('bus')}<span><b>${esc(`To ${d.kind === 'on' ? d.name : shortName(d.city)}${d.ride.min ? `, about ${durationLabel(d.ride.min)}` : ''}`)}</b><small>${esc(d.ride.say)}${d.ride.usd ? `. US$${d.ride.usd} each` : ''} ${external(d.ride.url, 'Source ↗')}</small></span></p>`;
 function czTownHtml(d) {
+  if (d.ride && d.kind !== 'port') return czRideHtml(d);
   if (d.view) return czViewHtml(d.view);
   if (d.kind !== 'port') return '';
   const far = d.go && shortName(d.city) !== shortName({ name: d.name }) && shortName(d.city),
@@ -95,7 +99,7 @@ function czTodayHtml(d) {
       d.kind === 'port' && mins >= d.at && mins < d.by
         ? line('camera', 'Got a photo of today’s sheet?', 'It has the port agent’s number')
         : '';
-  return `<section class="cz-today" aria-label="${esc(czTitle(d))}">${czPic(d, mins)}${mins < d.to ? czRoad(d, mins) : ''}${mins < d.by || d.view ? czTownHtml(d) : ''}${moved ? line('clock', 'Go by the ship’s clock', 'It can differ from the time here and on your phone') : ''}${say}${d.kind === 'port' && mins >= d.by - 60 && mins < d.to + 180 && !nuDone(d.date).includes('cz-back') ? `<button type="button" class="btn light small" data-action="cz-late">${icon('shield')} Running late, or missed the ship?</button>` : ''}${d.kind === 'sea' ? line('phone', 'Phone in flight mode', 'The ship’s own phone network can cost a lot') : ''}</section>`;
+  return `<section class="cz-today" aria-label="${esc(czTitle(d))}">${czPic(d, mins)}${mins < d.to ? czRoad(d, mins) : ''}${mins < d.by || d.view || (d.ride && mins < 900) ? czTownHtml(d) : ''}${moved ? line('clock', 'Go by the ship’s clock', 'It can differ from the time here and on your phone') : ''}${say}${d.kind === 'port' && mins >= d.by - 60 && mins < d.to + 180 && !nuDone(d.date).includes('cz-back') ? `<button type="button" class="btn light small" data-action="cz-late">${icon('shield')} Running late, or missed the ship?</button>` : ''}${d.kind === 'sea' ? line('phone', 'Phone in flight mode', 'The ship’s own phone network can cost a lot') : ''}</section>`;
 }
 // The evening before: tomorrow's port, or the ship itself.
 function czTomorrow(date) {

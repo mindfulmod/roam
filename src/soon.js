@@ -369,7 +369,7 @@ function lmGo(id) {
     {
       trip: !plus ? [c.id] : x.get('tf') ? [plus.id, c.id] : [c.id, plus.id],
       days: {
-        [c.id]: Number(x.get('d')) + (sail ? 1 : 0),
+        [c.id]: Number(x.get('d')) + (sail && !x.get('e') ? 1 : 0),
         ...(plus && { [plus.id]: Number(x.get('td')) }),
       },
       startDate: on,
@@ -383,7 +383,13 @@ function lmGo(id) {
       ...(wed && { wed: cleanWed({ on: true, day }) }),
       // Its ports come from the booking (src/cruisesheet.js).
       ...(sail && {
-        cruise: cleanCruise({ on: true, city: c.id, p: czPort(sail) ? sail : czPortOf(c.id), day }),
+        cruise: cleanCruise({
+          on: true,
+          city: c.id,
+          p: czPort(sail) ? sail : czPortOf(c.id),
+          end: x.get('e'),
+          day,
+        }),
       }),
       ...(x.get('w') && { work: { on: true, days: {}, pays: ['travel', 'stay'] } }),
     },

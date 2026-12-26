@@ -225,3 +225,23 @@ test('a stop the other half logs is not put down as yours, until you say so', as
   );
   await done(a, s);
 });
+
+test('tapped before the last script is there, and the box drawn again meanwhile: it still opens', async () => {
+  const { fake, alex, trip } = group();
+  const a = await phone(fake, alex, trip);
+  let free;
+  const held = new Promise((r) => (free = r));
+  await a.context().route(/\/tap\.[^/]*\.js/, async (r) => {
+    await held;
+    await r.fallback();
+  });
+  await a.reload();
+  await a.waitForSelector('#ge-box .ge-energy');
+  assert.equal(await a.evaluate(() => tapDone), false);
+  await tap(a, '[data-action="ge-meet"]');
+  await a.evaluate(() => geRefresh());
+  assert.equal(await a.locator('.ge-meetsheet').count(), 0);
+  free();
+  await a.waitForSelector('.ge-meetsheet', { timeout: 10000 });
+  await done(a);
+});

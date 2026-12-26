@@ -82,7 +82,7 @@ function czRead(text) {
     );
   return {
     p: first.p,
-    end: last.p,
+    end: last.p !== first.p ? last.p : '',
     day,
     sail: first.times.at(-1) || '',
     off: last.times[0] || '',
@@ -92,14 +92,17 @@ function czRead(text) {
 // "Sat 8 May 2027", "May 8", "8/5/2027" is left alone: nobody can say which way round it is.
 function czReadDay(line) {
   const M = MONTHS_LONG.map((m) => m.slice(0, 3).toLowerCase()),
+    // "May 19 Whittier", "Day 2 Marseille": what stands by the number has to be a month, and only that.
+    name = `(${M.map((m, i) => `${m}(?:${MONTHS_LONG[i].slice(3)}|t)?`).join('|')})\\b\\.?`,
+    find = (re) => line.match(new RegExp(re, 'i')),
     m =
-      line.match(/\b(\d{1,2})(?:st|nd|rd|th)? ([A-Za-z]{3})[a-z]*\.?,?(?: (20\d\d))?/) ||
-      line.match(/\b([A-Za-z]{3})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?\b,?(?: (20\d\d))?/),
+      find(`\\b(\\d{1,2})(?:st|nd|rd|th)? ${name},?(?: (20\\d\\d))?`) ||
+      find(`\\b${name} (\\d{1,2})(?:st|nd|rd|th)?\\b,?(?: (20\\d\\d))?`),
     iso = line.match(/\b20\d\d-\d\d-\d\d\b/)?.[0];
   if (iso) return iso;
   if (!m) return '';
   const [d, mon] = /\d/.test(m[1]) ? [m[1], m[2]] : [m[2], m[1]],
-    i = M.indexOf(mon.toLowerCase());
+    i = M.indexOf(mon.slice(0, 3).toLowerCase());
   if (i < 0 || d < 1 || d > 31) return '';
   const today = tlToday(),
     on = (y) => `${y}-${String(i + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`,
@@ -153,23 +156,57 @@ const czListHtml = () =>
 function czSheetHtml() {
   const z = S.cruise,
     from = [...new Set(S.trip)].filter((id) => C[id]),
-    week = czWeekOf(z.p);
+    weeks = czWeeksOf(z.city),
+    // A city with two ports, or one far from its own, is asked for by the port.
+    ports = (id) => czPorts().filter(([, p]) => p.c.includes(id)),
+    docks = from.flatMap((id) => {
+      const l = ports(id);
+      return l.length > 1
+        ? l.map(([p, x]) => [`${id}:${p}`, `${x.n} (${shortName(C[id])})`])
+        : [[id, shortName(C[id])]];
+    }),
+    dock = ports(z.city).length > 1 ? `${z.city}:${z.p}` : z.city,
+    option = ([v, n], on) =>
+      `<option value="${v}" ${v === on ? 'selected' : ''}>${esc(n)}</option>`;
   return `<div class="cz-sheet"><h2 tabindex="-1">${icon('ship')} Your cruise</h2>${
     z.ports.length
       ? ''
-      : `<p>Copy the day list from your booking. The rest fills itself in.</p><div class="field"><label for="cz-paste">Day list</label><textarea id="cz-paste" rows="4" placeholder="Sat 8 May  Barcelona  17:00&#10;Sun 9 May  Marseille  09:00  19:00&#10;Mon 10 May  At sea"></textarea></div><div class="actions"><button type="button" class="btn" data-action="cz-read">${icon('check')} Fill it in</button>${week ? `<button type="button" class="btn light" data-action="cz-week">${icon('ship')} Try a real week</button>` : ''}</div><p class="muted cz-said" role="status">${week ? `${esc(week.ship)}, 7 nights in ${esc(stDate(week.from, { month: 'long', year: 'numeric' }))}. Change anything.` : ''}</p>`
-  }<div class="field"><label for="cz-ship">Ship</label><input id="cz-ship" data-cz="ship" maxlength="40" autocomplete="off" value="${esc(z.ship)}"></div><div class="tk-two"><div class="field"><label for="cz-city">Sails from</label><select id="cz-city" data-cz="city">${from.map((id) => `<option value="${id}" ${id === z.city ? 'selected' : ''}>${esc(shortName(C[id]))}</option>`).join('')}</select></div><div class="field"><label for="cz-day">Day</label><input id="cz-day" type="date" data-cz="day" min="${tlToday()}" value="${esc(z.day)}"></div></div><div class="cz-hours">${czClock('board', '', 'Boarding', z.board)}${czClock('sail', '', 'Leaves', z.sail)}${czClock('off', '', 'Back in', z.off)}</div><h3>Each day</h3><div class="cz-list">${czListHtml()}</div><div class="field"><label for="cz-fare">Paid for everyone (${esc(budgetCurrency())})</label><input id="cz-fare" type="number" inputmode="numeric" min="0" data-cz="fare" value="${z.fare || ''}"><small>For your costs. Stays on this phone.</small></div><div class="actions"><button type="button" class="btn" data-action="close-modal">Done</button><button type="button" class="btn text" data-action="cz-off">No cruise</button></div></div>`;
+      : `<p>Copy the day list from your booking. The rest fills itself in.</p><div class="field"><label for="cz-paste">Day list</label><textarea id="cz-paste" rows="4" placeholder="Sat 8 May  Barcelona  17:00&#10;Sun 9 May  Marseille  09:00  19:00&#10;Mon 10 May  At sea"></textarea></div><div class="actions"><button type="button" class="btn" data-action="cz-read">${icon('check')} Fill it in</button>${weeks.map((w, i) => `<button type="button" class="btn light" data-action="cz-week" data-n="${i}">${icon('ship')} ${czEndOf(w) ? `Try one to ${esc(czPort(czEndOf(w)).n)}` : 'Try a real week'}</button>`).join('')}</div><p class="muted cz-said" role="status">${weeks.length ? `${esc(listNames(weeks.map((w) => w.ship)))}, 7 nights in ${esc(stDate(weeks[0].from, { month: 'long', year: 'numeric' }))}. Change anything.` : ''}</p>`
+  }<div class="field"><label for="cz-ship">Ship</label><input id="cz-ship" data-cz="ship" maxlength="40" autocomplete="off" value="${esc(z.ship)}"></div><div class="tk-two"><div class="field"><label for="cz-city">Sails from</label><select id="cz-city" data-cz="city">${docks.map((x) => option(x, dock)).join('')}</select></div><div class="field"><label for="cz-day">Day</label><input id="cz-day" type="date" data-cz="day" min="${tlToday()}" value="${esc(z.day)}"></div></div><div class="field"><label for="cz-end">Ends in</label><select id="cz-end" data-cz="end">${option(['', 'Back where it starts'], z.end || '')}${czPorts()
+    .filter(([id, p]) => id !== z.p && (p.c.length || id === z.end))
+    .map(([id, p]) => option([id, p.n], z.end))
+    .join(
+      '',
+    )}</select></div><div class="cz-hours">${czClock('board', '', 'Boarding', z.board)}${czClock('sail', '', 'Leaves', z.sail)}${czClock('off', '', 'Gets in', z.off)}</div><h3>Each day</h3><div class="cz-list">${czListHtml()}</div><div class="field"><label for="cz-fare">Paid for everyone (${esc(budgetCurrency())})</label><input id="cz-fare" type="number" inputmode="numeric" min="0" data-cz="fare" value="${z.fare || ''}"><small>For your costs. Stays on this phone.</small></div><div class="actions"><button type="button" class="btn" data-action="close-modal">Done</button><button type="button" class="btn text" data-action="cz-off">No cruise</button></div></div>`;
+}
+// Its last city, put right after the one it sails from: a day there, then home. Sailing back to where
+// the trip began, that is the last night of it.
+function czEndFit() {
+  const at = czEndAt(),
+    { city, end } = S.cruise,
+    c = czPort(end)?.c || [];
+  if (at < 0 || czTo() || c.includes(city)) return;
+  const id = S.trip.find((x) => c.includes(x)) || c[0];
+  if (id === S.trip[0]) return void (S.back = id);
+  if (!S.trip.includes(id)) S.days = { ...S.days, [id]: 1 };
+  const rest = S.trip.filter((x) => x !== id);
+  S.trip = [...rest.slice(0, at), id, ...rest.slice(at)];
 }
 // The trip made to hold the cruise: a night in port before it, and the day it comes home.
 function czFit() {
   const z = S.cruise,
     begun = S.startDate && tlToday() >= S.startDate;
   if (!z.ports.length || !S.trip.includes(z.city) || begun) return;
-  const need = z.ports.length + 2;
-  if (!z.day) {
-    S.days = { ...S.days, [z.city]: Math.max(tfDays(z.city), z.gap + need) };
-    return;
-  }
+  czEndFit();
+  // Ending in another city, the stay it sails from ends with it.
+  const need = czSpan(),
+    hold = () => {
+      S.days = {
+        ...S.days,
+        [z.city]: czTo() ? z.gap + need : Math.max(tfDays(z.city), z.gap + need),
+      };
+    };
+  if (!z.day) return hold();
   let gap = S.startDate ? czFrom() : -1;
   if (gap < 0 || gap + need > 60 || gap >= tfDays(z.city)) {
     gap = 1;
@@ -179,7 +216,7 @@ function czFit() {
     gap = Math.max(0, czFrom());
   }
   z.gap = gap;
-  S.days = { ...S.days, [z.city]: Math.max(tfDays(z.city), gap + need) };
+  hold();
 }
 // Days of the trip before the stay it sails from.
 const czBefore = () =>
@@ -193,7 +230,12 @@ function czKeep(patch) {
   const was = S.cruise;
   S.cruise = cleanCruise({ ...S.cruise, ...patch, on: true });
   // The first ports, or the first day: the trip makes room. After that it only says what is off.
-  if ((!was.ports.length && S.cruise.ports.length) || (!was.day && S.cruise.day)) czFit();
+  if (
+    (!was.ports.length && S.cruise.ports.length) ||
+    (!was.day && S.cruise.day) ||
+    (was.on && was.end !== S.cruise.end)
+  )
+    czFit();
   loadCities(tripCities()).then(() => {
     czRedraw();
     const list = $('.cz-list');
@@ -214,22 +256,44 @@ const czAgain = (focus = 'h2') => {
   at.outerHTML = czSheetHtml();
   $(`.cz-sheet ${focus}`)?.focus({ preventScroll: true });
 };
-// A real week from the port you leave from (data/ports.json).
-const czWeekOf = (p) => COSTS.cruise.weeks[COSTS.ports[p]?.w];
-function czWeek() {
-  const week = czWeekOf(S.cruise.p),
-    days = week.days.slice(0, -1),
+// Real weeks from the city you leave from (data/ports.json): there and back, or to another port.
+const czEndOf = (w) => (w.days.at(-1)[0] === w.days[0][0] ? '' : w.days.at(-1)[0]);
+const czWeeksOf = (city) => {
+  const p = S.cruise.p,
+    own = COSTS.cruise.weeks.filter((w) => COSTS.ports[w.days[0][0]].c[0] === city),
+    round = COSTS.cruise.weeks[0];
+  return own.length || !round.days.some((x) => x[0] === p) ? own : [round];
+};
+function czWeek(week) {
+  const end = czEndOf(week);
+  if (end) {
+    const [[p, , sail], ...mid] = week.days,
+      off = mid.pop()[1];
+    return {
+      ship: week.ship,
+      p,
+      end,
+      sail,
+      off,
+      ports: mid.map(czWeekDay),
+      day: S.cruise.day || week.from,
+    };
+  }
+  const days = week.days.slice(0, -1),
     i = days.findIndex(([p]) => p === S.cruise.p),
     loop = [...days.slice(i), ...days.slice(0, i)],
-    end = days[i];
+    home = days[i];
   return {
     ship: week.ship,
-    sail: end[2],
-    off: end[1] || week.days.at(-1)[1],
-    ports: loop.slice(1).map(([p, at, to]) => (at ? czNewPort(p, at, to) : { sea: true, p })),
+    end,
+    sail: home[2],
+    off: home[1] || week.days.at(-1)[1],
+    ports: loop.slice(1).map(czWeekDay),
     day: S.cruise.day || tpShift(week.from, i),
   };
 }
+
+const czWeekDay = ([p, at, to]) => (at ? czNewPort(p, at, to) : { sea: true, p });
 
 // ---------------------------------------------------------------- the ship has gone
 function czLateHtml() {
@@ -261,17 +325,16 @@ document.addEventListener('click', (e) => {
     if (!r)
       return void (say.textContent =
         'No days found there. Add them one by one below, or paste again.');
-    const { end, ...z } = r,
-      from = COSTS.ports[z.p]?.c.find((id) => S.trip.includes(id));
-    czKeep({ ...z, p: z.p || S.cruise.p, city: from || S.cruise.city });
+    const from = COSTS.ports[r.p]?.c.find((id) => S.trip.includes(id));
+    czKeep({ ...r, p: r.p || S.cruise.p, city: from || S.cruise.city });
     czAgain();
     toast(
-      end && end !== S.cruise.p
-        ? 'It ends in another port. Add that city after this one for the way home.'
+      czTo()
+        ? `${S.cruise.ports.length} days filled in, with a night in ${shortName(czTo())} after.`
         : `${S.cruise.ports.length} days filled in. Check the hours.`,
     );
   } else if (a === 'cz-week') {
-    czKeep(czWeek());
+    czKeep(czWeek(czWeeksOf(S.cruise.city)[n || 0]));
     czAgain();
   } else if (a === 'cz-add') {
     czKeep({ ports: [...S.cruise.ports, { sea: true }] });
@@ -314,8 +377,12 @@ document.addEventListener('change', (e) => {
   if (!k || !t.closest('.cz-sheet')) return;
   if (t.dataset.n === undefined || t.dataset.n === '') {
     const patch = { [k]: k === 'fare' ? Number(t.value) : t.value };
-    if (k === 'city') patch.p = czPortOf(t.value);
+    if (k === 'city') {
+      const [city, p] = t.value.split(':');
+      Object.assign(patch, { city, p: p || czPortOf(city) });
+    }
     czKeep(patch);
+    if (k === 'end' && czTo()) toast(`${shortName(czTo())} comes after it, for the way home.`);
     if (k === 'day' || k === 'city') $('.cz-list').innerHTML = czListHtml();
     return;
   }

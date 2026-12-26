@@ -190,6 +190,7 @@ const nightKey = (a, b) => `${a.id}>${b.id}`;
 // morning, one night in no hotel. Picked by the traveller where there is a choice (S.nights), or
 // the only way there is, where the cities' own words start with it ("Overnight ferries").
 function nightRide(a, b) {
+  if (czHop(a, b)) return null;
   const pick = nightOn(a, b) && !nightOff(a, b) && COSTS.nights[nightKey(a, b)];
   if (pick) return { line: pick.line, minutes: pick.min, pick };
   const l = legKnown(a, b);
@@ -254,6 +255,16 @@ const BUS_LANDS = new Set(
     .concat('Costa Rica'),
 );
 function leg(a, b) {
+  // The cruise is the way there (src/cruise.js).
+  if (czHop(a, b))
+    return {
+      mode: `Cruise to ${czPort(S.cruise.end).n}`,
+      minutes: null,
+      note: '',
+      known: true,
+      distance: hav(a, b),
+      ship: true,
+    };
   const known = legKnown(a, b),
     night = nightRide(a, b);
   const d = hav(a, b);
@@ -939,7 +950,14 @@ function buildDaysHtml() {
           ? `<details class="info-note unfit" data-keep="unfit-${c.id}"><summary>${sch.unplaced.length} more place${sch.unplaced.length > 1 ? 's' : ''} not on a day yet${icon('down')}</summary><p>${sch.unplaced.map((p) => esc(p.name)).join(', ')}.</p><p class="muted">Put them on a day with “Stops and times”, or add a day.</p></details>`
           : `<details class="info-note unfit" data-keep="unfit-${c.id}"><summary>${sch.unplaced.length} more place${sch.unplaced.length > 1 ? 's' : ''} if you stay longer${icon('down')}</summary><p>${sch.unplaced.map((p) => esc(p.name)).join(', ')}.</p><p class="muted">Add a day, or save only your favourites.</p></details>`,
       );
-    if (next) {
+    if (l?.ship) {
+      const day = czBin(czDay(czNights()));
+      put(
+        n,
+        `<article class="daycard transferday cz-end"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · ${esc(day.rite)}</h3><span>${esc(day.cz.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon('ship')} ${esc(day.sub)}</p>${start ? tkDayHtml(isoDay(n)) : ''}${czDayHtml(day)}</article>`,
+      );
+      n++;
+    } else if (next) {
       const now = n === today,
         pick = tvPickHtml(c, next, 'day'),
         more = `<p class="muted">${esc(tvFlyNote(c, next) || l.note)} ${l.night ? `The day is yours in ${esc(shortName(c))}, the night is the ride.` : 'A whole day is kept free for the move.'}</p>`,
@@ -983,6 +1001,7 @@ function cityArrivalDate(id) {
   return d;
 }
 function intercityLink(a, b, l) {
+  if (l.ship) return '';
   if (tvBy(a, b) === 'ferry' && tvUrl(a, b)) return external(tvUrl(a, b), 'Boat times ↗');
   if (/flight|fly|air/i.test(l.mode) || (!l.known && l.distance > 850))
     return external(

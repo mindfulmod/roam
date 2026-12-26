@@ -286,11 +286,15 @@ route (`ways.cruise`) without the fare, and never in a shared link.
 - **`min`** only if it holds at every dock of that port: Skagway and Ketchikan have a far one, so they say
   "not confirmed".
 - **Glacier days** (`views`) are days at sea with a name, kept as `{ sea: true, p }`.
-- **`weeks`** are real sailings from Barcelona, Vancouver, Seattle and Miami, offered as "Try a real week".
+- **`weeks`** are real sailings from Barcelona, Vancouver, Seattle, Miami and Whittier, offered as "Try a real
+  week", or "Try one to Seward".
 - **Papers**: Canadians need a passport for a cruise from the US; from Vancouver the US border is in the
   terminal. A country only called at by ship says "ask your cruise line" for its arrival form.
-- **Not done**: a cruise that ends in another port than it starts from, as many between Vancouver and Seward do.
-- **Look again every spring**: port shuttles, minutes, Greece's landing fee, nightly charges, piers on
+- **Ending in another port** (`end`): its city comes next in the trip, and the ship is the move between the
+  two (`czHop`): no train to book, no ride to price. The day off the ship is the travel day. `czFit` adds the
+  city with one day, or makes it the last night when the trip began there. `on` and `off` in a port's `go` are
+  the coach that day, its minutes and its price; the price is in the cruise's own costs.
+- **Look again every spring**: port shuttles, minutes, Greece's landing fee, nightly charges, coaches, piers on
   the lines' own islands, the example weeks.
 
 ## A ski week

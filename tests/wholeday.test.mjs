@@ -144,7 +144,8 @@ test('dinner with no address: found once, then a leave-by; after it, back to the
     });
   });
   await page.click('#nu [data-key="where"]');
-  assert.ok(await page.evaluate(() => document.activeElement.id === 'tk-where'));
+  // The form is in the last script: a tap this early opens it as soon as that is here.
+  await page.waitForFunction(() => document.activeElement.id === 'tk-where');
   await page.fill('#tk-where', 'sushi one');
   await page.press('#tk-where', 'Enter');
   await page.click('[data-action="tk-spot"]');
