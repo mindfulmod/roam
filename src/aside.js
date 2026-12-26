@@ -39,6 +39,8 @@ function asPut() {
   const p = S.hush.on ? qtPack() : planOf(S),
     over = p.trip.length && asEnd(p) && asEnd(p) < tlToday();
   Object.assign(S, planEmpty(S));
+  // Its page goes too: the next plan's cities may take a moment, and it must not stand in for them.
+  $('.trippage')?.remove();
   if (!p.trip.length || over) return false;
   // The same trip with friends is one plan, wherever it waited before.
   S.aside = [...S.aside.filter((x) => !p.with || x.with !== p.with), { id: asId(), ...p }].slice(

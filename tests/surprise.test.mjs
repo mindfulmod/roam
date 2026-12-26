@@ -180,6 +180,7 @@ test('a new plan started while it is open puts it away whole, and Undo brings it
   assert.deepEqual(had, [siena]);
   assert.ok(!(await page.evaluate((id) => S.saved.includes(id), siena)));
   assert.match(await page.innerText('.toast'), /Your other plan is put away/);
+  await page.waitForFunction(() => document.title.startsWith('Kyoto'));
   assert.deepEqual(await says(page, PLACE), []);
   await page.click('.toast button');
   assert.deepEqual(await page.evaluate(() => [S.trip, S.aside.length]), [PLAN.trip, 0]);
