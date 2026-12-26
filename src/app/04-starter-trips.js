@@ -6,7 +6,7 @@ const TEMPLATES = [
     cities: ['tokyo', 'kyoto', 'osaka'],
     days: [5, 4, 3],
     note: 'Tokyo → Kyoto → Osaka. Consider arriving in Tokyo and flying home from Kansai to reduce backtracking. Allow two travel days in addition to these city days.',
-    highlights: 'Asakusa mornings, Kyoto temple trails and Osaka food streets.',
+    highlights: 'Tokyo, Kyoto, Osaka',
     warning:
       'Book popular timed attractions early. Nara is a separate day trip; compare point-to-point rail fares before buying a pass.',
   },
@@ -17,7 +17,7 @@ const TEMPLATES = [
     cities: ['lima', 'arequipa', 'cusco'],
     days: [3, 3, 6],
     note: 'Lima → Arequipa → Cusco, then Sacred Valley and Machu Picchu from Cusco. International flights commonly connect through Lima; add travel days and a return buffer.',
-    highlights: 'Coastal food, white-stone Arequipa and the Sacred Valley.',
+    highlights: 'Lima, Arequipa, Cusco',
     warning:
       'Keep arrival in Cusco gentle and allow adjustment to altitude. Secure the precise Machu Picchu circuit and timed ticket before train or tour commitments. Machu Picchu needs 1–2 days.',
   },
@@ -28,7 +28,7 @@ const TEMPLATES = [
     cities: ['las-vegas', 'springdale', 'moab', 'flagstaff'],
     days: [2, 4, 4, 3],
     note: 'Las Vegas → Springdale/Zion → Moab → Flagstaff/Grand Canyon. This is an open route; add the return to Las Vegas if your rental requires it.',
-    highlights: 'Zion walls, red-rock arches and Grand Canyon horizons.',
+    highlights: 'Zion, Moab, Grand Canyon',
     warning:
       'Long driving days need buffers. Check road conditions, heat, trail permits and the current U.S. nonresident park fee/pass rules before buying.',
   },
@@ -39,7 +39,7 @@ const TEMPLATES = [
     cities: ['venice', 'florence', 'rome', 'naples'],
     days: [3, 3, 4, 3],
     note: 'A north-to-south sequence with Venice, Florence, Rome and Naples. Open-jaw flights can avoid a return journey.',
-    highlights: 'Canals, Renaissance art, Roman history and Neapolitan food.',
+    highlights: 'Venice, Florence, Rome, Naples',
     warning:
       'Book major museums and ruins in advance. Add intercity travel time; do not schedule a timed attraction immediately after a train arrival.',
   },
@@ -50,7 +50,7 @@ const TEMPLATES = [
     cities: ['athens', 'santorini', 'chania'],
     days: [3, 3, 5],
     note: 'Athens → Santorini → Crete/Chania. Ferries to Crete may arrive at Heraklion; Chania is then a separate transfer.',
-    highlights: 'Classical sites, caldera paths and Cretan food.',
+    highlights: 'Athens, Santorini, Crete',
     warning:
       'Ferry routes are seasonal and weather-sensitive. Confirm your exact ports and sailing dates; avoid a tight island-to-international-flight connection.',
   },
@@ -61,7 +61,7 @@ const TEMPLATES = [
     cities: ['bangkok', 'chiang-mai', 'siem-reap', 'hanoi'],
     days: [3, 3, 3, 3],
     note: 'Bangkok and Chiang Mai pair naturally. Continue to Siem Reap and Hanoi after checking whether flights require connections.',
-    highlights: 'Temples, northern Thai food, Angkor and Old Quarter lanes.',
+    highlights: 'Bangkok, Chiang Mai, Angkor, Hanoi',
     warning:
       'This is a multi-country route. Check entry requirements for your passport, flight connections and seasonal smoke/rain before booking.',
   },
@@ -72,7 +72,7 @@ const TEMPLATES = [
     cities: ['cairo', 'luxor'],
     days: [4, 4],
     note: 'Cairo → Luxor. Add an optional Nile cruise or Aswan extension beyond this guide.',
-    highlights: 'Pyramids, museum collections and the Valley of the Kings.',
+    highlights: 'Cairo, Luxor',
     warning:
       'Check exactly which tombs and museum sections a ticket includes; special entries can cost extra.',
   },
@@ -83,7 +83,7 @@ const TEMPLATES = [
     cities: ['nairobi', 'arusha'],
     days: [4, 5],
     note: 'Start in Nairobi, then cross into Tanzania for Arusha and an individually quoted safari. Reserve separate multi-day safari blocks.',
-    highlights: 'Wildlife close to Nairobi and the northern Tanzania circuit.',
+    highlights: 'Nairobi, northern Tanzania',
     warning:
       'Safari quotes must spell out park/concession fees, vehicle, guide, lodging and transfers. Budget substantially beyond ordinary city spending.',
   },
@@ -94,7 +94,7 @@ const TEMPLATES = [
     cities: ['marrakech', 'fez'],
     days: [4, 4],
     note: 'Marrakech → Fez; the transfer is long. Consider a stop in Rabat or a deliberately booked desert circuit beyond the covered destinations.',
-    highlights: 'Craft traditions, courtyard architecture and market food.',
+    highlights: 'Marrakech, Fez',
     warning:
       'A Sahara trip is not a quick detour from either city. Agree prices for guides and purchases before committing.',
   },
@@ -105,7 +105,7 @@ const TEMPLATES = [
     cities: ['jackson'],
     days: [7],
     note: 'Base the Grand Teton section near Jackson, then move accommodation closer to the Yellowstone areas you plan to visit.',
-    highlights: 'Teton views, geyser basins and wildlife at a distance.',
+    highlights: 'Grand Teton, Yellowstone',
     warning:
       'Jackson is not a practical daily base for every part of Yellowstone. Seasonal road openings, wildfire conditions and lodging availability shape the route.',
   },

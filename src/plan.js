@@ -748,7 +748,7 @@ function plRouteHtml(plan, trip) {
       : '';
   // On your own trip the cover and the Route tab already show the cities: one line leads there.
   if (here && cities.length)
-    return `<button type="button" class="ge-row pl-routebox" data-action="trip-tab" data-id="plan">${icon('route')}<span><b>Change the route</b><small>${cities.map((c) => `${esc(C[c.city].name)} ${c.days} day${c.days > 1 ? 's' : ''}`).join(' · ')}</small><small>${by}</small></span>${icon('arrow')}</button>`;
+    return `<button type="button" class="ge-row pl-routebox" data-action="trip-tab" data-id="plan">${icon('route')}<span><b>Change the route</b><small>${cities.map((c) => `${esc(C[c.city].name)} ${c.days} day${c.days > 1 ? 's' : ''}`).join(' · ')}</small>${r.by === plMe() ? '' : `<small>${by}</small>`}</span>${icon('arrow')}</button>`;
   const line = cities.length
     ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta pl-routemeta">${r.starts ? `<span>${icon('calendar')} ${esc(stDate(r.starts, { day: 'numeric', month: 'short' }))}</span>` : ''}<span>${icon('clock')} ${plRouteDays({ ...r, cities })} days</span><small>${by}</small></p>`
     : `<p class="pl-meta">No route yet.</p>`;

@@ -60,7 +60,7 @@ test('a line of plain words is read as cities and a time', async () => {
   assert.deepEqual(read, [
     ['rome,florence', 'Summer 2019', ''],
     ['new-york', 'December 2015', ''],
-    ['paris', '12 May to 19 May 2016', ''],
+    ['paris', '12 to 19 May 2016', ''],
     ['reykjavik', '28 Dec 2019 to 4 Jan 2020', ''],
     ['banff', 'Winter 2019', ''],
     ['split,dubrovnik', 'Summer 2026', ''],

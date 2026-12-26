@@ -326,7 +326,7 @@ test('with friends: a move reaches everyone, and one of you changes a booking fo
   await month(a);
   await sync(a);
   await sync(n);
-  assert.match(await text(a, '.tc-copy .eyebrow'), /10 Aug/, 'the cover says the new days at once');
+  assert.match(await text(a, '.tc-copy .eyebrow'), /10 to \d+ Aug/, 'the cover says the new days at once');
   assert.deepEqual(await loose(a), ['Hotel Gracery 2027-07-10 > 2027-08-10']);
   assert.deepEqual(await loose(n), [
     'Hotel Gracery 2027-07-10 > 2027-08-10',

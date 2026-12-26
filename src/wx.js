@@ -269,12 +269,15 @@ function wxReadyRow() {
         : what.cold.length
           ? 'snow'
           : 'umbrella';
+  // The same words for every stop are said once, above their months.
+  const says = stops.map((s) => wxSay(s.c, s.months)),
+    one = stops.length > 1 && new Set(says).size === 1 && says[0];
   return {
     id: 'weather',
     ico,
     title: wxTitle(what),
     short,
-    more: `${stops.map((s) => `<div class="wx-city mini"><b>${esc(s.c.name)}<small>${esc(wxSay(s.c, s.months))}</small></b>${wxStrip(s.c, s.months, true)}</div>`).join('')}<button class="btn light small" data-action="wx-open" data-id="trip">${icon(ico)} What to do on the day</button>`,
+    more: `${one ? `<p class="rm-tip">${icon(ico)}<span>${esc(one)}, in every city</span></p>` : ''}${stops.map((s, i) => `<div class="wx-city mini"><b>${esc(s.c.name)}${one ? '' : `<small>${esc(says[i])}</small>`}</b>${wxStrip(s.c, s.months, true)}</div>`).join('')}<button class="btn light small" data-action="wx-open" data-id="trip">${icon(ico)} What to do on the day</button>`,
   };
 }
 
