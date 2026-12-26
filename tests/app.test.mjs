@@ -1036,7 +1036,9 @@ test('a search result tapped just as the other places arrive still opens', async
   // A first visit again, now with the places on their way for as long as the test likes.
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: 'commit' });
-  await page.waitForSelector('.cityherotext .local-name');
+  // Kyoto as the app draws it: the page's first look has the same words before the app is there,
+  // and leaving that early means Kyoto was never fetched.
+  await page.waitForSelector('#app > :not(.first-look) .cityherotext .local-name');
   await go(page, '#/');
   await page.fill('#browse-search', '伏見稲荷');
   const hit = await page.locator('#search-suggest button').first().elementHandle();
