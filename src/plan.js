@@ -293,6 +293,11 @@ function plCruise(z) {
   delete cruise.fare;
   return cruise;
 }
+// The camper van (src/van.js): which nights are in a bed.
+const plVan = (v) => {
+  const { bed, last } = cleanVan({ ...v, on: true });
+  return { bed, last };
+};
 function plWaysClean(w) {
   if (!w || typeof w !== 'object') return null;
   const list = (v, re) =>
@@ -307,6 +312,7 @@ function plWaysClean(w) {
     ...(w.ski && typeof w.ski === 'object' && { ski: plSki(w.ski) }),
     ...(w.wed && typeof w.wed === 'object' && { wed: plWed(w.wed) }),
     ...(w.cruise && typeof w.cruise === 'object' && { cruise: plCruise(w.cruise) }),
+    ...(w.van && typeof w.van === 'object' && { van: plVan(w.van) }),
     // Waiting, or called off (src/changed.js).
     ...(/^(hold|off):(\d{4}-\d\d-\d\d)?$/.test(w.hold || '') && { hold: w.hold }),
   };
@@ -325,6 +331,7 @@ const plWaysOfPhone = () =>
     },
     wed: S.wed.on && S.wed,
     cruise: S.cruise.on && S.cruise,
+    van: S.van.on && S.van,
     hold: S.hold,
   });
 // Theirs onto this phone, once S.trip is theirs. What is kept for other cities stays.
@@ -338,6 +345,7 @@ function plWaysTake(w) {
   S.ski = cleanSki({ ...w.ski, on: Boolean(w.ski) });
   S.wed = cleanWed({ ...w.wed, on: Boolean(w.wed) });
   S.cruise = cleanCruise({ ...w.cruise, fare: S.cruise.fare, on: Boolean(w.cruise) });
+  S.van = cleanVan({ ...w.van, on: Boolean(w.van) });
   S.hold = S.startDate ? '' : w.hold || '';
 }
 const plStartOf = (r) => r.starts || (r.ways?.hold ? '' : S.startDate);

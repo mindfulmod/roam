@@ -85,10 +85,12 @@ function btTopHtml(a, b, date, at) {
 // ------------------------------------------------------------------------ if it stays in port
 // The rights are the EU's for sea passengers (Regulation 1177/2010, Your Europe, read Dec 2026).
 const BT_RIGHTS = 'https://europa.eu/youreurope/citizens/travel/passenger-rights/ship/index_en.htm';
-const btStuck = () =>
-  `<ol class="help-steps bt-steps"><li>Wait for a text from the boat company, or ask who sold the ticket. Stay in town until they say it sails.</li><li>You choose: the next boat at no extra cost, or your money back.</li><li>In a storm they need not pay a hotel. Ask your stay for one more night, and keep receipts.</li><li>Flying home soon? Look for a flight off the island now, before the others do.</li></ol><p class="lv-links">${external(BT_RIGHTS, 'Your rights at sea ↗')}</p>`;
+const btStuck = (a) =>
+  a.country === 'New Zealand'
+    ? '<ol class="help-steps bt-steps"><li>Wait for a text from the ferry company. Stay near the port.</li><li>Ask for the next boat with room for the car or van, or your money back.</li><li>Book a campsite or a room for tonight before the others do.</li><li>Tell the rental firm if you will be a day late.</li></ol>'
+    : `<ol class="help-steps bt-steps"><li>Wait for a text from the boat company, or ask who sold the ticket. Stay in town until they say it sails.</li><li>You choose: the next boat at no extra cost, or your money back.</li><li>In a storm they need not pay a hotel. Ask your stay for one more night, and keep receipts.</li><li>Flying home soon? Look for a flight off the island now, before the others do.</li></ol><p class="lv-links">${external(BT_RIGHTS, 'Your rights at sea ↗')}</p>`;
 const btStuckFold = (a) =>
-  `<details class="soft-fold bt-stuck" data-keep="bt-stuck-${a.id}"><summary>If the boat stays in port</summary>${btStuck()}</details>`;
+  `<details class="soft-fold bt-stuck" data-keep="bt-stuck-${a.id}"><summary>If the boat stays in port</summary>${btStuck(a)}</details>`;
 
 // ----------------------------------------------------------------------------------- the wind
 // A flag that stands out straighter the harder it blows.
@@ -119,7 +121,7 @@ function btWindHtml(a, b, date) {
     when = date === today ? 'today' : 'tomorrow',
     tag = `class="bt-wind" data-pair="${key}" data-a="${a.id}" data-b="${b.id}" data-date="${date}"`;
   if (f < 7) return `<div ${tag} hidden></div>`;
-  return `<div ${tag}><details data-keep="bt-wind"><summary>${btFlag(f)}<span><b>${f > 7 ? `Gale ${when}: your boat may not sail` : `Strong wind ${when}: fast boats may not sail`}</b><small>Force ${f} forecast. Ask the boat company</small></span>${icon('down')}</summary>${btStuck()}</details></div>`;
+  return `<div ${tag}><details data-keep="bt-wind"><summary>${btFlag(f)}<span><b>${f > 7 ? `Gale ${when}: your boat may not sail` : `Strong wind ${when}: ${btLeg(a, b).cars ? 'boats' : 'fast boats'} may not sail`}</b><small>Force ${f} forecast. Ask the boat company</small></span>${icon('down')}</summary>${btStuck(a)}</details></div>`;
 }
 async function btAsk(a, b, today) {
   const key = btPair(a, b);

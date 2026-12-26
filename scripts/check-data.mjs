@@ -1641,6 +1641,32 @@ for (const id of meta.cityOrder) {
     one(id, x);
   }
 }
+// Camper vans in New Zealand (data/van.json, src/van.js): roads between known points, each with its
+// source; for every city what is known about a night there, and the page it is from.
+{
+  const v = await readJson('data/van.json'),
+    range = (x) => Array.isArray(x) && x.length === 2 && x[0] >= 0 && x[0] <= x[1],
+    points = [...Object.keys(v.stops), 'picton'];
+  if (!/^[A-Z][a-z]{2} \d{4}$/.test(v.checked || '')) err('van: checked "Dec 2026"');
+  if (v.months.length !== 12 || !v.months.every((m) => range(v.day[m])))
+    err('van: twelve months, each with a day price');
+  for (const [k, x] of Object.entries({ ...v.oneWay, site: v.site, ferry: v.ferry }))
+    if (!range(x)) err(`van ${k}: [low, high]`);
+  for (const r of v.roads)
+    if (
+      ![r[0], r[1]].every((id) => points.includes(id)) ||
+      !(r[3] > 0) ||
+      !v.sources[r[4]] ||
+      !r[5].every(([name, note]) => name && note && note.length <= 48)
+    )
+      err(`van road ${r[0]} to ${r[1]}: known points, minutes, source, stops [name, short note]`);
+  for (const id of v.depots) if (!v.stops[id]) err(`van depot ${id}: no stop`);
+  for (const [id, x] of Object.entries(v.stops)) {
+    if (!meta.cityOrder.includes(id)) err(`van stop ${id}: no city of ours`);
+    if (!x.say || x.say.length > 130 || !(x.short || x.unsure) || !/^https:\/\//.test(x.url || ''))
+      err(`van stop ${id}: say, short or unsure, and the council's page`);
+  }
+}
 // Winter roads (data/winter-roads.json, src/winroads.js): every city in a region, every rule with
 // the official page it came from.
 {
@@ -1904,6 +1930,9 @@ for (const id of meta.cityOrder) {
       'rough',
       'sail',
       'season',
+      // A car ferry; and one only taken in a camper van (src/van.js).
+      'cars',
+      'van',
     ],
     day = (x) => /^\d{4}-\d\d-\d\d$/.test(x || ''),
     pair = (x) =>
@@ -1935,7 +1964,9 @@ for (const id of meta.cityOrder) {
     for (const [what, x] of Object.entries({ gate: l.gate, ride: l.ride }))
       if (
         x != null &&
-        !(typeof x === 'object' ? ids.map((id) => x[id]) : [x]).every((n) => n >= 10 && n <= 120)
+        !(typeof x === 'object' ? ids.map((id) => x[id]) : [x]).every(
+          (n) => n >= 10 && n <= (l.cars ? 300 : 120),
+        )
       )
         err(`moves ${key}: ${what} minutes, 10 to 120, for both ends`);
     if (l.kg != null && !(l.kg >= 10 && l.kg <= 30 && l.rule)) err(`moves ${key}: kg with a rule`);

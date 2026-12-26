@@ -9,7 +9,7 @@
 //
 // has: three [icon, words]; only what the app really does, four words at most
 // go: where to start. 'barcelona 8' = that city for 8 days; 'vienna 3 venice 3' = both; '#/...' = a
-//   page of its own; '@place' = a place's sheet
+//   page of its own; '@place' = a place's sheet; 'van south' = a camper van plan (VN_TRIPS, src/van.js)
 // with: what lmGo (src/soon.js) also needs to make it this kind, a query string or what returns one
 // sub: words under each city in place of its days
 // pic: the feel whose own photo of the city is shown (Whistler in snow, not in July)
@@ -185,6 +185,16 @@ const KINDS = {
     ],
     more: ['road trip'],
   },
+  van: {
+    label: 'Camper van',
+    has: [
+      ['moon', 'Where to sleep'],
+      ['ship', 'The ferry'],
+      ['key', 'Picking it up'],
+    ],
+    go: ['van both', 'van south', 'van north'],
+    add: [() => !S.van.on && S.trip.some(vnKnows), 'vn-open'],
+  },
   islands: {
     label: 'Island hopping',
     has: [
@@ -293,7 +303,7 @@ const KINDS = {
 const KIND_ROWS = [
   ['What for?', 'wedding honeymoon surprise work weekend soon'],
   ['Who’s coming?', 'kids baby parents solo group chair'],
-  ['On the move', 'cruise sleeper road islands months'],
+  ['On the move', 'cruise sleeper road islands months van'],
   ['Out there', 'ski safari lights huts parks faith'],
 ];
 // The feels (src/ideas.js) that have a kind of trip to them: a door on the feel's own page.
@@ -340,6 +350,16 @@ function knStart(k, go) {
         href: go,
       }
     );
+  }
+  if (go.startsWith('van ')) {
+    const at = go.slice(4),
+      p = vnPlan(at, 0);
+    return {
+      pic: p.ids[p.ids.length >> 1],
+      title: { both: 'New Zealand', south: 'South Island', north: 'North Island' }[at],
+      sub: cnDaysWord(p.total),
+      plan: vnRow(p, {}).id,
+    };
   }
   const [a, d, b, bd] = go.split(' '),
     q = new URLSearchParams({ c: a, d, ...(b && { t: b, td: bd }) });

@@ -452,7 +452,11 @@ function nuPick(dates, now = new Date()) {
   if (!done.includes(ask) && (!d.day?.rite || d.day.cz)) {
     if (car && !ride && mins < Math.max(14 * 60, tvKit(d.city).out * 60 + nuRideMins(d))) {
       const shift = tvShift(d.city, d.to, today),
-        set = scenic ? roLeave(scenic) : tvKit(d.city).out * 60;
+        set = scenic
+          ? roLeave(scenic)
+          : vnBoth(d.city, d.to)
+            ? vnLeave(d.city, d.to, today)
+            : tvKit(d.city).out * 60;
       return {
         id: drive,
         title: `Drive to ${d.to.name}`,

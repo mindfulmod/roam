@@ -37,7 +37,7 @@ const MV_BY = {
 
 // Your own wheels here: a town where a car is the way, or a stop on a road trip.
 function mvWheels(c) {
-  if (dvCar(c) === 2 || wnRents(c)) return true;
+  if (dvCar(c) === 2 || wnRents(c) || vnIn(c.id)) return true;
   const i = S.trip.indexOf(c.id),
     prev = C[S.trip[i - 1]],
     next = C[S.trip[i + 1]];
