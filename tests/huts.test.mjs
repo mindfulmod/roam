@@ -4,7 +4,7 @@
 // Run `npm run build` first; `npm test` does both.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp, drawn } from './helpers.mjs';
+import { chromium, serveDist, openApp } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -38,14 +38,13 @@ async function phone(
   iso,
   { state = PLAN, walk = WALK, tz = 'Europe/Paris', id = 'tmb' } = {},
 ) {
-  const page = await openApp(browser, origin, { state, hash, tz });
-  await page.clock.install({ time: new Date(iso) });
-  await page.evaluate(
-    ([j, k]) => j && localStorage.setItem('tr-' + k, JSON.stringify(j)),
-    [walk, id],
-  );
-  await page.reload();
-  await drawn(page);
+  const page = await openApp(browser, origin, {
+    state,
+    hash,
+    tz,
+    now: iso,
+    keep: walk ? { ['tr-' + id]: walk } : undefined,
+  });
   await page.waitForFunction(() => typeof moreDone !== 'undefined' && moreDone);
   return page;
 }

@@ -3,7 +3,7 @@
 // once lost or mixed something up. Run `npm run build` first; `npm test` does both.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp, drawn } from './helpers.mjs';
+import { chromium, serveDist, openApp } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -36,11 +36,14 @@ const budget = { origin: 'toronto', currency: 'CAD' },
     },
   };
 async function phone(state, { walk, hash = '#/trip', ...o } = {}) {
-  const page = await openApp(browser, origin, { state, hash, tz: 'America/Toronto', ...o });
-  await page.clock.install({ time: new Date('2026-12-26T15:00:00Z') });
-  await page.evaluate((w) => w && localStorage.setItem('tr-tmb', JSON.stringify(w)), walk);
-  await page.reload();
-  await drawn(page);
+  const page = await openApp(browser, origin, {
+    state,
+    hash,
+    tz: 'America/Toronto',
+    now: '2026-12-26T15:00:00Z',
+    keep: walk ? { 'tr-tmb': walk } : undefined,
+    ...o,
+  });
   await page.waitForFunction(() => typeof moreDone !== 'undefined' && moreDone);
   return page;
 }
