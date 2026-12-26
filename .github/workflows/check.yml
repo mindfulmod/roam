@@ -13,6 +13,12 @@ concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 
+# Fetching the code takes 10 seconds, but now and then it hangs until the job runs out of time.
+# With these, git gives up on a download that stands still for 30 seconds, and checkout tries again.
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 30
+
 jobs:
   # About 700 tests, shared out over four machines (scripts/test.mjs says which runs what).
   share:
@@ -60,7 +66,8 @@ jobs:
           - iphone keepsake postcard keep calalert bigview hear
           - homescreen offline snap booking pick
           - tickets wrapup mapsearch reach whereto fits film
-          - tablet
+          - tablet mixedtrips changing
+          - skitrip wedding themepark huts
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -369,28 +369,47 @@ const jnBack = () =>
   `<div class="backline">${backLinkTo(routeTrail.findLast((p) => !p.startsWith('journey/')))}</div>`;
 
 const jnReplaceHtml = (action, name) =>
-  `<div class="modalcontent"><h2 id="modal-heading">Take the place of ${esc(listNames(S.trip.map((x) => C[x].name)))}?</h2><p>One plan is kept at a time. You can undo it right after.</p><div class="actions"><button class="btn" data-action="${action}">Yes, plan ${esc(name)}</button><button class="btn light" data-action="close-modal">Keep it</button></div></div>`;
+  `<div class="modalcontent"><h2 id="modal-heading">Start a new plan?</h2><p>${esc(asWaits())}</p><div class="actions"><button class="btn" data-action="${action}">Yes, plan ${esc(name)}</button><button class="btn light" data-action="close-modal">Not now</button></div></div>`;
+// The open plan steps aside whole, with its own wedding, ski days and ticks (src/aside.js). What the
+// message says about it.
+function jnMakeRoom() {
+  const waits = asWaits();
+  return asPut() ? ' ' + waits : '';
+}
+// The open plan is for this journey, or not any more (wkOn in src/journey.js).
+function wkSet(id, on) {
+  const was = ['journey', 'buddha', ...cmnIds()].filter((k) => {
+    try {
+      return JSON.parse(lvGet('tr-' + k)).on;
+    } catch {
+      return false;
+    }
+  });
+  for (const p of [S, ...S.aside]) p.walks ??= was;
+  S.walks = [...S.walks.filter((x) => x !== id), ...(on ? [id] : [])];
+}
 function jnPlan(id) {
   const st = jnState(id),
     t = jnTrip(st);
   if (!t) return;
-  const was = { trip: S.trip, days: { ...S.days }, startDate: S.startDate, with: S.with },
-    on = jnAll().on;
+  const was = asSnap(),
+    { on } = jnAll(),
+    waits = jnOn() === id ? '' : jnMakeRoom();
   Object.assign(S, {
     trip: t.trip,
     days: { ...S.days, ...t.days },
     startDate: t.startDate,
     with: '',
   });
+  wkSet('journey', true);
   persist();
   jnSave(id, { at: st.at, ...(id === 'hajj' ? { year: st.year } : {}) }, { on: id });
   closeModal();
   jnRedraw();
-  toast(`${jnData()[id].name} is your trip now.`, {
+  toast(`${jnData()[id].name} is your trip now.${waits}`, {
     label: 'Undo',
     run() {
-      Object.assign(S, was);
-      persist();
+      asBack(was);
       jnSave(id, {}, { on });
       jnRedraw();
     },
@@ -417,7 +436,7 @@ document.addEventListener('click', (e) => {
   }
   if (action === 'jn-plan') {
     // One plan lives on the phone at a time: say whose place it takes.
-    if (!S.trip.length || jnAll().on === page) return jnPlan(page);
+    if (!S.trip.length || jnOn() === page) return jnPlan(page);
     return showModal(jnReplaceHtml('jn-plan-yes', jnData()[page].name), 'Your trip');
   }
   if (action === 'jn-plan-yes') return jnPlan(page);

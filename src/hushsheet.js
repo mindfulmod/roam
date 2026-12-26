@@ -399,9 +399,7 @@ document.addEventListener('submit', (e) => {
 function qtTake(p) {
   const open = S.trip.length ? new Set(S.aside.map((x) => x.id)) : null;
   if (!asTake(p.id)) return;
-  const kept = S.hush.kept || {};
-  S.saved = [...new Set([...S.saved, ...(kept.saved || [])])];
-  S.shops = [...new Set([...S.shops, ...(kept.shops || [])])];
+  qtUnpack(S.hush.kept);
   S.hush = {
     ...S.hush,
     kept: { saved: [], shops: [] },

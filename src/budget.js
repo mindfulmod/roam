@@ -357,8 +357,8 @@ function swCost(c, days, people) {
     // A stop's days can count the one you arrive on, which is no ski day.
     n = k ? swNums(c, Math.min(days, S.days[c.id] || c.days)).length : 0;
   if (!n) return [0, 0];
-  const first = Math.min(S.ski.first, people),
-    on = Math.max(0, people - S.ski.none);
+  const { first, none } = swWho(people),
+    on = people - none;
   return [0, 1].map((i) =>
     toUSD(
       ((k.pass?.[i] || 0) + (k.rent?.[i] || 0)) * on * n +
@@ -383,13 +383,12 @@ const fwCostWords = (c, people) =>
 function swCostWords(c, days, people) {
   const k = swOf(c),
     n = swNums(c, Math.min(days, S.days[c.id] || c.days)).length,
-    on = Math.max(0, people - S.ski.none);
+    { first, none } = swWho(people),
+    on = people - none;
   return `${n} day${n === 1 ? '' : 's'} for ${on} · ${listNames(
-    [
-      k.pass && 'passes',
-      k.rent && 'skis',
-      k.lesson && S.ski.first > 0 && `lessons for ${S.ski.first}`,
-    ].filter(Boolean),
+    [k.pass && 'passes', k.rent && 'skis', k.lesson && first > 0 && `lessons for ${first}`].filter(
+      Boolean,
+    ),
   )}`;
 }
 // What a day costs one person that month, in the city's own money.

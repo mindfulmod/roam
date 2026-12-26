@@ -434,6 +434,7 @@ function plTakeRoute(trip) {
   const r = plView(trip)?.route,
     was = asSnap(),
     had = S.with !== trip && S.trip.length > 0,
+    goes = asWaits(),
     waits = S.aside.find((x) => x.with === trip);
   // This phone's own plan steps aside; this trip's, if it waited, comes back with its stays and ticks.
   if (waits) asTake(waits.id);
@@ -454,7 +455,7 @@ function plTakeRoute(trip) {
   persist();
   location.hash = '#/trip';
   if (had)
-    toast(`The plan on this phone is now this trip’s. ${clNames(was.trip)} waits in Your trips.`, {
+    toast(`The plan on this phone is now this trip’s. ${goes}`, {
       label: 'Undo',
       run: () => asUndo(was),
     });

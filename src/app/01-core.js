@@ -307,6 +307,11 @@ const TAP_OPENS = [
   'qt-open', // a surprise
   'qt-find',
   'chg-open', // change the trip
+  'chg-did', // a booking on an old day, settled
+  'chg-drop',
+  'chg-keep',
+  'chg-read',
+  'chg-delete',
   'cg-open', // the days you are there
   'sl-open', // sleep well
   'uv-open', // sun, air, pollen, northern lights
@@ -773,6 +778,8 @@ const defaultState = () => ({
   // On hold or called off, and bookings still on old days (src/changed.js).
   hold: '',
   loose: {},
+  // Which long walks and pilgrimages this plan is for (wkOn in src/journey.js).
+  walks: [],
   // Moves made by night instead of by day (nightRide in 06-trip.js): 'bangkok>chiang-mai'.
   nights: [],
   // The city the trip ends in again, for the flight home (tripBack): the first one's id, or ''.
@@ -819,6 +826,7 @@ const PLAN_FIELDS = {
     checklist: [],
     stays: {},
     nights: [],
+    walks: [],
     back: '',
     wheels: [],
     agreed: {},
@@ -916,6 +924,12 @@ function cleanState(s) {
   d.wed = cleanWed(s.wed);
   // Checked in full by src/cruise.js, as soon as it is here.
   d.cruise = cleanCruise(s.cruise) || (s.cruise?.on === true ? s.cruise : { on: false });
+  // null on a plan from before this was kept: the walk's own notes say then.
+  d.walks = Array.isArray(s.walks)
+    ? s.walks.filter((x) => /^[a-z]{2,12}$/.test(x)).slice(0, 12)
+    : d.trip.length
+      ? null
+      : [];
   d.hush = cleanHush(s.hush);
   d.back = d.trip.includes(s.back) ? s.back : '';
   d.firm = d.trip.includes(s.firm) ? s.firm : '';
@@ -962,6 +976,7 @@ function planEmpty(s) {
     with: '',
     checklist: [],
     nights: [],
+    walks: [],
     back: '',
     firm: '',
     hold: '',
@@ -1167,9 +1182,11 @@ function intlFmt(kind, locale, opts) {
   if (!f) INTL_FMTS.set(k, (f = new Intl[kind](locale, opts)));
   return f;
 }
+// Safari writes "Sat, 10 Jul" where others write "Sat 10 Jul": one way everywhere.
+const dayPlain = (t) => t.replace(/^([A-Z][a-z]+),/, '$1');
 // A date in British order ("12 Jun 2027") as toLocaleDateString('en-GB') gives it, on a kept formatter.
 function dateGB(d, opts) {
-  return isNaN(d) ? 'Invalid Date' : intlFmt('DateTimeFormat', 'en-GB', opts).format(d);
+  return isNaN(d) ? 'Invalid Date' : dayPlain(intlFmt('DateTimeFormat', 'en-GB', opts).format(d));
 }
 function num(n) {
   return NUM_FMT.format(Number(n));
