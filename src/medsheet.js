@@ -58,7 +58,7 @@ function mdSheet() {
       ]),
     ).values(),
   ].map((s) => external(s.url, esc(s.title) + ' ↗'));
-  return `<div class="fl-sheet md-sheet"><h2>Medicines</h2><p class="fl-calm">${icon('friends')}Most medicines travel fine. A few need a paper first.</p><h3 class="dl-h">${icon('pill')}What do you bring?</h3>${tiles}<p class="md-fine">Kept on this phone only.</p>${results}<h3 class="dl-h">${icon('bag')}Pack them like this</h3>${carry}${mdTimesHtml()}<p class="pk-foot">${[`Rules change: check before you go · checked ${esc(dateGB(new Date(MEDS.checked + 'T12:00:00Z'), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }))}. Not medical advice`, ...srcs].join(' · ')}</p></div>`;
+  return `<div class="fl-sheet md-sheet"><h2>Medicines</h2><p class="fl-calm">${icon('friends')}Most medicines travel fine. A few need a paper first.</p><h3 class="dl-h">${icon('pill')}What do you bring?</h3>${tiles}<p class="md-fine">Kept on this phone only.</p>${results}<h3 class="dl-h">${icon('bag')}Pack them like this</h3>${carry}${mdTimesHtml()}<p class="pk-foot">${`Rules change: check before you go · checked ${esc(dateGB(new Date(MEDS.checked + 'T12:00:00Z'), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }))}. Not medical advice`}</p><details class="soft-fold"><summary>Sources</summary><p class="pk-foot">${srcs.join(' · ')}</p></details></div>`;
 }
 function mdOpen() {
   showModal(mdSheet(), 'Medicines');

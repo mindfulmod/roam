@@ -98,16 +98,18 @@ const cnHairTag = (pw) =>
   pw.gap
     ? `<li class="warn">${icon('info')}<span>${pw.low ? 'Hair tools from home run weak' : 'Hair tools: only if they say 100–240 V'}</span></li>`
     : '';
+const cnAdapterTag = (pw) =>
+  `<li class="${pw.adapter ? 'warn' : 'ok'}">${icon(pw.adapter ? 'plug' : 'check')}<span>${pw.adapter ? `Adapter: type ${esc(cnBuyType(pw))}` : 'No adapter needed'}</span></li>`;
 // Two small tags under the sockets: adapter or none, and the volts with what that means. `said`:
 // the row above already says adapter or none (Ready to go, one country), so it isn't said twice.
-// `hair`: leave the line on hair tools out, when it is said once for the whole trip.
-function cnPowerTags(pw, said = false, hair = true) {
+function cnPowerTags(pw, said = false) {
   const v = pw.volts.length ? `${pw.volts.join(' or ')} V` : '';
-  return `<ul class="cn-tags">${said ? '' : `<li class="${pw.adapter ? 'warn' : 'ok'}">${icon(pw.adapter ? 'plug' : 'check')}<span>${pw.adapter ? `Adapter: type ${esc(cnBuyType(pw))}` : 'No adapter needed'}</span></li>`}${v ? `<li>${icon('phone')}<span>${esc(v)} · phone and laptop chargers fine</span></li>` : ''}${hair ? cnHairTag(pw) : ''}</ul>`;
+  return `<ul class="cn-tags">${said ? '' : cnAdapterTag(pw)}${v ? `<li>${icon('phone')}<span>${esc(v)} · phone and laptop chargers fine</span></li>` : ''}${cnHairTag(pw)}</ul>`;
 }
 
 // The three ways to stay online, as tickets. Day pass prices only where we know the carriers.
-function cnWays(k, days, home, country) {
+// `short`: the easiest way only, the others in a fold (Ready to go).
+function cnWays(k, days, home, country, short = false) {
   const ours = home === CN_FOR,
     us = country === 'United States',
     pass = us ? CN_ROAM.us : CN_ROAM.intl,
@@ -129,12 +131,15 @@ function cnWays(k, days, home, country) {
     ],
     ['sim', 'sign', 'Local SIM', k?.sim || 'Cheapest for long stays · bring your passport', ''],
   ];
-  return `<ul class="cn-ways">${ways
-    .map(
-      ([id, ico, name, line, small]) =>
-        `<li class="cn-way${id === best ? ' best' : ''}">${icon(ico)}<span><b>${esc(name)}</b>${id === best ? '<em>Easiest</em>' : ''}<span>${esc(line)}</span>${small ? `<small>${esc(small)}</small>` : ''}</span></li>`,
-    )
-    .join('')}</ul>`;
+  const html = (list) =>
+    `<ul class="cn-ways">${list
+      .map(
+        ([id, ico, name, line, small]) =>
+          `<li class="cn-way${id === best ? ' best' : ''}">${icon(ico)}<span><b>${esc(name)}</b>${id === best ? '<em>Easiest</em>' : ''}<span>${esc(line)}</span>${small ? `<small>${esc(small)}</small>` : ''}</span></li>`,
+      )
+      .join('')}</ul>`;
+  if (!short) return html(ways);
+  return `${html(ways.filter(([id]) => id === best))}<details class="lv-fold cn-other" data-keep="cn-other"><summary>${icon('sign')}Other ways${icon('down')}</summary>${html(ways.filter(([id]) => id !== best))}</details>`;
 }
 function cnWifi(n) {
   return `<p class="cn-wifi" aria-label="Free wifi: ${esc(CN_WIFI[n])}">${icon('wifi')}<span class="cn-bars" aria-hidden="true">${[1, 2, 3].map((i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span><span>Free wifi · ${esc(CN_WIFI[n])}</span></p>`;
@@ -205,15 +210,25 @@ function cnPlugRow() {
   if (!trip.length) return null;
   const need = trip.filter((x) => x.pw.adapter),
     types = [...new Set(need.map((x) => cnBuyType(x.pw)))];
+  const many = trip.length > 1,
+    mixed = types.length > 1 || (need.length && need.length < trip.length);
   // True in every country: said once, under them all.
   const hair = trip.length > 1 && trip.every((x) => x.pw.gap && x.pw.low === trip[0].pw.low);
-  const list = trip
-    .map(
-      (x) =>
-        `<div class="cn-ready-plug">${trip.length > 1 ? `<b>${esc(x.name)}</b>` : ''}${cnFacesHtml(x.pw)}${cnPowerTags(x.pw, trip.length === 1, !hair)}${x.c.connect?.plug ? `<p class="cn-small">${esc(x.c.connect.plug)}</p>` : ''}</div>`,
-    )
+  // Countries with the same sockets are drawn once.
+  const same = new Map();
+  for (const x of trip) {
+    const key = [x.pw.types, x.pw.gap, x.pw.low, x.c.connect?.plug || ''].join('|');
+    same.set(key, [...(same.get(key) || []), x]);
+  }
+  const list = [...same.values()]
+    .map(([x, ...rest]) => {
+      const tags = many
+        ? `${mixed ? cnAdapterTag(x.pw) : ''}${hair ? '' : cnHairTag(x.pw)}`
+        : cnPowerTags(x.pw, true);
+      return `<div class="cn-ready-plug">${many ? `<b>${esc(listNames([x, ...rest].map((y) => y.name)))}</b>` : ''}${cnFacesHtml(x.pw)}${many && tags ? `<ul class="cn-tags">${tags}</ul>` : tags}${x.c.connect?.plug ? `<p class="cn-small">${esc(x.c.connect.plug)}</p>` : ''}</div>`;
+    })
     .join('');
-  const more = `${list}${hair ? `<ul class="cn-tags cn-hair">${cnHairTag(trip[0].pw)}</ul>` : ''}`;
+  const more = `${list}${many ? `<ul class="cn-tags cn-hair"><li>${icon('phone')}<span>Phone and laptop chargers fine</span></li>${hair ? cnHairTag(trip[0].pw) : ''}</ul>` : ''}`;
   return {
     title: 'Plug adapter',
     short: need.length ? `Type ${listNames(types)}` : 'No adapter needed',
@@ -237,11 +252,11 @@ function cnDataRow() {
       .map((a) => [x.name, a]),
   );
   const blocks = trip.filter((x) => x.c.connect?.block || x.c.connect?.calls);
-  const more = `${cnWays(one?.c.connect, days, home, one ? one.name : '')}${
+  const more = `${cnWays(one?.c.connect, days, home, one ? one.name : '', true)}${
     days > 3
-      ? `<p class="cn-small">${icon('phone')}About ${gb} GB for ${days} days${trip.length > 1 ? (eu ? ', one EU eSIM for all of it' : `, one eSIM that covers ${esc(listNames(trip.map((x) => x.name)))}`) : ''}. Make it your data line; keep data roaming off on your home line.</p>`
+      ? `<p class="cn-small">${icon('phone')}${trip.length > 1 ? (eu ? 'One EU eSIM for all of it. ' : `One eSIM that covers ${esc(listNames(trip.map((x) => x.name)))}. `) : ''}Turn data roaming off on your home line.</p>`
       : ''
-  }${apps.length ? `<h4 class="mv-sub">Get before you go</h4><ul class="cn-apps mini">${apps.map(([n, a]) => `<li>${icon('download')}<small>${esc(n)}</small><b>${esc(a)}</b></li>`).join('')}</ul>` : ''}${blocks.map((x) => cnBlock(x.c.connect)).join('')}`;
+  }${apps.length ? `<h4 class="mv-sub">Apps to get</h4><ul class="cn-apps mini">${apps.map(([n, a]) => `<li>${icon('download')}<small>${esc(n)}</small><b>${esc(a)}</b></li>`).join('')}</ul>` : ''}${blocks.map((x) => cnBlock(x.c.connect)).join('')}`;
   return {
     title: 'Phone data',
     short:

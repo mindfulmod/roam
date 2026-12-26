@@ -238,7 +238,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 6px 14px;
+}
+.rd-beds b {
+  flex: 1;
+}
+.rd-beds .inline-link .icon {
+  margin-right: 3px;
 }
 .rd-beds .icon {
   width: 16px;

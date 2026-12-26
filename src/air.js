@@ -191,9 +191,8 @@ function aqReadyRow() {
     ? `N95 masks for smoky ${names(bad)}`
     : `Hazy days can happen in ${names(all)}`;
   const more = `<ul class="ez-rows aq-ready">${all
-    .map(
-      ({ c, hit }) =>
-        `<li><span class="sl-rc"><b>${esc(c.name)}</b><small>${esc(hit.map((a) => `${a.title}, ${aqSpan(a.m)}`).join(' · '))}</small></span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="air">Hazy air</button></li>`,
+    .map(({ c, hit }) =>
+      rdGo(c.id, 'air', c.name, hit.map((a) => `${a.title}, ${aqSpan(a.m)}`).join(' · ')),
     )
     .join('')}</ul>`;
   return { id: 'air', ico: 'cloud', title: 'Hazy air', short, more };

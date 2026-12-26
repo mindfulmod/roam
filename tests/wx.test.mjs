@@ -59,12 +59,10 @@ test('wx: a late-August Japan trip gets a row, the sheet and a Today chip', asyn
   const row = page.locator('[data-keep="rd-weather"]');
   assert.match(await row.locator('.rd-short').textContent(), /^Hot · typhoon season$/);
   await row.locator('summary').click();
-  assert.equal(await row.locator('.wx-cell').count(), 3, 'one August cell per city');
-  assert.equal(
-    (await row.locator('.wx-cell small').first().textContent()).trim(),
-    'Aug',
-    'a lone month says its name',
-  );
+  // The same in every city: said once, and one month needs no strip.
+  assert.equal(await row.locator('.wx-says li').count(), 1);
+  assert.match(await row.locator('.wx-says').textContent(), /^Hot · typhoon peak$/);
+  assert.equal(await row.locator('.wx-cell').count(), 0);
   await row.locator('[data-action="wx-open"]').click();
   await page.waitForSelector('.wx-sheet');
   const says = await page.$$eval('.wx-sheet .wx-city > b small', (x) =>

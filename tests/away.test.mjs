@@ -36,12 +36,12 @@ test('Away row: ticks count, row ticks itself; Montreal in January warns about p
   assert.match(await row.locator('.rd-short').textContent(), /Mail, a key, plants/);
   assert.equal(await row.locator('.aw-item').count(), 8);
   assert.match(await row.textContent(), /Heat at 15°, not off/);
-  assert.match(await row.textContent(), /Canada Post Hold Mail/);
+  assert.match(await row.textContent(), /Canada Post, a week ahead/);
   // Six days out: the mail hold is due, the taps are not yet.
   assert.ok(await page.$('.aw-item.soon input[data-checklist="aw-mail"]'));
   assert.ok(!(await page.$('.aw-item.soon input[data-checklist="aw-door"]')));
   await row.locator('.aw-item').first().locator('label').click();
-  assert.match(await row.locator('.rd-short').textContent(), /1 of 8 · next: a spare key/);
+  assert.match(await row.locator('.rd-short').textContent(), /1 of 8 · next: a key with/);
   while (await row.locator('.aw-item:not(.done)').count())
     await row.locator('.aw-item:not(.done) label').first().click();
   assert.match(await row.locator('.rd-short').textContent(), /Home is sorted/);
@@ -71,7 +71,7 @@ test('Away row in summer from Sydney: heating turned down, post office', async (
   const page = await openApp(browser, origin, { state, hash: '#/trip' });
   await page.waitForSelector('.rd-ready');
   const titles = await page.evaluate(() => awList().map((x) => x.title + ' / ' + x.note));
-  assert.ok(titles.includes('Heat or air con turned down / Saves energy while you’re gone'));
-  assert.ok(titles.some((t) => /Ask the post office/.test(t)));
+  assert.ok(titles.includes('Heat or air con down / '));
+  assert.ok(titles.some((t) => /^Hold your mail . A week ahead$/.test(t)));
   assert.deepEqual(page.errors, []);
 });

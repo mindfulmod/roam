@@ -102,7 +102,7 @@ function bgReadyRow() {
   const more = `<ul class="ez-rows bg-ready">${all
     .map((c) => {
       const x = bgInfo(c);
-      return `<li><span class="sl-rc"><b>${esc(c.country)}</b><small>${esc(x.fine || 'Declare all food')}</small></span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="bag">Food in your bag</button></li>`;
+      return rdGo(c.id, 'bag', c.country, x.fine || 'Declare all food');
     })
     .join('')}</ul>`;
   return {

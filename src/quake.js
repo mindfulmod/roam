@@ -107,15 +107,15 @@ function qkReadyRow() {
   if (!all.length) return null;
   const apps = all.filter((c) => qkInfo(c).app);
   const short = apps.length
-    ? `${qkInfo(apps[0]).app[0]} app, and phone alerts on`
+    ? `${qkInfo(apps[0]).app[0]} app, and your phone’s emergency alerts on`
     : 'Turn on your phone’s emergency alerts';
   const more = `<ul class="ez-rows qk-ready">${all
     .map((c) => {
       const x = qkInfo(c);
-      return `<li><span class="sl-rc"><b>${esc(c.country)}</b><small>${esc([QK_LEVEL[x.q][0], x.app && `${x.app[0]} app`].filter(Boolean).join(' · '))}</small></span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="quake">What to do</button></li>`;
+      // One country's app is on the row already.
+      const app = x.app && all.length > 1 ? ` · ${x.app[0]} app` : '';
+      return rdGo(c.id, 'quake', c.country, QK_LEVEL[x.q][0] + app);
     })
-    .join(
-      '',
-    )}</ul><p class="rm-tip">${icon('phone')}<span>Phone settings: turn emergency alerts on</span></p>`;
+    .join('')}</ul>`;
   return { id: 'quake', ico: 'shield', title: 'If the ground shakes', short, more };
 }
