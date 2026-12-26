@@ -377,9 +377,8 @@ function jnMakeRoom() {
   return asPut() ? ' ' + waits : '';
 }
 // The open plan is for this journey, or not any more (wkOn in src/journey.js).
-const WK_IDS = ['journey', 'buddha', 'camino', 'kumano', 'shikoku', 'tmb'];
 function wkSet(id, on) {
-  const was = WK_IDS.filter((k) => {
+  const was = ['journey', 'buddha', ...cmnIds()].filter((k) => {
     try {
       return JSON.parse(lvGet('tr-' + k)).on;
     } catch {

@@ -21,6 +21,7 @@ const CMN_CITIES = {
   tmb: 'chamonix',
 };
 const CMN_IDS = Object.keys(CMN_CITIES);
+const cmnIds = () => CMN_IDS; // for the last script
 const cmnCity = (id) => C[CMN_CITIES[id]];
 const cmnData = (id) => cmnCity(id)?.walk || null;
 
