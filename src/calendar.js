@@ -847,3 +847,20 @@ document.addEventListener(
   },
   { passive: true },
 );
+
+// "All" on the calendar.
+function ptAllHtml() {
+  const trips = ptMine().sort((a, b) => b.from.localeCompare(a.from) || b.to.localeCompare(a.to));
+  if (!trips.length)
+    return `<div class="pt-none">${pspTile()}<h2>Trips you took, all in one place</h2><p>“Rome, summer 2019” is enough.</p>${ptAddBtn()}</div>`;
+  const years = [...new Set(trips.map((t) => t.from.slice(0, 4)))];
+  return `${ptMapHtml(trips)}${pspTile()}<div class="pt-more">${ptAddBtn('Add trips', 'small')}</div><div class="pt-list">${years
+    .map(
+      (y) =>
+        `<section class="pt-yr" aria-label="${y}"><h2>${y}</h2><div class="pt-tickets">${trips
+          .filter((t) => t.from.startsWith(y))
+          .map(clTicketHtml)
+          .join('')}</div></section>`,
+    )
+    .join('')}</div>`;
+}

@@ -57,8 +57,7 @@ function pikOpen(el, keys) {
       else if (type === 'keydown') {
         box.classList.remove('quiet');
         pikKey(e);
-      }
-      else if (type === 'input') pikSearch(e.target.value);
+      } else if (type === 'input') pikSearch(e.target.value);
     });
   box.addEventListener('cancel', (e) => {
     e.preventDefault();

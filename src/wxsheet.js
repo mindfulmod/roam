@@ -186,3 +186,7 @@ function wxOpen(id, focus, fcCity) {
   const html = wxSheet(stops, fc?.kind || focus, fc);
   showModal(html, html.match(/<h2>(.*?)<\/h2>/)[1]);
 }
+
+function wxFold(key, ico, title, body, open) {
+  return `<details class="help-fold wx-fold" data-wx="${key}"${open ? ' open' : ''}><summary>${icon(ico)}<span>${esc(title)}</span>${icon('down')}</summary><div class="help-body">${body}</div></details>`;
+}
