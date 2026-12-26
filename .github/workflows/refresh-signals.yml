@@ -1,7 +1,7 @@
 name: Refresh popularity signals
 
-# Weekly: re-pull Wikipedia readership (and Google Maps reviews when the
-# GOOGLE_MAPS_API_KEY secret is set), commit any changes to main, then redeploy.
+# Weekly: re-pull Wikipedia readership and Wikidata's facts (languages, World Heritage, yearly
+# visitors), commit any changes, then redeploy. Started by hand on a branch, it only commits there.
 on:
   schedule:
     - cron: '0 6 * * 1'
@@ -23,18 +23,17 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/refresh-signals.mjs
-        env:
-          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
       - id: commit
         run: |
           if git diff --quiet data/; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Refresh popularity signals"
-          git push
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: refresh
-    if: needs.refresh.outputs.changed == 'true'
+    if: needs.refresh.outputs.changed == 'true' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/pages.yml

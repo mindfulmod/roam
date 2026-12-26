@@ -8,6 +8,12 @@
 // resolved through redirects and must have coordinates within MAX_KM of the
 // place, so a page about something else never counts.
 //
+// Months when a place was in the news count as ordinary busy months (see calmMonths), so an
+// accident or a robbery never lifts a sight above the ones people travel for.
+//
+// Wikidata (public domain): in how many languages Wikipedia has an article on the place, whether
+// it is on the UNESCO World Heritage list, and its latest yearly visitor count with its source.
+//
 // No Google Places data: its terms allow storing only the place ID, bar derived
 // content, and bar showing it beside a non-Google map. Plain Google Maps links are fine.
 import { readFile, writeFile, readdir } from 'node:fs/promises';
@@ -98,6 +104,70 @@ async function resolveTitles(titles) {
   return out;
 }
 
+// A news story can bring a year's readers in a week. A month counts for at most twice the usual one.
+function calmMonths(months) {
+  const usual = [...months].sort((a, b) => a - b)[Math.floor(months.length / 2)];
+  return months.map((v) => Math.min(v, usual * 2));
+}
+
+// What Wikidata says about each article, by its English Wikipedia title.
+const NOT_A_LANGUAGE = new Set([
+  'commonswiki',
+  'specieswiki',
+  'metawiki',
+  'simplewiki',
+  'wikidatawiki',
+]);
+const HERITAGE = new Set(['Q9259', 'Q43113623']); // World Heritage Site, part of one
+async function worldFacts(titles) {
+  const out = new Map();
+  for (let i = 0; i < titles.length; i += 50) {
+    const q = new URLSearchParams({
+      action: 'wbgetentities',
+      format: 'json',
+      sites: 'enwiki',
+      props: 'sitelinks|claims',
+      titles: titles.slice(i, i + 50).join('|'),
+    });
+    const j = await getJson('https://www.wikidata.org/w/api.php?' + q);
+    for (const e of Object.values(j.entities || {})) {
+      const title = e.sitelinks?.enwiki?.title;
+      if (!title) continue;
+      const claims = (id) => (e.claims?.[id] || []).filter((x) => x.rank !== 'deprecated'),
+        value = (x) => x.mainsnak?.datavalue?.value,
+        whs = claims('P757').map(value).find(Boolean),
+        listed = claims('P1435').some((x) => HERITAGE.has(value(x)?.id) && !x.qualifiers?.P582),
+        // Yearly visitors that name their year and where the number comes from.
+        visits = claims('P1174')
+          .map((x) => ({
+            count: Number(value(x)?.amount),
+            year: Number(x.qualifiers?.P585?.[0]?.datavalue?.value?.time?.slice(1, 5)),
+            url: (x.references || [])
+              .map((r) => r.snaks?.P854?.[0]?.datavalue?.value)
+              .find((u) => /^https?:/.test(u || '')),
+          }))
+          .filter((x) => x.count > 0 && x.year >= 2022 && x.url)
+          .sort((a, b) => b.year - a.year)[0];
+      out.set(title, {
+        languages: Object.keys(e.sitelinks).filter(
+          (k) => k.endsWith('wiki') && !NOT_A_LANGUAGE.has(k),
+        ).length,
+        heritage:
+          whs || listed
+            ? {
+                url: whs
+                  ? `https://whc.unesco.org/en/list/${parseInt(whs, 10)}`
+                  : `https://www.wikidata.org/wiki/${e.id}`,
+              }
+            : null,
+        visits,
+        id: e.id,
+      });
+    }
+  }
+  return out;
+}
+
 async function wikipediaViews(title) {
   const t = encodeURIComponent(title.replaceAll(' ', '_'));
   const j = await getJson(
@@ -111,13 +181,10 @@ async function wikipediaViews(title) {
   const got = j.items.map((x) => x.views),
     months = [...Array(Math.max(0, 12 - got.length)).fill(0), ...got],
     peak = Math.max(0, ...months),
-    from = months.findIndex((v) => v >= peak * 0.1),
-    total = months.reduce((s, v) => s + v, 0);
-  if (from > 0 && months.length - from >= 1)
-    return Math.round(
-      (months.slice(from).reduce((s, v) => s + v, 0) * 12) / (months.length - from),
-    );
-  return total;
+    from = months.findIndex((v) => v >= peak * 0.1);
+  if (!peak) return 0;
+  const counted = calmMonths(months.slice(from));
+  return Math.round((counted.reduce((s, v) => s + v, 0) * 12) / counted.length);
 }
 
 const files = (await readdir(citiesDir)).filter(
@@ -139,6 +206,12 @@ for (const file of files) {
     );
     return null;
   });
+  const facts = resolved
+    ? await worldFacts([...new Set([...resolved.values()].map((r) => r.title))]).catch((e) => {
+        console.warn(`${city.name}: Wikidata failed, keeping previous facts (${e.message})`);
+        return null;
+      })
+    : null;
   for (const p of city.items) {
     p.signals ||= {};
     if (p.kind === 'see' && p.wiki && resolved) {
@@ -162,8 +235,17 @@ for (const file of files) {
           };
           tally.wikipedia++;
         }
+        const f = facts?.get(r.title);
+        if (f) {
+          const wikidata = 'https://www.wikidata.org/wiki/' + f.id;
+          p.signals.languages = { count: f.languages, url: wikidata, checked: today };
+          if (f.heritage) p.signals.heritage = { ...f.heritage, checked: today };
+          else delete p.signals.heritage;
+          if (f.visits) p.signals.visits = { ...f.visits, checked: today };
+          else delete p.signals.visits;
+        }
       } else {
-        delete p.signals.wikipedia;
+        for (const k of ['wikipedia', 'languages', 'heritage', 'visits']) delete p.signals[k];
         tally.skipped++;
       }
     }
