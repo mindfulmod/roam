@@ -32,10 +32,11 @@ const tpTitle = (names) =>
     ? listNames(names)
     : `${names.slice(0, 2).join(', ')} and ${names.length - 2} more`;
 
-// "10 Jul to 23 Jul 2027", or one date when the trip is a single day.
+// "10 to 23 Jul 2027", "28 Jul to 3 Aug 2027", or one date when the trip is a single day.
 function tpRange(a, b) {
   const full = { day: 'numeric', month: 'short', year: 'numeric' };
   if (!b || a === b) return stDate(a, full);
+  if (a.slice(0, 7) === b.slice(0, 7)) return `${Number(a.slice(8))} to ${stDate(b, full)}`;
   return `${stDate(a, a.slice(0, 4) === b.slice(0, 4) ? { day: 'numeric', month: 'short' } : full)} to ${stDate(b, full)}`;
 }
 

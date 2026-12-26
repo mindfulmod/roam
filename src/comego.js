@@ -232,7 +232,7 @@ function cgHtml(plan) {
     people = plActive(plan);
   if (!span || people.length < 2 || span.last < tlToday()) return '';
   if (!cgSaid(plan))
-    return `<button type="button" class="ge-row" data-action="cg-open">${icon('calendar')}<span><b>There the whole time?</b><small>Your days, and who comes with you</small></span>${icon('arrow')}</button>`;
+    return `<button type="button" class="ge-row" data-action="cg-open">${icon('calendar')}<span><b>There the whole time?</b><small>Your days, and who’s with you</small></span>${icon('arrow')}</button>`;
 
   const pct = (n) => ((n / span.n) * 100).toFixed(2),
     today = tpDays(span.first, tlToday()),

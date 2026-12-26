@@ -739,7 +739,7 @@ function cityPriceLinks(c, days) {
         : from
           ? [from, addDays(from, stayNights(days))]
           : [];
-  return `<div class="pricelinks"><span>Check real prices${d ? ` for ${dateGB(d, { day: 'numeric', month: 'short' })}–${dateGB(back, { day: 'numeric', month: 'short' })}` : ''}</span><div>${o && !nearHome(o, c) ? priceBtn(flightsUrl(o.name, c.name, d, back), 'Flights') : ''}${priceBtn(hotelsUrl(c, d, back), dormBed() ? 'Hostels' : 'Hotels')}${priceBtn(homesUrl(c, d, back), 'Homes')}</div></div>`;
+  return `<div class="pricelinks"><span>Check real prices${d ? ` · ${d.getMonth() === back.getMonth() ? d.getDate() : dateGB(d, { day: 'numeric', month: 'short' })}–${dateGB(back, { day: 'numeric', month: 'short' })}` : ''}</span><div>${o && !nearHome(o, c) ? priceBtn(flightsUrl(o.name, c.name, d, back), 'Flights') : ''}${priceBtn(hotelsUrl(c, d, back), dormBed() ? 'Hostels' : 'Hotels')}${priceBtn(homesUrl(c, d, back), 'Homes')}</div></div>`;
 }
 function tripPriceLinks() {
   const o = budgetOrigin(),
@@ -850,7 +850,7 @@ function tripCost() {
     plus(
       add(
         'daily',
-        'Food, local transport & sights',
+        'Food, rides & sights',
         `${range(dayMoney(x), c.currency)} a person a day${c.dayFee ? `, with ${esc(c.dayFee)}` : ''}`,
         x.parts.daily,
       ),
@@ -917,11 +917,11 @@ function tripCost() {
 }
 // The whole trip as one bar against the budget; the receipt sits beneath it.
 function tripCostBar() {
-  const { est, budget, st, n, o } = tripCost();
+  const { est, budget, st, o } = tripCost();
   // Without a home city the total has no flights in it; say so where the total is, so it is
   // not read as the whole trip.
   if (!budget)
-    return `<div class="tripcost nobudget"><div class="tcb-top"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><div class="tcb-foot"><p>${o ? '' : 'Flights not in yet. '}${n > 1 ? `About ${cash(est / n)} a person` : ''}</p><button class="btn light small" data-action="bud-edit">Set a budget</button></div></div>`;
+    return `<div class="tripcost nobudget"><div class="tcb-top"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><div class="tcb-foot"><p>${o ? '' : 'Flights not in yet.'}</p><button class="btn light small" data-action="bud-edit">Set a budget</button></div></div>`;
   const max = Math.max(est, budget) * 1.08,
     w = Math.round((est / max) * 100),
     mark = Math.round((budget / max) * 100);
@@ -953,7 +953,7 @@ function tripReceipt() {
     l.head
       ? `<div class="rc-city">${l.head}</div>`
       : `<div class="rc-line ${l.cls}"><span>${l.label}<small>${l.sub}</small></span><b>${cash(style === 'comfort' ? l.r[1] : l.r[0])}</b></div>`;
-  return `<div class="sidepanel receipt"><div class="rc-top"><h3>Trip cost</h3><button class="inline-link" data-action="bud-edit">Change</button></div><p class="rc-who">${o ? `From ${esc(o.name)} · ` : ''}${n} traveller${n > 1 ? 's' : ''} · ${styleWord()} · ${S.startDate ? 'priced for your dates' : budgetMonth() ? `priced for ${MONTHS_LONG[budgetMonth() - 1]}` : 'year-round average'}</p>${o ? '' : `<button class="btn light small" data-action="bud-edit">${icon('plane')} Add flights from your city</button>`}${ltReceipt(lines, row, (l) => l.r[style === 'comfort' ? 1 : 0])}<div class="rc-total"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><p class="rc-sub">${n > 1 ? `About ${cash(est / n)} a person · ` : ''}${
+  return `<div class="sidepanel receipt"><div class="rc-top"><h3>Trip cost</h3><button class="inline-link" data-action="bud-edit">Change</button></div><p class="rc-who">${o ? `From ${esc(o.name)} · ` : ''}${n} traveller${n > 1 ? 's' : ''} · ${styleWord()} · ${S.startDate ? 'for your dates' : budgetMonth() ? `for ${MONTHS_LONG[budgetMonth() - 1]}` : 'year-round average'}</p>${o ? '' : `<button class="btn light small" data-action="bud-edit">${icon('plane')} Add flights from your city</button>`}${ltReceipt(lines, row, (l) => l.r[style === 'comfort' ? 1 : 0])}<div class="rc-total"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><p class="rc-sub">${n > 1 ? `About ${cash(est / n)} a person · ` : ''}${
     // The other end of the range, named: "range $1,550–$3,350" beside "≈ $1,550" read as if
     // the estimate could triple. It is the same trip with comfortable stays (or thrifty ones).
     style === 'comfort'

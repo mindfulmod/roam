@@ -209,7 +209,7 @@ function suCardHtml() {
         ? `until ${esc(bwFmt(p.until))} for ${gwLand() === null ? 'flights' : 'getting there'}, then ${cash(p.then)}`
         : `until you go, ${esc(bwFmt(S.startDate))}`
     }</small></p>${suEveryHtml()}<div class="su-acts"><button type="button" class="btn small" data-action="su-add" data-id="${Math.min(amount, Math.ceil(fromUSD(left)))}">${icon('plus')} I put ${cash(Math.min(p.now, left))} aside</button><button type="button" class="btn light small" data-action="su-edit">${icon('pencil')} Change</button></div>${suWhenHtml(p)}${suIdeasHtml(p)}`;
-  return `<section class="su-card" id="saveup" aria-labelledby="su-h"><header><h2 id="su-h">Save up for it</h2><span class="su-own">${icon('eyeoff')}Only you see this</span></header>${old ? '' : `${suSky(p.goal ? p.have / p.goal : 0)}<p class="su-of"><b>${cash(p.have)}</b> of about ${cash(p.goal)}${S.people > 1 ? (suAll() ? ` for all ${S.people}` : ', your share') : ''}</p>`}${body}<p class="su-fine">${p.own ? 'From your own total.' : 'A rough estimate, from the trip cost below. Shopping and insurance are extra.'}</p></section>`;
+  return `<section class="su-card" id="saveup" aria-labelledby="su-h"><header><h2 id="su-h">Save up for it</h2><span class="su-own">${icon('eyeoff')}Only you see this</span></header>${old ? '' : `${suSky(p.goal ? p.have / p.goal : 0)}<p class="su-of"><b>${cash(p.have)}</b> of about ${cash(p.goal)}${S.people > 1 ? (suAll() ? ` for all ${S.people}` : ', your share') : ''}</p>`}${body}<p class="su-fine">${p.own ? 'From your own total.' : 'A rough estimate, without shopping or insurance.'}</p></section>`;
 }
 
 // ---------------------------------------------------------------- no dates yet

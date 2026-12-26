@@ -184,7 +184,7 @@ function geEven(plan) {
 const geMine = (plan) => geEven(plan).filter((l) => l.from === plMe() || l.to === plMe());
 function geEvenLine(plan) {
   const mine = geMine(plan);
-  if (!plan.spends.length) return 'Who paid what, evened up';
+  if (!plan.spends.length) return 'Who paid what';
   if (!mine.length) return 'You’re even';
   const l = mine[0],
     s =

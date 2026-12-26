@@ -1119,9 +1119,11 @@ function priceLabel(p) {
     return !/^(Planning|Per-person)/.test(p.priceNote || '') &&
       /pass|admission|included|ticket/i.test(p.priceNote || '')
       ? 'Covered by entry / pass'
-      : 'Free to explore';
+      : 'Free';
   return range(p.price, p.currency);
 }
+// How long a place takes, on a tag: "2 h", "45 min".
+const hoursTag = (h) => (h < 1 ? `${Math.round(h * 60)} min` : `${h} h`);
 // Prices the way tags show them there ("¥2,100–3,000", "€15"), like the Money card, not "JPY 2,100".
 const PRICE_FMT = {};
 function priceFmt(n, cur) {
