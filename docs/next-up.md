@@ -263,7 +263,8 @@ the ski days once changed by hand. It goes with a shared trip's route (`ways.ski
   on the mountain. "Ski japan" gives a week in each of its towns; "aspen" says it isn't here yet.
 - **After dark**: `night` holds the nights the lifts are lit and until when. It never moves the time to meet.
 - **`open`** marks passes that don't sell out: there Ready to go asks for the lessons first.
-- **Look again every autumn**: season dates, lift and lesson hours, prices, ambulance fees.
+- **Look again every autumn**: season dates, lift and lesson hours, lit nights, prices, rescue fees, the
+  Niseko ski bus and the day of the Hakuba fire festival.
 
 ## Safari parks and small planes
 
