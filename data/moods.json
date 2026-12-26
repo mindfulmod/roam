@@ -1017,6 +1017,9 @@
     "charlottetown": { "mood": [3, 1, 2, 2, 0, 1], "feel": ["seafood", "beaches", "shows"] },
     "wolfville": { "mood": [3, 2, 1, 0, 0, 2], "feel": ["wine", "tides", "hiking"] },
     "drumheller": { "mood": [0, 3, 2, 0, 0, 2], "feel": ["museums", "canyons", "desert"] },
-    "gimli": { "mood": [0, 2, 2, 2, 0, 3], "feel": ["beaches", "villages", "wildlife"] }
+    "gimli": { "mood": [0, 2, 2, 2, 0, 3], "feel": ["beaches", "villages", "wildlife"] },
+    "niseko": { "mood": [2, 3, 0, 0, 0, 1], "feel": ["snow", "volcanoes", "hot-springs"], "season": {"snow": [12, 1, 2, 3, 4]} },
+    "hakuba": { "mood": [1, 3, 1, 0, 0, 2], "feel": ["mountains", "snow", "hiking"], "season": {"snow": [12, 1, 2, 3, 4]} },
+    "nozawa-onsen": { "mood": [2, 2, 2, 0, 0, 3], "feel": ["hot-springs", "snow", "villages"], "season": {"snow": [12, 1, 2, 3, 4]} }
   }
 }

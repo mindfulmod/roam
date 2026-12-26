@@ -13656,6 +13656,146 @@
           "url": "https://www.visitsaudi.com/en"
         }
       ]
+    },
+    "niseko": {
+      "areas": [
+        {
+          "name": "Hirafu",
+          "local": "ひらふ",
+          "lat": 42.8615,
+          "lon": 140.7045,
+          "r": 650,
+          "photo": "niseko-hirafu",
+          "for": ["first", "food", "solo"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Lifts, lessons and dinner on foot. Lively, and dearest"
+        },
+        {
+          "name": "Annupuri",
+          "local": "アンヌプリ",
+          "lat": 42.846,
+          "lon": 140.659,
+          "r": 700,
+          "photo": "niseko-annupuri-gondola",
+          "for": ["quiet", "family"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Woods, hot spring inns and gentle runs. Quiet at night."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Niseko",
+          "url": "https://en.wikivoyage.org/wiki/Niseko"
+        },
+        {
+          "title": "Niseko United (official)",
+          "url": "https://www.niseko.ne.jp/en/"
+        }
+      ]
+    },
+    "hakuba": {
+      "areas": [
+        {
+          "name": "Happo",
+          "local": "八方",
+          "lat": 36.7015,
+          "lon": 137.8375,
+          "r": 600,
+          "photo": "hakuba-happo-no-yu",
+          "for": ["first", "hub"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "The bus station, the biggest slope and hot springs on foot."
+        },
+        {
+          "name": "Echoland",
+          "local": "エコーランド",
+          "lat": 36.6877,
+          "lon": 137.8478,
+          "r": 450,
+          "photo": "hakuba-koikoi",
+          "for": ["food", "solo", "budget"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Pubs and small lodges, a shuttle ride from the lifts."
+        },
+        {
+          "name": "Wadano woods",
+          "local": "和田野",
+          "lat": 36.6965,
+          "lon": 137.829,
+          "r": 500,
+          "photo": "hakuba-ski-jump",
+          "for": ["quiet", "luxe"],
+          "walk": 2,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Chalets among tall trees beside Happo’s runs."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Hakuba",
+          "url": "https://en.wikivoyage.org/wiki/Hakuba"
+        },
+        {
+          "title": "Hakuba Valley (official)",
+          "url": "https://www.hakubavalley.com/en/"
+        }
+      ]
+    },
+    "nozawa-onsen": {
+      "areas": [
+        {
+          "name": "Around Oyu",
+          "local": "大湯",
+          "lat": 36.9226,
+          "lon": 138.4455,
+          "r": 300,
+          "photo": "nozawa-onsen-oyu",
+          "for": ["first", "old", "food", "solo"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Old inns, steam and every free bath within minutes."
+        },
+        {
+          "name": "By the Hikage slope",
+          "local": "日影",
+          "lat": 36.9175,
+          "lon": 138.4495,
+          "r": 350,
+          "photo": "nozawa-onsen-sun-yamaki",
+          "for": ["family", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "By the lifts and the ski school, uphill from dinner."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Nozawa Onsen",
+          "url": "https://en.wikivoyage.org/wiki/Nozawa_Onsen"
+        },
+        {
+          "title": "Nozawa Onsen (official)",
+          "url": "https://en.nozawaski.com/"
+        }
+      ]
     }
   }
 }

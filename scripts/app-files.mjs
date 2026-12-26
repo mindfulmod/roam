@@ -275,7 +275,6 @@ export const CORE_FILES = [
 ];
 export const TOWN_FILES = [
   'src/changecard.js',
-  'src/moves.js',
   'src/boats.js',
   'src/maproom.js',
   'src/homenow.js',
@@ -395,6 +394,7 @@ export const TAP_FILES = [
   'src/skisheet.js',
   'src/bigsheet.js',
   'src/parksheet.js',
+  'src/moves.js',
   'src/walkspage.js',
   'src/circuitpage.js',
   'src/journeypage.js',

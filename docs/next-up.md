@@ -275,9 +275,13 @@ the ski days once changed by hand. It goes with a shared trip's route (`ways.ski
   "Hours not checked". A price nobody published isn't guessed: the sheet names what is not in the total.
 - **Seasons**: `months` also keeps summer lakes and huts out of a winter plan and skiing out of July, for any
   trip. `asked` skiing (Banff, Zermatt, Chamonix) comes into a plan only on a ski trip.
-- **Search**: "ski whistler feb 6 week for 4 with two beginners and one non skier" opens the plan; "ski
-  japan" says there is no ski town there yet.
-- **Look again every autumn**: season dates, lift and lesson hours, prices, ambulance fees.
+- **Search**: "ski whistler feb 6 week for 4 with two beginners and one non skier" opens the plan;
+  "tokyo and hakuba feb 3 11 days for 4 with two beginners" a few days in the city, one between and the rest
+  on the mountain. "Ski japan" gives a week in each of its towns; "aspen" says it isn't here yet.
+- **After dark**: `night` holds the nights the lifts are lit and until when. It never moves the time to meet.
+- **`open`** marks passes that don't sell out: there Ready to go asks for the lessons first.
+- **Look again every autumn**: season dates, lift and lesson hours, lit nights, prices, rescue fees, the
+  Niseko ski bus and the day of the Hakuba fire festival.
 
 ## Safari parks and small planes
 

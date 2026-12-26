@@ -248,14 +248,19 @@ function lmAsk(q) {
     }
   const home = plain(budgetOrigin()?.name || ''),
     to = found.length > 1 ? found.filter((c) => plain(c.name) !== home) : found;
-  if (to.length !== 1) return null;
-  const c = to[0];
+  // Beginners and non skiers are said of a ski trip, whether or not the word is.
+  const skis = [LM_SKI, LM_NONE, LM_FIRST].some((re) => re.test(t));
+  // "Tokyo and Hakuba, ten days, two beginners": a few days in the city, the rest on the mountain.
+  const both = to.length === 2 && to.filter(swOf).length === 1 && skis,
+    c = both ? to.find(swOf) : to[0],
+    plus = both ? to.find((x) => x !== c) : null;
+  if (to.length !== 1 && !both) return null;
   t = t.replace(/ +/g, ' ');
   take(LM_WORK, () => (work = true));
   // Before the length: "a 10 month old" is not ten months away.
   const { kids, rest } = lmKids(t);
   t = rest;
-  if (LM_SKI.test(t)) {
+  if (skis) {
     if (!swOf(c)) return null;
     ski = { f: 0, x: 0 };
     take(LM_NONE, (_, n) => (ski.x = num(n || 'a') || 1));
@@ -314,22 +319,27 @@ function lmAsk(q) {
   // Out of season it is a summer in the mountains.
   if (ski && on && !swOf(c).m.includes(Number(on.slice(5, 7)))) ski = null;
   if (ski) people = Math.max(people, ski.f + ski.x);
-  const n = days || (ski ? 7 : work || wed ? 5 : c.days),
-    id = new URLSearchParams({
-      c: c.id,
-      d: n,
-      ...(on && { on }),
-      ...(people && { p: people }),
-      ...(work && { w: 1 }),
-      ...(wed && { g: 1 }),
-      ...(ski && { s: 1, ...(ski.f && { f: ski.f }), ...(ski.x && { x: ski.x }) }),
-      ...(kids && { k: kids }),
-    });
+  // In a city and on a mountain: about a third of the days in the city, four at most, and one between.
+  const n = days || (both ? 10 : ski ? 7 : work || wed ? 5 : c.days),
+    town = plus && ski && n > 4 ? Math.min(4, Math.max(2, Math.round(n / 3))) : 0,
+    first = plus && q.indexOf(plain(shortName(plus))) < q.indexOf(plain(shortName(c)));
+  if (both && !town) return null;
+  const id = new URLSearchParams({
+    c: c.id,
+    d: town ? n - town - 1 : n,
+    ...(town && { t: plus.id, td: town, ...(first && { tf: 1 }) }),
+    ...(on && { on }),
+    ...(people && { p: people }),
+    ...(work && { w: 1 }),
+    ...(wed && { g: 1 }),
+    ...(ski && { s: 1, ...(ski.f && { f: ski.f }), ...(ski.x && { x: ski.x }) }),
+    ...(kids && { k: kids }),
+  });
   return {
     kind: 'soon',
     id: String(id),
     pic: c.id,
-    label: `${wed ? `A wedding near ${shortName(c)}` : `Plan ${shortName(c)}`}: ${on ? `${psDay(on)}, ` : ''}${n} day${n > 1 ? 's' : ''}`,
+    label: `${wed ? 'A wedding near' : 'Plan'} ${town ? rdListWords((first ? [plus, c] : [c, plus]).map(shortName)) : shortName(c)}: ${on ? `${psDay(on)}, ` : ''}${n} day${n > 1 ? 's' : ''}`,
     sub: ski
       ? 'Ski days, lessons and an easy day, easy to change'
       : wed
@@ -352,10 +362,11 @@ function lmGo(id) {
     early = wed && day && tpShift(day, -Math.min(2, Number(x.get('d')) - 1)),
     on = early ? (early < tlToday() ? tlToday() : early) : day;
   if (!c) return;
+  const plus = C[x.get('t')];
   asStart(
     {
-      trip: [c.id],
-      days: { [c.id]: Number(x.get('d')) },
+      trip: !plus ? [c.id] : x.get('tf') ? [plus.id, c.id] : [c.id, plus.id],
+      days: { [c.id]: Number(x.get('d')), ...(plus && { [plus.id]: Number(x.get('td')) }) },
       startDate: on,
       checklist: ['pl-days'],
       ...(x.get('p') && { people: Number(x.get('p')) }),

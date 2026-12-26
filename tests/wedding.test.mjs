@@ -84,7 +84,7 @@ test('asked for in one line: there two nights before', async () => {
 
 test('the days leave room: before the dinner, on the day, and the morning after', async () => {
   const page = await phone(NOW);
-  const win = await page.evaluate(() => [1, 2, 3, 4].map((n) => feHours(C.siena, n)));
+  const win = await page.evaluate(() => [0, 1, 2, 3].map((n) => feHours(C.siena, n)));
   assert.equal(win[1].to, 18.5);
   assert.deepEqual([win[2].wed, win[2].from, win[2].to], ['day', 10, 13.75]);
   assert.equal(win[3].from, 14);
