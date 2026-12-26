@@ -220,8 +220,8 @@ export const FEATURE_FILES = [
   'src/practical.js',
 ];
 // Hosted build: these feature files are not needed to draw the home page, so they come after it, in
-// four scripts (loadCore, loadCode, loadOwn and loadTap in src/app/01-core.js). The single file keeps them
-// all inline, in the order above.
+// a few scripts (loadCore, loadCode, loadOwn and loadTap in src/app/01-core.js). The single file keeps
+// them all inline, in the order above.
 //   - CORE_FILES (late.<hash>.js): what pages of both kinds below use.
 //   - TOWN_FILES (town.<hash>.js): cities, trips and what helps on them. Every page but your own
 //     (OWN_PAGES in src/app/01-core.js: Feed, profiles, stories, signing in) waits for it.
@@ -229,10 +229,14 @@ export const FEATURE_FILES = [
 //   - TAP_FILES (tap.<hash>.js): sheets that only a tap opens, and pages few people start on
 //     (TAP_PAGES in src/app/01-core.js wait for it). It comes last, so it holds nobody up: a new
 //     sheet or page of this kind belongs here. A tap made before it is here is kept (TAP_OPENS there too).
+// Within CORE_FILES and TOWN_FILES nothing has to be sorted by hand: the build takes out of them each
+// function and table that only a city page is drawn with (city.<hash>.js), only the trip page
+// (trip.<hash>.js), or none until something is tapped (act.<hash>.js). scripts/code-place.mjs says how,
+// and scripts/sizes.mjs how much each page may wait for (node scripts/sizes.mjs shows the room left).
 // So a city, the trip or home must not use anything in OWN_FILES or TAP_FILES, and drawing one of
 // OWN_PAGES nothing in TOWN_FILES or TAP_FILES: put what both need in a core file (src/kit.js for
-// small things). scripts/lint.mjs refuses what is drawn too soon. Taps on your own pages need no
-// care: they wait for the town file (heldTaps in src/app/01-core.js).
+// small things). scripts/lint.mjs refuses what is drawn too soon. Taps need no care: those made
+// before all of this is here wait for it (heldTaps in src/app/01-core.js).
 export const CORE_FILES = [
   'src/kit.js',
   'src/tablet.js',

@@ -489,50 +489,6 @@
   margin-top: 8px;
 }
 
-/* The doors on Mecca, Medina, the pilgrimage feel and in search */
-.jn-doors {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 10px;
-  margin: 14px 0;
-}
-.jn-doors a {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  min-height: 60px;
-  padding: 8px 14px;
-  border: 1px solid var(--line);
-  border-image: var(--edge-card);
-  border-radius: var(--r-card);
-  background: var(--white);
-  color: var(--ink);
-  text-decoration: none;
-}
-.jn-doors span {
-  display: grid;
-  flex: 1;
-  line-height: 1.3;
-}
-.jn-doors small {
-  color: var(--muted);
-  font-size: 14px;
-}
-.jn-doors .icon {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  color: var(--teal);
-}
-@media (max-width: 600px) {
-  .jn-doors {
-    margin-inline: 16px;
-  }
-  .wrap .jn-doors {
-    margin-inline: 0;
-  }
-}
-
 /* The pilgrim walks (src/walks.js): which way, and the stamps of the day. */
 .cmn-ways {
   display: grid;

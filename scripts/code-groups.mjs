@@ -1,4 +1,4 @@
-// The hosted build sends the feature code in four scripts, and a page is drawn once the ones it
+// The hosted build sends the feature code in a few scripts, and a page is drawn once the ones it
 // waits for are here (scripts/app-files.mjs). This follows every name the pages use, from function
 // to function, and reports a city, a trip or home that reaches something in OWN_FILES or TAP_FILES,
 // or one of your own pages that reaches something in TOWN_FILES or TAP_FILES. Part of npm run lint.
@@ -12,11 +12,11 @@ const need = createRequire(createRequire(import.meta.url).resolve('eslint/packag
   espree = need('espree'),
   { analyze } = need('eslint-scope');
 
-const SHARED = ['updateCounts', 'updateMiniCart', 'pageSettled', 'headerActive', 'tpFirst'];
+export const SHARED = ['updateCounts', 'updateMiniCart', 'pageSettled', 'headerActive', 'tpFirst'];
 // Which script each kind of page draws without, where its drawing starts, and where to stop: at
 // the drawing of other pages, which wait for their own code.
-const TOWN_DRAW = ['renderExplore', 'renderCity', 'renderMap', 'renderTrip', 'renderShared'];
-const OWN_DRAW = [
+export const TOWN_DRAW = ['renderExplore', 'renderCity', 'renderMap', 'renderTrip', 'renderShared'];
+export const OWN_DRAW = [
   'renderStory',
   'renderMyStory',
   'renderTripStory',
@@ -29,7 +29,7 @@ const OWN_DRAW = [
   'renderWelcome',
 ];
 // These wait for the last script and the town's.
-const TAP_DRAW = [
+export const TAP_DRAW = [
   'renderGuide',
   'renderBudget',
   'renderChoose',
@@ -40,7 +40,7 @@ const TAP_DRAW = [
   'renderJourney',
 ];
 // These wait for everything, and redrawing "this page" (tpRedraw) is the page that is open.
-const OTHERS = [
+export const OTHERS = [
   'route',
   'tpRedraw',
   'drawTrip',
@@ -53,6 +53,9 @@ const OTHERS = [
   'renderWeekend',
   'renderFeel',
 ];
+// Draw a part of one page again, and do nothing when that page is not the one that is open: for
+// scripts/code-place.mjs, so a listener that is there on every page doesn't ask for them early.
+export const PARTS = ['prRedraw', 'plDraw', 'tlShow', 'qtCard'];
 const PAGES = [
   {
     what: 'a city, a trip or home',

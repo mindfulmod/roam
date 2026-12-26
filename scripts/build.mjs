@@ -7,15 +7,8 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import { transform } from 'esbuild';
-import {
-  FEATURE_FILES,
-  APP_FILES,
-  CORE_FILES,
-  TOWN_FILES,
-  OWN_FILES,
-  TAP_FILES,
-  LATE_FILES,
-} from './app-files.mjs';
+import { FEATURE_FILES, APP_FILES, LATE_FILES, SCRIPT_FILES } from './app-files.mjs';
+import { placeCode } from './code-place.mjs';
 import { feelPics } from './feel-pics.mjs';
 import { dishSlug } from './dish-slug.mjs';
 import { drawAll } from './patterns/index.mjs';
@@ -1175,6 +1168,7 @@ const CSS_FILES = [
   ['src/bigview.css', 'tap'],
   ['src/keep.css', 'town'],
   ['src/advice.css', 'town'],
+  ['src/journeydoors.css', 'town'],
   ['src/journey.css', 'tap'],
   ['src/dayplan.css', 'town'],
   ['src/sun.css', 'town'],
@@ -1427,42 +1421,44 @@ const lateConsts = {
   tap: [],
 };
 // Hosted build: the feature files the home page does not use are scripts of their own, loaded with
-// the rest of the data (four of them: scripts/app-files.mjs says which holds what). Until one runs,
-// each of its functions is a stand-in that does nothing, and once it has run, the stand-in passes
-// calls on to the real one (a function kept from earlier, such as an event handler, still reaches
-// it). Each page waits for the scripts it draws with, so the stand-ins only ever meet calls like
-// "leave this page".
-const lateScript = async (group, list) => {
+// the rest of the data (scripts/app-files.mjs says which files, scripts/code-place.mjs which piece of
+// a file goes in which script). Until one runs, each of its functions that another script uses is a
+// stand-in that does nothing, and once it has run, the stand-in passes calls on to the real one (a
+// function kept from earlier, such as an event handler, still reaches it). Each page waits for the
+// scripts it draws with, so the stand-ins only ever meet calls like "leave this page".
+const { code: lateCode = {}, standIns = [] } = single
+  ? {}
+  : placeCode(
+      await Promise.all(SCRIPT_FILES.map(async (f) => ({ f, text: await read(f) }))),
+      lateConsts,
+    );
+const lateScript = async (group) => {
   if (single) return ['', ''];
   const css = cssRuns.filter((r) => r.late === group).map((r) => r.text),
     js = await squeezeJs(
       'void 0;\n' +
         // Its styles first, so nothing this file draws is ever seen without them.
         `document.querySelectorAll('style[data-late="${group}"]').forEach((s, i) => (s.textContent = ${JSON.stringify(css)}[i]));\n` +
-        lateConsts[group].join('\n') +
-        '\n' +
-        (await Promise.all(list.map(read))).join('\n;\n'),
+        lateCode[group],
     );
   return [`${group}.${hash(js)}.js`, js];
 };
 const lateScripts = await Promise.all([
-  lateScript('late', CORE_FILES),
-  lateScript('town', TOWN_FILES),
-  lateScript('own', OWN_FILES),
-  lateScript('tap', TAP_FILES),
+  lateScript('late'),
+  lateScript('town'),
+  lateScript('city'),
+  lateScript('trip'),
+  lateScript('own'),
+  lateScript('tap'),
+  lateScript('act'),
 ]);
-const [lateFile, townFile, ownFile, tapFile] = lateScripts.map(([name]) => name);
-const lateNames = [
-  ...new Set(
-    (await Promise.all(LATE_FILES.map(read))).flatMap((t) =>
-      [...t.matchAll(/^(?:async )?function\*? ?(\w+)/gm)].map((m) => m[1]),
-    ),
-  ),
-];
+const [lateFile, townFile, cityFile, tripFile, ownFile, tapFile, actFile] = lateScripts.map(
+  ([name]) => name,
+);
 const lateStubs = single
   ? ''
   : 'function lateStub(name) {\n  const stub = function (...a) {\n    const f = window[name];\n    if (f !== stub) return f.apply(this, a);\n  };\n  return stub;\n}\n' +
-    lateNames.map((n) => `var ${n} = lateStub('${n}');`).join('\n');
+    `for (const n of ${JSON.stringify(standIns.join(' '))}.split(' ')) window[n] = lateStub(n);`;
 const js = [
   leafletJs,
   dataJs,
@@ -1472,6 +1468,9 @@ const js = [
   `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
   `const LATE_FILE = ${JSON.stringify(lateFile)};`,
   `const TOWN_FILE = ${JSON.stringify(townFile)};`,
+  `const CITY_FILE = ${JSON.stringify(cityFile)};`,
+  `const TRIP_FILE = ${JSON.stringify(tripFile)};`,
+  `const ACT_FILE = ${JSON.stringify(actFile)};`,
   `const OWN_FILE = ${JSON.stringify(ownFile)};`,
   `const TAP_FILE = ${JSON.stringify(tapFile)};`,
   `const LAND = ${JSON.stringify(LAND)};`,
@@ -1641,6 +1640,9 @@ if (single) {
     leafletFile,
     lateFile,
     townFile,
+    cityFile,
+    tripFile,
+    actFile,
     ownFile,
     tapFile,
     skyFile,

@@ -185,7 +185,7 @@ export async function drawn(page, { taps = true } = {}) {
       () =>
         typeof loadTap === 'function' &&
         Promise.race([
-          loadTap().catch(() => {}),
+          Promise.allSettled([loadCode(), loadTap()]),
           new Promise((_, no) =>
             setTimeout(() => no(Error('the last script never came: { taps: false }?')), 30000),
           ),
