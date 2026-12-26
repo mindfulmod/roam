@@ -308,7 +308,11 @@ function cityCost(
       /^(Canada|United States)$/.test(c.country),
     rooms = Math.ceil(people / (family ? 4 : 2)),
     cars = carsFor(people),
-    d = dailyUSD(c);
+    d = dailyUSD(c),
+    // Nights in mountain huts have their own price, dinner and breakfast in (src/walks.js).
+    huts = cmnHutCost(c, days, people, nights),
+    beds = nights - (huts?.n || 0),
+    fed = huts?.n || 0;
   // A safari park: the fee of that month, not the year's average, and the vehicle with its guide,
   // shared by up to six (data/safari.json).
   const park = COSTS.safari?.[c.id],
@@ -316,8 +320,12 @@ function cityCost(
     drives = park ? Math.max(1, days - 1) * Math.ceil(people / 6) : 0;
   const parts = {
     travel: o ? wayUSD(o, f, people + kdLap(o, c, f)) : [0, 0],
-    stay: [(dorm || k.hotel[0]) * rooms * nights, k.hotel[1] * rooms * nights],
-    daily: d.map((n) => (n + fee) * people * days),
+    stay: [(dorm || k.hotel[0]) * rooms * beds, k.hotel[1] * rooms * beds].map(
+      (n, i) => n + (huts?.stay[i] || 0),
+    ),
+    daily: d.map(
+      (n, i) => (n + fee) * people * (days - fed) + (huts?.daily[i] || 0) * people * fed,
+    ),
     ski: swCost(c, days, people),
     parks: fwCost(c, people),
     safari: park ? park.jeep.map((n) => n * drives) : [0, 0],
@@ -335,6 +343,7 @@ function cityCost(
     people,
     rooms,
     dorm,
+    huts,
     family,
     fee,
     parts,
@@ -838,12 +847,14 @@ function tripCost() {
     plus(
       add(
         'stay',
-        x.dorm && !own ? 'Hostel' : 'Hotel',
+        x.huts && !own ? 'Huts and hotel' : x.dorm && !own ? 'Hostel' : 'Hotel',
         own
           ? 'your own hotel amount'
-          : x.dorm
-            ? `a hostel bed · about ${cash(x.dorm)} a night`
-            : `${x.rooms} ${x.family ? 'family ' : ''}room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`,
+          : x.huts
+            ? `${x.huts.n} nights in huts, dinner and breakfast in · ${nights - x.huts.n} in town`
+            : x.dorm
+              ? `a hostel bed · about ${cash(x.dorm)} a night`
+              : `${x.rooms} ${x.family ? 'family ' : ''}room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`,
         stay,
       ),
     );

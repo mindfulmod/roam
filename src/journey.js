@@ -349,11 +349,12 @@ const JN_DOORS = {
   buddha: ['temple', 'In the Buddha’s footsteps', 'India and Nepal: four holy places'],
   kumano: ['torii', 'Walk the Kumano Kodo', 'Japan: half a day, or more'],
   shikoku: ['temple', 'Walk Shikoku’s temples', 'Japan: the first 5, 10 or 17'],
+  tmb: ['peak', 'Walk around Mont Blanc', 'Hut to hut: 4, 7 or 11 days'],
 };
-const jnDoors = (ids = Object.keys(JN_DOORS)) =>
+const jnDoors = (ids = Object.keys(JN_DOORS).filter((id) => id !== 'tmb')) =>
   !ids.length
     ? ''
-    : `<nav class="jn-doors" aria-label="Plan a pilgrimage">${ids
+    : `<nav class="jn-doors" aria-label="Plan a long walk or pilgrimage">${ids
         .map((id) => {
           const [ico, t, s] = JN_DOORS[id];
           return `<a href="#/journey/${id}">${icon(ico)}<span><b>${t}</b><small>${s}</small></span>${icon('arrow')}</a>`;
@@ -364,6 +365,7 @@ const JN_NEAR = {
   buddha: ['bodh-gaya', 'varanasi', 'kushinagar', 'lumbini'],
   kumano: ['osaka', 'kyoto', 'koyasan'],
   shikoku: ['naoshima', 'kobe'],
+  tmb: ['geneva', 'annecy'],
 };
 // The city is where the journey itself is, not just a train ride from it.
 const jnStartsHere = (c) =>
@@ -383,5 +385,14 @@ function jnSearchHtml(q) {
   if (/\b(kumano|hongu|nachi)\b/i.test(q)) return jnDoors(['kumano']);
   if (/\b(shikoku|henro|ohenro|88 temples?)\b/i.test(q)) return jnDoors(['shikoku']);
   if (/\b(buddh\w*|bodh ?gaya|sarnath|kushinagar|lumbini)\b/i.test(q)) return jnDoors(['buddha']);
+  if (
+    /\b(tmb|tour (du|de|of|around) (the )?mont|mont blanc (tour|hike|trek|walk)|hut[ -]to[ -]hut|hut (hike|trek|walk))/i.test(
+      q,
+    )
+  )
+    return jnDoors(['tmb']);
+  const gone = /\b(alta via|haute route|walker.?s haute)\b/i.exec(q);
+  if (gone)
+    return `<p class="sg-none">The ${/alta/i.test(gone[1]) ? 'Alta Via' : 'Haute Route'} isn’t here yet. This one is:</p>${jnDoors(['tmb'])}`;
   return /\bpilgrim/i.test(q) ? jnDoors() : '';
 }

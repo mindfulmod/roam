@@ -287,6 +287,9 @@ function isTripActs() {
 // What being fetched off the mountain costs a visitor, where the health authority says.
 function isRescue() {
   const r = S.trip.map((id) => C[id]).find((c) => swHere(c) && c.ski?.rescue)?.ski.rescue;
+  const walk = cmnLive().find((st) => st.d.rescue);
+  if (!r && walk)
+    return `<p class="en-warn">${icon('ambulance')}<span>${esc(walk.d.rescue.say)} ${external(walk.d.src[walk.d.rescue.src][1], 'Source ↗')}</span></p>`;
   return r
     ? `<p class="en-warn">${icon('ambulance')}<span>${esc(r.say)} ${external(r.url, 'Source ↗')}</span></p>`
     : '';
