@@ -357,9 +357,14 @@ for (const type of ['click', 'submit', 'change'])
       // It opens a sheet of the last script: asked for beside the rest, not after it.
       if (t.closest(TAP_OPENS)) loadTap().catch(() => {});
       heldTaps.set(type, () => {
+        if (type === 'click') {
+          const on = t.closest('[data-action]');
+          return (t.isConnected ? t : on && tapAgain(on))?.dispatchEvent(
+            new MouseEvent('click', e),
+          );
+        }
         if (!t.isConnected) return;
-        if (type === 'click') t.dispatchEvent(new MouseEvent('click', e));
-        else if (type === 'submit') t.requestSubmit(e.submitter);
+        if (type === 'submit') t.requestSubmit(e.submitter);
         else t.dispatchEvent(new Event('change', { bubbles: true }));
       });
       if (first)
