@@ -83,3 +83,20 @@ async function caTry() {
       `${caHow()} Then lock your phone: if nothing shows within 15 minutes, turn on alerts in your calendar’s settings.`,
     );
 }
+
+// True once the file has been handed over. On an iPhone's home screen app a download goes nowhere
+// you can see, so there it is the share sheet; Chrome refuses to share .ics files, so elsewhere it
+// is a download, which the phone offers to open.
+async function caHand(events, name) {
+  const text = caFile(events),
+    file = new File([text], name, { type: 'text/calendar' });
+  if (navigator.standalone && navigator.canShare?.({ files: [file] }))
+    try {
+      await navigator.share({ files: [file] });
+      return true;
+    } catch (e) {
+      if (e?.name === 'AbortError') return false;
+    }
+  download(name, text, 'text/calendar');
+  return true;
+}

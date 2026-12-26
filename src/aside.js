@@ -149,20 +149,6 @@ function qtAwayTicket(t) {
   );
 }
 
-// Brings one back. The plan that was open waits, and is remembered.
-function qtTake(p) {
-  const open = S.trip.length ? new Set(S.aside.map((x) => x.id)) : null;
-  if (!asTake(p.id)) return;
-  const kept = S.hush.kept || {};
-  S.saved = [...new Set([...S.saved, ...(kept.saved || [])])];
-  S.shops = [...new Set([...S.shops, ...(kept.shops || [])])];
-  S.hush = {
-    ...S.hush,
-    kept: { saved: [], shops: [] },
-    was: (open && S.aside.find((x) => !open.has(x.id))?.id) || '',
-  };
-  persist();
-}
 // Away from the page that shows it, to a home that says nothing of it.
 function qtPutAway() {
   if (!qtShut()) return;
