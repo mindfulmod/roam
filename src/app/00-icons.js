@@ -316,6 +316,11 @@ const ICONS = {
   lift: { d: 'M5 3h14v18H5Z', a: 'M9 10.5l3-3.2 3 3.2M9 13.5l3 3.2 3-3.2' },
   // Travel insurance (src/insure.js): a peak with a snow cap, waves, a dive mask, a paraglider's
   // wing, a scooter.
+  // Dolomite towers: Alta Via 1.
+  towers: {
+    d: 'M2.5 20 5.5 13V8l1.8-2.2L9 8v4l1.4-1V5.2l2-2.7 2 2.7V11l1.5 1V8.6l1.6-1.9 1.6 1.9V13l2.4 7Z',
+    a: 'M12.4 2.5v7',
+  },
   peak: { d: 'M2.5 20 9.5 6.5l4.2 7.6 2.6-3.6 5.2 9.5Z', a: 'M7.5 10.4 9.5 6.5l2 3.9' },
   wave: {
     d: 'M2.5 9.5c2.4 0 2.4-2.5 4.75-2.5S9.6 9.5 12 9.5s2.4-2.5 4.75-2.5 2.35 2.5 4.75 2.5',
