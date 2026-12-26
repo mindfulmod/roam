@@ -207,11 +207,13 @@ function cwReadyRow() {
   const more = `<ul class="ez-rows cw-ready">${days
     .map(({ i, c }) => {
       const x = cwInfo(c);
-      return `<li><span class="sl-rc"><b>Day ${i + 1} · ${esc(c.name)}</b>${x ? `<small>${esc(`${CW_WAY[x.way][1]} · ${cwPrice(c, x).local}`)}</small>` : ''}</span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="wash">How it works</button></li>`;
+      const how = x ? `${CW_WAY[x.way][1]} · ${cwPrice(c, x).local}` : 'How it works';
+      // One wash day: the row has its day and city already.
+      return days.length > 1
+        ? rdGo(c.id, 'wash', `Day ${i + 1} · ${c.name}`, how)
+        : rdGo(c.id, 'wash', how);
     })
-    .join(
-      '',
-    )}</ul><p class="rm-tip">${icon('bag')}<span>Pack for a week, then wash: half the case</span></p>`;
+    .join('')}</ul><p class="rm-tip">${icon('bag')}<span>Pack for a week only</span></p>`;
   return { id: 'wash', ico: 'shirt', title: 'Wash day', short: cwDayWords(days), more };
 }
 

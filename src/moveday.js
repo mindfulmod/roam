@@ -656,7 +656,9 @@ function tvReadyRow() {
     short: !todo.length
       ? 'Tickets kept'
       : open
-        ? `${open} of ${todo.length} open to book`
+        ? todo.length === 1
+          ? 'Open to book now'
+          : `${open} of ${todo.length} open to book`
         : later || `${todo.length} to book`,
     more: `<ul class="lv-list tv-seats">${moves
       .map(
@@ -672,7 +674,7 @@ function tvReadyRow() {
       )
       .join(
         '',
-      )}</ul>${rise ? `<p class="en-note">${icon('coin')}<span>${esc(TV_RISE[1])}: book before then to keep today's price.</span></p>` : ''}${moves.some((m) => m.l.big && tvKit(m.a).big) ? `<p class="en-note">${icon('bag')}<span>${esc(tvKit(moves[0].a).big)}</span></p>` : ''}`,
+      )}</ul>${rise ? `<p class="en-note">${icon('coin')}<span>${esc(TV_RISE[1])}</span></p>` : ''}${moves.some((m) => m.l.big && tvKit(m.a).big) ? `<p class="en-note">${icon('bag')}<span>${esc(tvKit(moves[0].a).big)}</span></p>` : ''}`,
   };
 }
 

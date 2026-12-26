@@ -755,8 +755,8 @@ function tkReadyRow() {
     id: 'tickets',
     ico: 'ticket',
     title: 'Your tickets',
-    short: n ? `${n} kept on this phone` : 'QR codes and bookings in one place',
-    more: `<p>A screenshot of each one, ready with no signal.${rdDayList().some((d) => d.to && tvLeg(d.city, d.to)?.opens === 'ex') ? ' On the Shinkansen, each of you needs your own.' : ''}</p><div class="fd-actions"><button type="button" class="btn light small" data-action="tk-pouch">${icon('ticket')} ${n ? 'Open my tickets' : 'Add a ticket'}</button></div>`,
+    short: n ? `${n} kept on this phone` : 'QR codes and bookings, ready with no signal',
+    more: `${rdDayList().some((d) => d.to && tvLeg(d.city, d.to)?.opens === 'ex') ? '<p>On the Shinkansen, each of you needs your own.</p>' : ''}<div class="fd-actions"><button type="button" class="btn light small" data-action="tk-pouch">${icon('ticket')} ${n ? 'Open my tickets' : 'Add a ticket'}</button></div>`,
   };
 }
 

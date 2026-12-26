@@ -54,14 +54,22 @@ function poReadyRow() {
   const where = [...new Set(all.map((x) => x.c.country))];
   const short = `${PO_KIND[kinds[0]]}${kinds.length > 1 ? ` +${kinds.length - 1}` : ''} in ${listNames(where.slice(0, 2))}${where.length > 2 ? ` +${where.length - 2}` : ''}`;
   const notes = [...new Set(all.map((x) => poNote(x.c)).filter(Boolean))];
-  const more = `<ul class="ez-rows po-ready">${all
-    .map(
-      (x) =>
-        `<li><span class="sl-rc"><b>${esc(x.c.name)}</b><small>${esc(x.kinds.map((k) => PO_KIND[k]).join(' · '))}</small></span></li>`,
-    )
-    .join(
-      '',
-    )}</ul>${notes.map((n) => `<p class="rm-tip">${icon('info')}<span>${esc(n)}</span></p>`).join('')}<p class="rm-tip">${icon('pill')}<span>Have hay fever? Bring your usual tablets and start them a few days before.</span></p>`;
+  // Cities with the same pollen share a line; one kind in every city is on the row already.
+  const by = new Map();
+  for (const x of all) {
+    const say = x.kinds.map((k) => PO_KIND[k]).join(' · ');
+    by.set(say, [...(by.get(say) || []), x.c.name]);
+  }
+  const more = `${
+    by.size > 1 || kinds.length > 1 || all.length < pkStops().length
+      ? `<ul class="ez-rows po-ready">${[...by]
+          .map(
+            ([say, names]) =>
+              `<li><span class="sl-rc"><b>${esc(listNames(names))}</b><small>${esc(say)}</small></span></li>`,
+          )
+          .join('')}</ul>`
+      : ''
+  }${notes.map((n) => `<p class="rm-tip">${icon('info')}<span>${esc(n)}</span></p>`).join('')}<p class="rm-tip">${icon('pill')}<span>Start your usual tablets a few days before</span></p>`;
   return { id: 'pollen', ico: 'leaf', title: 'Hay fever', short, more };
 }
 function poPackRows() {

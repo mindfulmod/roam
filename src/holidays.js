@@ -349,12 +349,15 @@ function hdReadyRow() {
       ? `${names.slice(0, 2).join(', ')} +${names.length - 2}`
       : listNames(names);
   const many = new Set(days.map((d) => d.city?.id)).size > 1;
+  // Each weekly rule once, with the countries it is true for. Alone on the row, it is said there.
+  const rules = new Map();
+  for (const [n, ks] of week) for (const k of ks) rules.set(k, [...(rules.get(k) || []), n]);
   const more = `${hits.length ? `<ul class="hd-list">${hits.map((x) => (x.s ? hdSeasonRow(x.s, many ? x.city.name : '') : x.f ? hdFestRow(x.f, x.date, many ? x.city.name : '') : x.q ? hdSoonRow(x.q, many ? x.city.name : '') : hdDayRow(x.city, x.h, many ? x.city.name : ''))).join('')}</ul>` : ''}${[
-    ...week,
+    ...(!hits.length && rules.size === 1 && week.size === 1 ? [] : rules),
   ]
     .map(
-      ([n, ks]) =>
-        `<p class="hd-wk">${icon(HD_WEEK[ks[0]][0])}<span><b>${esc(ks.map((k) => HD_WEEK[k][1]).join(' · '))}</b>${week.size > 1 ? `<small>${esc(n)}</small>` : ''}</span></p>`,
+      ([k, ns]) =>
+        `<p class="hd-wk">${icon(HD_WEEK[k][0])}<span><b>${esc(HD_WEEK[k][1])}</b>${week.size > 1 ? `<small>${esc(listNames(ns))}</small>` : ''}</span></p>`,
     )
     .join('')}`;
   return {

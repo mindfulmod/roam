@@ -269,15 +269,28 @@ function wxReadyRow() {
         : what.cold.length
           ? 'snow'
           : 'umbrella';
-  // The same words for every stop are said once, above their months.
-  const says = stops.map((s) => wxSay(s.c, s.months)),
-    one = stops.length > 1 && new Set(says).size === 1 && says[0];
+  // Cities with the same words share a line; a calm one has nothing to get ready for. The months
+  // are drawn only for a stay that runs over more than one: Pack has each city's highs and lows.
+  const by = new Map();
+  for (const s of stops) {
+    const say = wxSay(s.c, s.months);
+    if (say !== 'Calm') by.set(say, [...(by.get(say) || []), s]);
+  }
+  const every = by.size === 1 && [...by.values()][0].length === stops.length;
   return {
     id: 'weather',
     ico,
     title: wxTitle(what),
     short,
-    more: `${one ? `<p class="rm-tip">${icon(ico)}<span>${esc(one)}, in every city</span></p>` : ''}${stops.map((s, i) => `<div class="wx-city mini"><b>${esc(s.c.name)}${one ? '' : `<small>${esc(says[i])}</small>`}</b>${wxStrip(s.c, s.months, true)}</div>`).join('')}<button class="btn light small" data-action="wx-open" data-id="trip">${icon(ico)} What to do on the day</button>`,
+    more: `${every && [...by.keys()][0] === short ? '' : `<ul class="ez-rows wx-says">${[...by].map(([say, xs]) => `<li><span class="sl-rc"><b>${every ? esc(say) : esc(listNames(xs.map((s) => s.c.name)))}</b>${every ? '' : `<small>${esc(say)}</small>`}</span></li>`).join('')}</ul>`}${stops
+      .filter((s) => s.months.size > 1)
+      .map(
+        (s) =>
+          `<div class="wx-city mini"><b>${esc(s.c.name)}</b>${wxStrip(s.c, s.months, true)}</div>`,
+      )
+      .join(
+        '',
+      )}<button class="btn light small" data-action="wx-open" data-id="trip">${icon(ico)} What to do on the day</button>`,
   };
 }
 

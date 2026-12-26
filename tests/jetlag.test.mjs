@@ -38,7 +38,7 @@ test('body clock: Toronto to Tokyo in Ready to go', async () => {
   const row = page.locator('[data-keep="rd-body"]');
   // July: Toronto is UTC-4, Tokyo UTC+9. The body goes 11 h later, about 1.5 h a day.
   assert.match(await row.locator('.rd-short').textContent(), /^Tokyo \+13 h · about 8 days/);
-  await row.locator('summary').click();
+  await row.locator(':scope > summary').click();
   const nights = await row.locator('.jl-nights b').allTextContents();
   assert.deepEqual(nights, ['12 am', '1 am', '2 am'], 'later each night going west in body time');
   assert.match(await row.locator('.jl-plane').textContent(), /9 am–6 pm Toronto time/);
@@ -53,7 +53,7 @@ test('body clock: Toronto to Tokyo in Ready to go', async () => {
   await page.reload();
   await page.waitForSelector('.rd-ready');
   await openReady(page);
-  await page.locator('[data-keep="rd-body"] summary').click();
+  await page.locator('[data-keep="rd-body"] > summary').click();
   assert.equal(await page.inputValue('#jl-land'), '09:30');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   assert.deepEqual(page.errors, []);
@@ -91,7 +91,7 @@ test('body clock: east to Paris, and nothing for a short hop', async () => {
   await openReady(page);
   const row = page.locator('[data-keep="rd-body"]');
   assert.match(await row.locator('.rd-short').textContent(), /^Paris \+6 h · about 6 days/);
-  await row.locator('summary').click();
+  await row.locator(':scope > summary').click();
   assert.deepEqual(await row.locator('.jl-nights b').allTextContents(), ['10 pm', '9 pm', '8 pm']);
   // Flying east: low light in the morning, daylight from late morning.
   assert.match(

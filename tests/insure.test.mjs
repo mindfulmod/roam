@@ -69,7 +69,7 @@ test('Ready to go: B.C. pays $75, care costs, bungee in Queenstown, all the days
   assert.match(text, /Care for a visitor/);
   assert.match(await page.textContent('.is-act'), /Kawarau Bridge Bungy/);
   assert.match(text, /All 1\d days/);
-  assert.match(text, /Does it cover bungee or paragliding\?/);
+  assert.match(text, /Bungee or paragliding\?/);
   assert.equal(
     await page.getAttribute('.is-wrap .mv-fine a:last-child', 'href'),
     'https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/managing-your-msp-account/leaving-bc-temporarily',
@@ -88,7 +88,8 @@ test('Ready to go: Cuba warns about the advice level; Nova Scotia pays nothing f
   const text = await open(page);
   assert.match(text, /\$525 a day.*nothing for a clinic visit/);
   assert.match(await page.textContent('.is-wrap .en-warn'), /Cuba/);
-  assert.doesNotMatch(text, /All \d+ days/);
+  // Too short to be a line of its own; the question for a card plan still names the days.
+  assert.doesNotMatch(text, /All \d+ days(?!\?)/);
   assert.deepEqual(page.errors, []);
 });
 

@@ -149,6 +149,7 @@ div.rd-row {
   letter-spacing: 0.04em;
 }
 .rd-places .inline-link {
+  text-align: left;
   font-size: inherit;
 }
 /* The tick, as on day stops. */
@@ -792,4 +793,88 @@ div.rd-row {
 }
 a.nu-main {
   text-decoration: none;
+}
+
+/* A line that opens a city's card: the whole row is the button, so it needs no words of its own. */
+.rd-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rd-go > .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.rd-row .ez-rows:has(> li > .rd-go) {
+  gap: 0;
+  padding-bottom: 4px;
+}
+.rd-row li + li > .rd-go {
+  border-top: 1px dashed var(--perf);
+  border-image: var(--row-t);
+}
+.rd-lab {
+  margin: 10px 0 2px;
+  font-size: 14px;
+  color: var(--muted);
+}
+/* Card or cash: a road from a card to coins, the marker nearer the one you use more. */
+.rd-pay > summary {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  list-style: none;
+  cursor: pointer;
+}
+.rd-pay > summary::-webkit-details-marker {
+  display: none;
+}
+.rd-pay > summary > .icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.5;
+  transition: transform 0.2s;
+}
+.rd-pay[open] > summary > .icon {
+  transform: rotate(180deg);
+}
+.rd-pay > p {
+  margin: 0 0 10px;
+}
+.rd-pay-pic {
+  width: 96px;
+  height: 28px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.rd-pay-pic .road {
+  stroke: var(--muted);
+}
+.rd-pay-pic .mark {
+  fill: var(--teal-fill);
+  stroke: var(--teal-fill);
+}
+@media (max-width: 359px) {
+  .rd-pay > summary {
+    grid-template-columns: 68px 1fr auto;
+  }
+  .rd-pay-pic {
+    width: 68px;
+  }
 }

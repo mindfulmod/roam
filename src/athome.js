@@ -169,8 +169,7 @@ function hmReadyRow() {
     ([k, label]) =>
       `<button type="button" class="hm-chip${k === hmPlan() ? ' on' : ''}" data-action="hm-plan" data-key="${k}" aria-pressed="${k === hmPlan()}">${esc(label)}</button>`,
   ).join('');
-  const long = rdDates()?.span >= 14;
-  const more = `<div class="hm">${far ? `<h5>${icon('clock')}Good time to call</h5>${hmLanesHtml(c, t.diff, t.home)}${hmCallLine(c, t.diff, t.home)}` : ''}<h5>${icon('phone')}I'm OK, how often?</h5><div class="hm-chips" role="group" aria-label="How often you check in">${chips}</div><button type="button" class="btn light small" data-action="hm-route">${icon('share')} Send home my route</button>${long ? `<p class="hm-tip">${icon('cup')}<span>Long trip: plan a slow day each week.</span></p>` : ''}<p class="hm-fine">Sent from your phone. No link, no location.</p></div>`;
+  const more = `<div class="hm">${far ? `<h5>${icon('clock')}Good time to call</h5>${hmLanesHtml(c, t.diff, t.home)}${hmCallLine(c, t.diff, t.home)}` : ''}<h5>${icon('phone')}I'm OK, how often?</h5><div class="hm-chips" role="group" aria-label="How often you check in">${chips}</div><button type="button" class="btn light small" data-action="hm-route">${icon('share')} Send home my route</button><p class="hm-fine">No link, no location.</p></div>`;
   return { id: 'home', ico: 'home', title: 'Home', short, more, auto: Boolean(plan) };
 }
 

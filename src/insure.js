@@ -331,6 +331,9 @@ function isReadyRow() {
         ? `${prov.name} pays ${isCad(prov.day)} a day at most`
         : 'Your plan pays little abroad';
 
+  // The row has the amount already.
+  const paid = !acts.length && abroad && prov?.day && prov.out !== 0;
+
   // Tiles: care costs in each country (cheapest last), and the flight home.
   const tiles = [];
   if (abroad) {
@@ -347,13 +350,11 @@ function isReadyRow() {
   // What it must cover, for this trip.
   const far = k.filter(([, g]) => isFar(g)).map(([n]) => n);
   const must = [
-    ['health', 'Hospital and doctor', 'Pays them for you, so you don’t pay first'],
+    ['health', 'Hospital and doctor', 'The insurer pays the bill, not you'],
     [
       'plane',
       'Flight home if you’re sick',
-      far.length
-        ? `Most of all in ${listNames(far)}: far from big hospitals`
-        : 'Or to a better hospital',
+      far.length ? `Most of all in ${listNames(far)}: far from big hospitals` : '',
     ],
     ...acts.map(({ act, places }) => [
       act.ico,
@@ -364,14 +365,14 @@ function isReadyRow() {
         .join(' · ')}${places.length > 2 ? ` +${places.length - 2}` : ''} · ${act.ask}`,
       'is-act',
     ]),
-    span > 15 ? ['calendar', `All ${span} days`, 'Some plans stop after 15'] : null,
-    ['receipt', 'Cancelling', 'Worth it if you’ve paid a lot you can’t get back'],
-    ['info', 'A health condition?', 'Tell them, and get the yes in writing'],
+    span > 15 ? ['calendar', `All ${span} days`, 'Some stop at 15'] : null,
+    ['receipt', 'Cancelling', ''],
+    ['info', 'Your health conditions', 'Get the yes in writing'],
   ].filter(Boolean);
   const list = `<ul class="is-must">${must
     .map(
       ([ico, t, s, cls]) =>
-        `<li${cls ? ` class="${cls}"` : ''}>${icon(ico)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></li>`,
+        `<li${cls ? ` class="${cls}"` : ''}>${icon(ico)}<span><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span></li>`,
     )
     .join('')}</ul>`;
 
@@ -382,11 +383,11 @@ function isReadyRow() {
     : '';
 
   // A credit card plan: four questions to ask.
-  const card = `<details class="is-card" data-keep="is-card"><summary>${icon('card')}<span><b>Have cover from a credit card?</b><small>Ask these</small></span>${icon('down')}</summary><ul class="is-asks"><li>${icon('calendar')}<span>Does it cover all ${span ? `${span} days` : 'the days'}? <small>Cards often stop at 15 to 25</small></span></li><li>${icon('friends')}<span>Any age limit? <small>Often less from 65</small></span></li>${acts.length ? `<li>${icon(acts[0].act.ico)}<span>Does it cover ${esc(listNames(acts.map((a) => a.act.word)))}?</span></li>` : ''}<li>${icon('phone')}<span>Do you pay the hospital for me?</span></li></ul><p class="en-calm">${icon('phone')}Call the number on the back of the card.</p></details>`;
+  const card = `<details class="is-card" data-keep="is-card"><summary>${icon('card')}<span><b>Covered by a credit card?</b><small>Call the number on the back</small></span>${icon('down')}</summary><ul class="is-asks"><li>${icon('calendar')}<span>${span ? `All ${span} days` : 'Every day'}? <small>Many stop at 15 to 25</small></span></li><li>${icon('friends')}<span>My age? <small>Often less from 65</small></span></li>${acts.length ? `<li>${icon(acts[0].act.ico)}<span>${esc(listNames(acts.map((a) => a.act.word)).replace(/^./, (x) => x.toUpperCase()))}?</span></li>` : ''}<li>${icon('phone')}<span>Do you pay the hospital for me?</span></li></ul></details>`;
 
   const fine = `<p class="mv-fine">Checked ${IS_CHECKED} · ${external(IS_GC, 'travel.gc.ca ↗')}${prov ? ` · ${external(prov.url, prov.name + ' ↗')}` : home === 'United States' ? ` · ${external(IS_MEDICARE, 'Medicare ↗')}` : ''}${abroad ? ' · Care costs are our rough guide' : ''}</p>`;
 
-  const more = `<div class="is-wrap"><p class="is-say">${icon('shield')}<span>${esc(isHomeLine(home, prov, abroad))}</span></p>${tiles.length ? `<h5 class="is-h">Care for a visitor</h5><ul class="en-tiles is-tiles">${tiles.join('')}</ul>` : ''}<h5 class="is-h">Make sure it covers</h5>${list}${isRescue()}${warn}${card}${typeof hpInsRow === 'function' ? hpInsRow() : ''}${fine}</div>`;
+  const more = `<div class="is-wrap"><p class="is-say">${icon('shield')}<span>${esc(paid ? 'In hospital, and never up front.' : isHomeLine(home, prov, abroad))}</span></p>${tiles.length ? `<h5 class="is-h">Care for a visitor</h5><ul class="en-tiles is-tiles">${tiles.join('')}</ul>` : ''}<h5 class="is-h">Make sure it covers</h5>${list}${isRescue()}${warn}${card}${typeof hpInsRow === 'function' ? hpInsRow() : ''}${fine}</div>`;
   return {
     id: 'insurance',
     ico: 'shield',

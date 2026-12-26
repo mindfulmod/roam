@@ -106,7 +106,7 @@ test('Ready to go: train seats with the day each opens and the July fare rise', 
   const row = page.locator('details[data-keep="rd-seats"]');
   await row.waitFor();
   assert.match(await row.locator(':scope > summary').textContent(), /Train seats/);
-  assert.match(await row.locator(':scope > summary').textContent(), /1 of 1 open to book/);
+  assert.match(await row.locator(':scope > summary').textContent(), /Open to book now/);
   await row.locator(':scope > summary').click();
   const text = await row.textContent();
   assert.match(text, /Tokyo → Kyoto · Nozomi/);
