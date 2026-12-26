@@ -132,6 +132,12 @@ function rdDayListNow() {
     if (!next) continue;
     // By night you are still here all day: `night`, not `to`, is where you wake up tomorrow.
     const l = leg(c, next);
+    // Off the ship in the next city: a day of the cruise, not a train to book.
+    if (l.ship) {
+      const day = czBin(czDay(czNights()));
+      out.push({ city: next, items: [], day });
+      continue;
+    }
     out.push(l.night ? { city: c, items: [], night: next, leg: l } : { city: c, to: next, leg: l });
   }
   // Back where the trip began: a last morning, and the flight home.

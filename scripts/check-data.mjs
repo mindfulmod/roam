@@ -1823,6 +1823,11 @@ for (const id of meta.cityOrder) {
     for (const [c, x] of [...Object.entries(p.go), ...(p.town ? [['town', p.town]] : [])])
       if (!x.say || (x.min && !(x.min.length === 2 && x.min[0] > 0 && x.min[1] >= x.min[0])))
         err(`${w}: the way to ${c}`);
+      // A cruise that starts or ends here: the coach that day, its minutes and its price.
+      else
+        for (const r of [x.on, x.off])
+          if (r && !(r.say && r.min > 0 && r.usd > 0 && /^https:/.test(r.url || '')))
+            err(`${w}: the coach to or from ${c}`);
   }
   for (const [id, v] of Object.entries(s.views))
     if (s.ports[id] || !v.name || !v.say || !/^https:/.test(v.url || '')) err(`ports: view ${id}`);

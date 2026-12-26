@@ -29,6 +29,7 @@ const TV_ICON = {
   train: 'train',
   bus: 'bus',
   ferry: 'ship',
+  ship: 'ship',
   flight: 'plane',
   car: 'car',
   van: 'bus',
@@ -67,7 +68,9 @@ const tvKit = (c) => {
 const tvShow = (a, b) =>
   Boolean(tvLeg(a, b)) || !/flight|plane|connections|via/i.test(leg(a, b).mode);
 const tvLeg = (a, b) =>
-  (a && b && nightRide(a, b)?.pick && a.nights?.[b.id]) || a?.moves?.[b.id] || null;
+  czHop(a, b)
+    ? null
+    : (a && b && nightRide(a, b)?.pick && a.nights?.[b.id]) || a?.moves?.[b.id] || null;
 // A leg with published sailings (src/boats.js), the boats of one day, and how long yours is at sea.
 const btLeg = (a, b) => {
   const l = tvLeg(a, b);
@@ -87,6 +90,7 @@ const btMins = (a, b, date, at) =>
   (at != null && btSails(a, b, date).find((s) => nuMins(s[0]) === at)?.[1]) || null;
 // Where no facts are stored for a move, what it goes by, from the cities' own connections.
 function tvBy(a, b) {
+  if (czHop(a, b)) return 'ship';
   const l = tvLeg(a, b);
   if (l) return l.by;
   const { mode, known } = leg(a, b);
@@ -381,7 +385,7 @@ function tvStepHtml(ico, x, y, more, keep, now, open = false) {
 // `where` keeps the route's and the day's copies apart: radios of one name share one tick.
 function tvPickHtml(a, b, where) {
   const n = COSTS.nights?.[nightKey(a, b)];
-  if (!n || nightOnly(legKnown(a, b))) return '';
+  if (!n || czHop(a, b) || nightOnly(legKnown(a, b))) return '';
   const off = nightOff(a, b),
     on = !off && nightOn(a, b),
     day = legKnown(a, b)?.mode,

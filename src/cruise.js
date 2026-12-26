@@ -7,6 +7,9 @@
 //     to, back }: the port, or a name of your own, the city to spend the day in, and its hours. A sea
 //     day's `p` is what the ship sails past: a glacier (COSTS.cruise.views).
 //     It has its own date: moving the trip never moves it (czWarn says what no longer fits).
+//   - `end`: the port it ends in, when that is another one (Vancouver to Seward). Its city has to come
+//     next in the trip: then the ship is the move between the two (czHop), and the day you get off is
+//     that travel day, not one more day of the stay it sailed from.
 //   - Facts: data/ports.json. COSTS.ports has every port's name and cities; how to get to town comes
 //     with those cities' details (c.ports). A ride nobody publishes the minutes of says so.
 //   - Back on board an hour before the ship leaves, unless you typed another time; turn back for it by
@@ -36,6 +39,7 @@ function cleanCruise(z) {
     ship: name(z.ship),
     city: validCity(z.city) ? z.city : '',
     p: slug(z.p),
+    ...(COSTS.ports?.[z.end] && z.end !== z.p && { end: z.end }),
     day: validDate(z.day) ? z.day : '',
     gap: whole(z.gap ?? 1, 30),
     board: time(z.board),
@@ -70,6 +74,18 @@ const czTime = (t) => (t ? nuMins(t) : null);
 const czFrom = () =>
   S.startDate && S.cruise.day ? tpDays(tkFirstDay(S.cruise.city), S.cruise.day) : S.cruise.gap;
 const czNights = () => S.cruise.ports.length + 1;
+// Where a cruise ends in another city: that city, once it comes next in the trip.
+const czTo = () => {
+  const z = czOn(),
+    c = z?.end ? czPort(z.end).c : [],
+    next = z && (S.trip[S.trip.indexOf(z.city) + 1] || backOf(S));
+  return next !== z?.city && c.includes(next) && !c.includes(z.city) ? C[next] : null;
+};
+function czHop(a, b) {
+  return Boolean(b) && a?.id === S.cruise.city && czTo() === b;
+}
+// The days it takes of the stay it sails from.
+const czSpan = () => S.cruise.ports.length + (czTo() ? 1 : 2);
 
 // Day `k` of the cruise: 0 you board, the last you get off.
 function czDay(k) {
@@ -79,8 +95,26 @@ function czDay(k) {
   const home = C[z.city],
     date = S.startDate && S.cruise.day ? tpShift(z.day, k) : '',
     base = { k, date, city: home, name: czPort(z.p)?.n || shortName(home) };
-  if (k === 0) return { ...base, kind: 'on', to: czTime(z.sail) ?? 1020 };
-  if (k === n + 1) return { ...base, kind: 'off', at: czTime(z.off) ?? 480 };
+  if (k === 0)
+    return {
+      ...base,
+      kind: 'on',
+      to: czTime(z.sail) ?? 1020,
+      ride: home.ports?.[z.p]?.go[z.city]?.on,
+    };
+  if (k === n + 1) {
+    const to = czTo(),
+      ride = to?.ports?.[z.end]?.go[to.id];
+    return {
+      ...base,
+      kind: 'off',
+      name: czPort(z.end)?.n || base.name,
+      city: to || home,
+      at: czTime(z.off) ?? 480,
+      // From the dock to the city it ends near: the coach that meets ships, or the way there.
+      ride: ride && { say: ride.say, min: ride.min?.[1], url: to.ports[z.end].url, ...ride.off },
+    };
+  }
   const x = z.ports[k - 1];
   const view = x.sea && COSTS.cruise.views[x.p];
   if (x.sea) return { ...base, kind: 'sea', name: view?.name || 'At sea', view };
@@ -164,12 +198,26 @@ const czSub = (d) =>
     off: `In at ${lvClock(d.at)}`,
     port: `${lvClock(d.at)} to ${lvClock(d.back)}`,
   })[d.kind];
+// One day of it, as a day of the plan.
+function czBin(d) {
+  const items = d.kind === 'port' ? czPicks(d) : [];
+  return {
+    items,
+    hours: items.length ? plannedHours(items) : 0,
+    excursion: true,
+    label: '',
+    note: '',
+    rite: czTitle(d),
+    sub: czSub(d),
+    cz: d,
+  };
+}
 // The city's days with the cruise in them; the days around it keep what they can hold.
 function czSchedule(c, sch) {
   const z = czOn();
   if (!z || c.id !== z.city) return null;
   const from = czFrom(),
-    end = from + z.ports.length + 2,
+    end = from + czSpan(),
     kept = new Set(
       sch.bins
         .flatMap((b, i) => (b.agreed && (i < from || i >= end) ? b.items : []))
@@ -188,17 +236,7 @@ function czSchedule(c, sch) {
     bins: sch.bins.map((bin, i) => {
       const d = i >= from && i < end && czDay(i - from);
       if (d) {
-        const items = d.kind === 'port' ? czPicks(d) : [];
-        return {
-          items,
-          hours: items.length ? plannedHours(items) : 0,
-          excursion: true,
-          label: '',
-          note: '',
-          rite: czTitle(d),
-          sub: czSub(d),
-          cz: d,
-        };
+        return czBin(d);
       }
       const items = around.out.get(i);
       return bin.agreed ? bin : { ...bin, items: items || [], hours: plannedHours(items || []) };
@@ -232,7 +270,7 @@ function czEvents(day) {
   const z = S.cruise;
   if (d.kind === 'on') {
     const at = czTime(z.board) ?? d.to - CZ_BOARD,
-      ride = C[z.city].ports?.[z.p]?.go[z.city]?.min?.[1];
+      ride = d.ride?.min ?? C[z.city].ports?.[z.p]?.go[z.city]?.min?.[1];
     return [
       {
         at,
@@ -240,13 +278,28 @@ function czEvents(day) {
         ico: 'ship',
         id: 'cz-on',
         by: at - (ride ?? CZ_GUESS) - CZ_SPARE,
-        way: ride ? `${ride} min by taxi` : 'ride time not confirmed',
+        way: d.ride
+          ? d.ride.say
+          : !ride
+            ? 'ride time not confirmed'
+            : ride > 45
+              ? `allow ${durationLabel(ride)} to ${d.name}`
+              : `${ride} min by taxi`,
         needs: czNeeds('on'),
       },
     ];
   }
   if (d.kind === 'off')
-    return [{ at: d.at, title: 'Off the ship', ico: 'ship', id: 'cz-off', needs: czNeeds('off') }];
+    return [
+      {
+        at: d.at,
+        title: 'Off the ship',
+        ico: 'ship',
+        id: 'cz-off',
+        way: d.ride?.say,
+        needs: czNeeds('off'),
+      },
+    ];
   return [
     {
       at: d.back,
@@ -271,7 +324,9 @@ function czNextSay(d) {
         ? x.view
           ? `Tomorrow ${x.name}, from the ship`
           : 'Tomorrow at sea'
-        : 'Tomorrow, home port';
+        : S.cruise.end
+          ? `Tomorrow ${x.name}, off the ship`
+          : 'Tomorrow, home port';
 }
 // Before the ship is in, once you are back on it, and all day at sea; null while you are ashore.
 function czNow(today, mins) {
@@ -328,17 +383,27 @@ function czWarn() {
   const out = [],
     from = czFrom(),
     total = S.days[z.city] || C[z.city].days,
-    end = from + z.ports.length + 2,
+    end = from + czSpan(),
+    to = czTo(),
+    last = czPort(z.end),
     begun = S.startDate && tlToday() >= S.startDate,
     add = (say, fix) => out.push({ say, ...(fix && !begun && { fix }) });
+  if (last && !to && !last.c.includes(z.city))
+    add(
+      ...(czEndAt() < 0
+        ? [`We don’t know the way home from ${last.n} yet`]
+        : [`It ends in ${last.n}. Add ${shortName(C[last.c[0]])} for the way home`, 'fit']),
+    );
   if (from < 0 || from >= total)
     add(`You’re not in ${shortName(C[z.city])} the day it sails`, 'fit');
   else if (end > total) add('You’re home before the cruise is', 'fit');
+  else if (to && end < total)
+    add(`The plan is still in ${shortName(C[z.city])} after it sails`, 'fit');
   else {
     if (from === 0 && z.city === S.trip[0] && gwLand() === null)
       add('You land the day it sails. A late flight means missing it', 'sooner');
     const fly =
-      S.startDate && end === total && z.city === S.trip.at(-1) && rdDates()
+      S.startDate && !to && end === total && z.city === S.trip.at(-1) && rdDates()
         ? lvFlyAt(rdDates().last)
         : '';
     if (fly && nuMins(fly) - (czTime(z.off) ?? 480) < CZ_FLY)
@@ -346,6 +411,21 @@ function czWarn() {
   }
   return out;
 }
+// Where its last city goes in the trip: right after the one it sails from. -1 where we have no city
+// there, or you have been to it earlier in the trip.
+function czEndAt() {
+  const c = czPort(S.cruise.end)?.c || [],
+    from = S.trip.indexOf(S.cruise.city),
+    at = S.trip.findIndex((id) => c.includes(id));
+  return !c.length || (at >= 0 && at < from && !(at === 0 && from === S.trip.length - 1))
+    ? -1
+    : from + 1;
+}
+// The coaches to the first port and from the last, dollars each; null where nobody publishes one.
+const czCoach = () => {
+  const [on, off] = [czDay(0), czDay(czNights())].map((d) => d?.ride?.usd || 0);
+  return on || off ? { on, off } : null;
+};
 // The nights on board for the city's price: no hotel, the tips the line adds each night, and half a
 // day's spending on the days ashore (ours). The fare is its own line.
 const CZ_TIPS = 12, // euros a night, an adult: MSC, Mediterranean
@@ -362,6 +442,8 @@ function czCost(c, days, people, nights) {
     n,
     cz: true,
     stay: [tips, tips],
-    daily: dailyUSD(c).map((x) => (x * 0.5 * ports) / Math.max(1, n)),
+    daily: dailyUSD(c).map(
+      (x) => (x * 0.5 * ports + (czCoach()?.on || 0) + (czCoach()?.off || 0)) / Math.max(1, n),
+    ),
   };
 }

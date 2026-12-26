@@ -362,3 +362,166 @@ test('the Caribbean from Miami: a passport, small boats, an island with no page,
   assert.match(await ready(), /Hurricane season/);
   await done(page);
 });
+
+test('one way from Vancouver to Seward: a night in Anchorage after, the coach and its price, home from there', async () => {
+  const page = await phone(NOW, {
+    state: { budget: { origin: 'toronto', currency: 'CAD' } },
+    hash: '#/',
+    tz: 'America/Vancouver',
+  });
+  const ask = (q) => page.evaluate((x) => searchSuggest(x)?.[0], q);
+  for (const [q, label] of [
+    ['vancouver to seward cruise', 'A cruise from Vancouver to Seward'],
+    ['cruise from barcelona to rome', 'A cruise from Barcelona to Rome'],
+    ['cruise from fort lauderdale to miami', 'A cruise from Fort Lauderdale'],
+    ['cruise to santorini', 'Santorini'],
+  ])
+    assert.equal((await ask(q)).label, label, q);
+  const plan = await ask('cruise from vancouver to seward may 14 for 2');
+  assert.equal(plan.label, 'A cruise from Vancouver to Seward, Fri 14 May');
+  await page.evaluate((id) => lmGo(id), plan.id);
+  await page.waitForSelector('.trippage .wg-pace');
+  await page.click('.wg-pace');
+  await page.click('[data-action="cz-week"][data-n="1"]');
+  await page.waitForSelector('.cz-row');
+  const now = () =>
+    page.evaluate(() => [
+      S.trip,
+      S.days,
+      S.startDate,
+      S.cruise.end || '',
+      czWarn().map((x) => x.fix || x.say),
+    ]);
+  const fits = [
+    ['vancouver', 'anchorage'],
+    { vancouver: 8, anchorage: 1 },
+    '2027-05-13',
+    'seward',
+    [],
+  ];
+  assert.deepEqual(await now(), fits);
+  await page.click('[data-action="close-modal"]');
+  // The day off the ship is the move: Seward to Anchorage, no train to book.
+  const days = await page.evaluate(() =>
+    rdDayList().map((d) => `${d.city.id} ${d.day?.rite || ''}${d.to ? ' to' : ''}`),
+  );
+  assert.equal(days.length, 10);
+  assert.deepEqual(days.slice(-3), [
+    'vancouver Hubbard Glacier',
+    'anchorage Off the ship',
+    'anchorage ',
+  ]);
+  assert.match(await text(page, '.leg'), /Cruise to Seward/);
+  assert.match(
+    await text(page, '.cz-end'),
+    /Day 9 · 21 May · Off the ship.*Seward → Anchorage.*In at 5 am.*To Anchorage, about 2 h 30 min.*US\$99 each/,
+  );
+  const cost = await page.evaluate(() => {
+    const c = tripCost(),
+      with_ = c.lines.find((l) => /US\$99/.test(l.sub)).r[0],
+      was = S.cruise.end;
+    // The same days without a price for the coach.
+    const ride = C.anchorage.ports.seward.go.anchorage,
+      off = ride.off;
+    ride.off = { ...off, usd: 0 };
+    const without = tripCost().lines.find((l) => /half a day/.test(l.sub)).r[0];
+    ride.off = off;
+    return {
+      coach: Math.round(with_ - without),
+      hops: c.lines.some((l) => l.part === 'hops'),
+      fly: c.lines.find((l) => l.part === 'travel').sub,
+      beds: stopNights(0, new Date('2027-05-13T12:00:00')).map((d) => d.getDate()),
+      ways: plWaysClean(plWaysOfPhone()).cruise.end === was,
+    };
+  });
+  assert.deepEqual(cost, {
+    coach: 198,
+    hops: false,
+    fly: 'Toronto → Vancouver, home from Anchorage',
+    beds: [13, 14],
+    ways: true,
+  });
+  // Without the last city the plan says so, and one tap brings it back.
+  await page.evaluate(() => toggleTrip('anchorage'));
+  assert.deepEqual((await now())[4], ['fit', 'fit']);
+  await page.click('[data-action="cz-fix"]');
+  assert.deepEqual(await now(), fits);
+  // Longer in Vancouver than the ship waits.
+  await page.evaluate(() => {
+    S.days.vancouver = 10;
+    rerenderTrip();
+  });
+  assert.match(await text(page, '.wg-warn'), /still in Vancouver after it sails/);
+  await page.click('[data-action="cz-fix"]');
+  assert.deepEqual(await now(), fits);
+  // Pasted from a booking, and the other way round: from Whittier, with the coach to the ship.
+  const read = await page.evaluate(() =>
+    czRead(`May 19 Whittier, Alaska 8:30 PM
+May 20 Hubbard Glacier
+May 21 At sea
+May 26 Vancouver, Canada 7:30 AM`),
+  );
+  assert.deepEqual(
+    [read.p, read.end, read.sail, read.off],
+    ['whittier', 'vancouver', '20:30', '07:30'],
+  );
+  assert.deepEqual(
+    await page.evaluate(() =>
+      [
+        'May 19 Whittier',
+        'Day 2 Marseille 09:00',
+        'Sat 8 May 2027',
+        'Sept. 5, 2027',
+        '3rd June',
+      ].map(czReadDay),
+    ),
+    ['2027-05-19', '', '2027-05-08', '2027-09-05', '2027-06-03'],
+  );
+  const south = await page.evaluate(async (r) => {
+    Object.assign(S, { trip: ['anchorage'], days: { anchorage: 3 }, startDate: '2027-05-18' });
+    S.cruise = cleanCruise({ ...r, on: true, city: 'anchorage' });
+    czFit();
+    await loadCities(tripCities());
+    return [S.trip, S.days, czEvents('2027-05-19')[0].way, czCoach(), czWarn()];
+  }, read);
+  assert.deepEqual(south, [
+    ['anchorage', 'vancouver'],
+    { anchorage: 4, vancouver: 1 },
+    'Coach from downtown at noon, from the airport at 12:45 pm',
+    { on: 90, off: 0 },
+    [],
+  ]);
+  await done(page);
+});
+
+test('one way back to where the trip began: the last night is there', async () => {
+  const page = await phone(NOW);
+  const got = await page.evaluate(async () => {
+    Object.assign(S, {
+      trip: ['rome', 'barcelona'],
+      days: { rome: 3, barcelona: 2 },
+      startDate: '2027-05-03',
+      back: '',
+    });
+    S.cruise = cleanCruise({
+      on: true,
+      city: 'barcelona',
+      p: 'barcelona',
+      end: 'civitavecchia',
+      day: '2027-05-08',
+      ports: [{ sea: true }, { sea: true }],
+    });
+    const before = czWarn().map((x) => x.fix);
+    czFit();
+    await loadCities(tripCities());
+    return [before, S.back, S.days, czWarn(), rdDayList().map((d) => d.city.id)];
+  });
+  assert.deepEqual(got, [
+    ['fit', 'fit'],
+    'rome',
+    { rome: 3, barcelona: 4 },
+    [],
+    [...Array(4).fill('rome'), ...Array(4).fill('barcelona'), 'rome', 'rome'],
+  ]);
+  await done(page);
+});
