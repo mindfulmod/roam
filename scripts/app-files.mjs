@@ -110,7 +110,6 @@ export const FEATURE_FILES = [
   'src/sleep.js',
   'src/dusk.js',
   'src/winter.js',
-  'src/lightsheet.js',
   'src/winroads.js',
   'src/roadshut.js',
   'src/room.js',
@@ -376,7 +375,6 @@ export const OWN_FILES = [
 export const TAP_FILES = [
   'src/ticketform.js',
   'src/daysheet.js',
-  'src/lightsheet.js',
   'src/nownearsheet.js',
   'src/quicklist.js',
   'src/packsheet.js',
