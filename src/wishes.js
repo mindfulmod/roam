@@ -206,16 +206,18 @@ const IDEAS = {
     ids: 'berlin london taipei chiang-mai udaipur los-angeles portland ubud amsterdam singapore jaipur copenhagen warsaw lisbon',
   },
 };
-// "ski canada", "learn to ski in the alps", "niseko": a ski week in each town with lifts there, or an
+// "ski canada", "learn to ski in the alps", "aspen": a ski week in each town with lifts there, or an
 // honest "not here yet" beside the ones there are.
 const SW_WORD = new RegExp(` (?:${IDEAS.ski.words.join('|')}) `),
   SW_ELSE =
-    / (niseko|hakuba|furano|nozawa|aspen|vail|breckenridge|park city|jackson hole|telluride|mammoth|big sky|courchevel|meribel|val thorens|val d isere|tignes|verbier|st moritz|davos|st anton|kitzbuhel|ischgl|cervinia|cortina|big white|sun peaks|revelstoke|fernie|blue mountain|collingwood) /;
+    / (furano|aspen|vail|breckenridge|park city|jackson hole|telluride|mammoth|big sky|courchevel|meribel|val thorens|val d isere|tignes|verbier|st moritz|davos|st anton|kitzbuhel|ischgl|cervinia|cortina|big white|sun peaks|revelstoke|fernie|blue mountain|collingwood) /;
 function swAsk(q) {
   const t = ` ${q} `,
     gone = t.match(SW_ELSE)?.[1];
   if (!gone && !SW_WORD.test(t)) return null;
-  const ask = searchAsk(gone ? t.replace(SW_ELSE, ' ski ').trim() : q);
+  const ask = searchAsk(
+    gone ? `ski ${t.replace(SW_ELSE, ' ').replace(SW_WORD, ' ').trim()}`.trim() : q,
+  );
   if (!ask || !ask.ideas.includes('ski')) return null;
   const land = ask.country || ask.area,
     towns = (land ? cnCities(land) : []).filter((c) => ideaFits(c, 'ski', ask.month));
