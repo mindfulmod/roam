@@ -665,7 +665,9 @@ a.nu-main {
   padding: 0;
   list-style: none;
 }
+
 .cmn-facts b {
+  white-space: nowrap;
   color: var(--ink);
 }
 .jn-day li small.cmn-bed {

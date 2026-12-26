@@ -4,6 +4,9 @@
 
 // ---------------------------------------------------------------- one day, or one thing to do there
 let cmnOpen = '';
+// The walk whose page is open.
+const cmnHere = () => location.hash.split(/[/?]/)[2];
+const cmnSave = (id, x) => lvSet('tr-' + id, JSON.stringify({ ...cmnAll(id), ...x }));
 const cmnLinks = (st, keys) => jnLinks(keys, st.d.src);
 // Two stamps a day on the Camino, or one at each temple on Shikoku.
 function cmnStampsHtml(st, s) {

@@ -231,7 +231,12 @@ function hmOkText(cid, i) {
     n = rdDayList().length,
     mood = hmGet(hmMoodKey(tlToday()));
   const late = d?.night && nuTicked(tlToday()) != null,
-    where = d?.to || late ? `On my way to ${(d.to || d.night).name}` : `All good in ${C[cid].name}`;
+    trail = cmnTrail(tlToday()),
+    where = trail
+      ? `All good on ${trail.st.d.the}${trail.s.mute ? '. Often no signal here, so don’t worry if I’m quiet' : ''}`
+      : d?.to || late
+        ? `On my way to ${(d.to || d.night).name}`
+        : `All good in ${C[cid].name}`;
   return `${where}${mood === 'good' ? ' 🙂' : ''}. Day ${i + 1} of ${n}.`;
 }
 

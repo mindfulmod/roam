@@ -23,8 +23,6 @@ const CMN_CITIES = {
 const CMN_IDS = Object.keys(CMN_CITIES);
 const cmnCity = (id) => C[CMN_CITIES[id]];
 const cmnData = (id) => cmnCity(id)?.walk || null;
-// The walk whose page is open.
-const cmnHere = () => location.hash.split(/[/?]/)[2];
 
 const cmnMemo = {};
 function cmnAll(id) {
@@ -58,7 +56,6 @@ function cmnAll(id) {
   cmnMemo[id] = [text, out];
   return out;
 }
-const cmnSave = (id, x) => lvSet('tr-' + id, JSON.stringify({ ...cmnAll(id), ...x }));
 function cmnState(id) {
   const a = cmnAll(id),
     d = cmnData(id),
@@ -107,14 +104,6 @@ const cmnNights = (st) =>
         };
       })
     : [];
-// Tonight's bed on the trail: { n, ok, s } with no name before one is picked, or null in town.
-function cmnBed(day) {
-  for (const st of cmnLive()) {
-    const x = cmnNights(st).find((n) => n.day && n.day === day);
-    if (x) return { n: x.bed?.n || '', ok: Boolean(x.bed?.ok), s: x.s, st };
-  }
-  return null;
-}
 // The hut nights of a stay in this city, for its price: dinner, bunk and breakfast each, and the
 // little that is left to buy on those days.
 function cmnHutCost(c, days, people, nights) {
@@ -159,7 +148,7 @@ function cmnNext(today, mins) {
         rite: `#/journey/${st.id}?step=${x.id}`,
         title: cmnTitle(x),
         ico: 'walk',
-        way: `${far ? 'Tomorrow · ' : ''}${cmnKm(x.km)} · ${cmnHours(x)}${cmnUp(x)}`,
+        way: `${cmnKm(x.km)} · ${cmnHours(x)}${cmnUp(x)}`,
         needs: cmnNeeds(st, x),
         far,
       });
@@ -178,6 +167,39 @@ function cmnNext(today, mins) {
       };
   }
   return null;
+}
+// Today's hut-to-hut stage: { st, s, i, bed }, or null in town.
+function cmnTrail(date) {
+  for (const st of cmnLive().filter((x) => x.d.huts && x.from)) {
+    const i = tpDays(st.from, date),
+      s = st.way.stages[i];
+    if (s)
+      return { st, s, i, bed: cmnNights(st)[i]?.bed || null, sleeps: Boolean(cmnNights(st)[i]) };
+  }
+  return null;
+}
+// Today on the trail: tonight's bed, the way out, the cold at the top, and where the signal goes. The
+// town's shops, late streets and buses are somebody else's day (rdMoment in src/ready.js).
+function cmnTodayHtml(date, h) {
+  const t = cmnTrail(date);
+  if (!t) return '';
+  const { st, s, bed, sleeps } = t,
+    // Air cools by about 6.5 degrees for each 1,000 m.
+    cold = Math.round(((s.high[1] - C[st.city].height) * 6.5) / 1000),
+    row = (ico, b, small) =>
+      `<a class="rd-line hi-today" href="#/journey/${st.id}?step=${s.id}">${icon(ico)}<span><b>${esc(b)}</b><small>${esc(small)}</small></span></a>`;
+  return `<div class="hi-todaybox">${sleeps ? row('home', bed ? `Tonight: ${bed.n}` : 'No bed picked for tonight', bed ? `${bed.ok ? 'Booked' : 'Not booked yet'}${h < 17 ? ' · be there by 6 pm' : ''}` : h < 12 ? 'Ring a hut before you set off' : 'Ring a hut now') : ''}${h < 17 ? row('route', 'Tired, or a storm coming?', 'Turn back early. See the ways out') : ''}${h < 15 && cold > 4 ? row('thermo', `About ${cold}° colder at the top`, `${s.high[0]}, ${s.high[1].toLocaleString('en-CA')} m`) : ''}${h < 12 && s.mute ? row('phone', 'Often no phone signal today', 'Send your “I’m OK” before you go') : ''}</div>`;
+}
+// Where you are, for the message to someone at home (src/safe.js).
+function cmnWhere(date) {
+  const t = cmnTrail(date);
+  return t
+    ? [
+        `I’m walking ${t.st.d.the}. Today: ${cmnTitle(t.s)}.`,
+        t.bed && `Tonight: ${t.bed.n}${t.bed.ok ? '' : ' (not booked yet)'}.`,
+        `The day ends here: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.s.q)}`,
+      ].filter(Boolean)
+    : null;
 }
 // The free days around a walk from hut to hut. The day you land and the day you fly home hold two
 // short things in town, and a day between them what a day can hold; the rest waits for a longer stay.
@@ -309,11 +331,17 @@ const cmnReadyRows = () =>
   });
 // What belongs to the way picked, where a walk's ways differ.
 const cmnMine = (st, list) => list.filter((x) => !x.way || x.way.includes(st.wayId));
-const cmnBefore = (st) =>
-  jnDated(
+function cmnBefore(st) {
+  const nights = cmnNights(st),
+    // Every night booked: nothing left to say about beds.
+    slept = nights.length > 0 && nights.every((x) => x.bed?.ok),
+    list = cmnMine(st, st.d.before).filter((x) => !(slept && x.id === 'beds'));
+  return jnDated(
     // `opens` is a day bookings start, not a day to be done by.
-    cmnMine(st, st.d.before).map((x) =>
+    list.map((x) =>
       x.opens ? [{ ...x, date: 1 }, x.opens] : [x, st.from && tpShift(st.from, -x.by)],
     ),
     st.from,
-  );
+    // A date that has gone helps nobody.
+  ).map((x) => (x.late ? { ...x, when: 'as soon as you can' } : x));
+}

@@ -55,8 +55,28 @@ over to `cmnNext` and `cmnSchedule` when no Hajj or Umrah is on the trip.
 - To add a walk: its JSON file, its city in `CMN_CITIES`, its id in `scripts/build.mjs` and
   `scripts/check-data.mjs`, and a door in `JN_DOORS`.
 
+### Hut to hut: the Tour du Mont Blanc
+
+`#/journey/tmb` is the same page over `data/tmb.json`, kept in Chamonix's file (state `tr-tmb`). `huts`
+in the file turns on what a hut walk needs:
+
+- Ways share stages: `stages` has each once, and a way names them. Each has `up`, `down`, `high` (the
+  highest point), `out` (how to leave the trail there) and `mute` (no phone signal).
+- `beds` lists huts for each night. `own` books on its own site, `cash` takes no cards, `open` is the
+  hut's published season; a night outside it says "Shut that night". Leave out what a hut has not said.
+- The walk starts `gap` days into the stay, so nobody lands and sets off. `out` on a way means it ends
+  far from town: the next day is the ride back (`back-<way>` in `arrive`).
+- Hut nights cost `huts.bed` a person, dinner and breakfast in, not a hotel room (`cmnHutCost`).
+- On a trail day Today shows tonight's bed, the way out, the cold at the top and the signal, and none of
+  the town's lines (`cmnTodayHtml`). "Let someone know" says where the day ends.
+- `check-data` adds up each climb against the heights of both ends.
+
 Look again each year:
 
+- Tour du Mont Blanc: the French rules (booking every night, no wild camping, bags carried between huts;
+  in force from 1 June 2027 once local orders are signed), when huts open their bookings, their
+  seasons and prices, the closed hut at Croix du Bonhomme (2027 and 2028), the moved path near Prayon,
+  and the summer buses and lifts.
 - Camino: the Holy Year (next after 2027 is 2032), the Pilgrim's Office hours and rules, the Correos bag
   season and prices, the botafumeiro, and where the Pilgrim's Mass is held.
 - Kumano: the bus timetables (they change in April), the Dual Pilgrim rules and desk hours.
