@@ -408,7 +408,7 @@ document.addEventListener('click', (e) => {
     scrollTo(0, 0);
   } else if (action === 'br-ticket') {
     closeModal();
-    tkForm();
+    withTap(() => tkForm());
   } else if (action === 'br-fix') {
     brMark(day, id, Number(key));
     if (!brMissing().length) return closeModal('user');

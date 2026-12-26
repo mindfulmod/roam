@@ -294,6 +294,10 @@ const TAP_OPENS = [
   'fw-open', // a day at a theme park
   'wg-open', // the wedding
   'wg-fix',
+  'dy-open', // stops and times
+  'dy-idea',
+  'ln-open', // northern lights
+  'nn-open', // what now?
   'cz-open', // the cruise
   'cz-fix',
   'cz-late', // missed the ship

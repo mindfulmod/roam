@@ -1802,6 +1802,29 @@ for (const id of meta.cityOrder) {
     if (!ids.has(id) || !months.every((m) => m >= 1 && m <= 12)) err(`ski: months of ${id}`);
   for (const id of s.asked) if (!ids.has(id)) err(`ski: no place ${id}`);
 }
+// Cruise ports (data/ports.json, src/cruise.js): the cities are ours, minutes are a range somebody
+// published on the page linked, and the week shown as an example is a real one.
+{
+  const s = await readJson('data/ports.json'),
+    clock = /^(([01]\d|2[0-3]):[0-5]\d)?$/;
+  if (!/^\d{4}-\d\d-\d\d$/.test(s.checked || '')) err('ports: no checked date');
+  for (const [id, p] of Object.entries(s.ports)) {
+    const w = `port ${id}`;
+    if (!/^[a-z-]{2,30}$/.test(id) || !p.name || !p.country || !p.q) err(`${w}: name, country, q`);
+    if (!['dock', 'tender', 'either'].includes(p.how)) err(`${w}: how the ship stops`);
+    if (!/^https:/.test(p.url || '')) err(`${w}: no page`);
+    if (p.fee && !s.fees[p.fee]) err(`${w}: no fee ${p.fee}`);
+    if (!Object.keys(p.go).length && !p.like) err(`${w}: go, or like for its country`);
+    for (const c of [...Object.keys(p.go), ...(p.like ? [p.like] : [])])
+      if (!meta.cityOrder.includes(c)) err(`${w}: no city ${c}`);
+    for (const [c, x] of Object.entries(p.go))
+      if (!x.say || (x.min && !(x.min.length === 2 && x.min[0] > 0 && x.min[1] >= x.min[0])))
+        err(`${w}: the way to ${c}`);
+  }
+  for (const [p, at, to] of s.week.days)
+    if ((p && !s.ports[p]) || !clock.test(at || '') || !clock.test(to || ''))
+      err(`ports: the week’s ${p || 'sea day'}`);
+}
 // Theme parks (data/parks.json, src/parks.js): places are ours, the hours run on, links are https.
 {
   const k = await readJson('data/parks.json');

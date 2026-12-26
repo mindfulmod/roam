@@ -707,7 +707,10 @@ function nuWords(e, mins = nuMins(tlNow())) {
               e.leave == null ? e.way : nuLeave(e.leave, far ? 0 : mins),
               e.leave != null && far && nuUp(e.leave),
               e.then && `then ${e.then}`,
-              e.later && `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`,
+              e.later &&
+                (e.later.near
+                  ? `turn back by ${lvClock(e.later.by).replace(' ', '\u00a0')}`
+                  : `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`),
             ]
           : [
               `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
@@ -815,9 +818,10 @@ document.addEventListener('click', (e) => {
   if (e.target.closest?.('[data-action="nu-missed"]')) return nuMissedOpen();
   const s = e.target.closest?.('[data-action="nu-set"]');
   if (s?.dataset.key === 'flight') {
-    tkForm();
-    $(`.tk-kind[data-key="flight"]`)?.click();
-    return;
+    return withTap(() => {
+      tkForm();
+      $(`.tk-kind[data-key="flight"]`)?.click();
+    });
   }
   const input = s && $(s.dataset.key);
   if (input) {

@@ -261,6 +261,29 @@ june 19 for 4" or "wedding in Tuscany", or add it in Trip settings.
 - Customs are written for Italy only, each with its page. Elsewhere the sheet says to ask the couple.
 - It never enters a shared link.
 
+## A cruise
+
+The ship is the hotel, and every port is a few hours that end at a set time (`src/cruise.js`,
+`src/cruisecard.js`, `src/cruisesheet.js`, `data/ports.json`; tests in `tests/cruise.test.mjs`). `S.cruise`
+holds the ship, its day, its hours and one entry per day at a port or at sea. It goes with a shared trip's
+route (`ways.cruise`) without the fare, and never in a shared link.
+
+- **Where it sits**: inside the stay it sails from and comes back to, with a night there first. It has its own
+  date, so moving the trip never moves it; what no longer fits is said above the days, with one tap to fix it.
+- **A port day** ends at the hour to turn back: on board an hour before the ship leaves (or the time typed),
+  less the longest ride published, less half an hour to spare, an hour by train or after a long ride, and half
+  an hour more where small boats go ashore. Places fill only the hours that leaves; saved ones lead.
+- **Not confirmed** is said wherever `min` is missing: the plan then allows an hour. Never guess a ride there.
+- **Next up**: board, turn back, back on board, then what tomorrow is. An hour before turning back it leads
+  over the next sight. Late, or the ship gone: who to ring, in order, and where to meet it.
+- **At sea** nothing nearby, no emergency numbers of a city, no hotel lines.
+- **Costs**: no hotel on board, the line's nightly charge (MSC, Mediterranean), half a day's spending in each
+  port (our guess), and the fare once typed.
+- **A new port**: add it to `data/ports.json`. A port with no city here takes `like`, a city whose country
+  help is right. Any other port can be typed by name.
+- **Not done**: a cruise that ends in another port than it starts from.
+- **Look again every spring**: port shuttles, minutes, Greece's landing fee, the example week.
+
 ## A ski week
 
 For friends of different levels in a town with lifts (`src/ski.js`, `src/skisheet.js`, `data/ski.json`;

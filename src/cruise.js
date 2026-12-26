@@ -227,7 +227,7 @@ function czNextSay(d) {
       ? `Tomorrow ${x.name}, from ${lvClock(x.at)}`
       : x.kind === 'sea'
         ? 'Tomorrow at sea'
-        : 'Tomorrow, home port. Cases outside the door tonight';
+        : 'Tomorrow, home port';
 }
 // Before the ship is in, once you are back on it, and all day at sea; null while you are ashore.
 function czNow(today, mins) {

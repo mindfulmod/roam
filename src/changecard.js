@@ -153,7 +153,7 @@ function chSettle(key, how) {
   chRedraw();
   // The old code no longer opens the gate: its picture is swapped on the spot.
   if (how === 'did' && ticket?.imgs.length) {
-    tkForm(ticket.id);
+    withTap(() => tkForm(ticket.id));
     said = 'Day changed. Now swap the old picture for the new one.';
   }
   toast(said, { label: 'Undo', run: undo });
