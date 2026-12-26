@@ -12,3 +12,19 @@ function gkSheet() {
 document.addEventListener('click', (e) => {
   if (e.target.closest?.('[data-action="gk-open"]')) showModal(gkSheet(), 'Tell the group');
 });
+
+// One switch; on the food card and in work hours it says who it is for.
+function gkSwitch(kind, sheet = false) {
+  if (!geTrip() || !gkHave()[kind]) return '';
+  const on = Boolean(gkMine()?.[kind]),
+    [ico, name] = GK_TELL[kind];
+  return `<button type="button" class="gk-tell" role="switch" aria-checked="${on}" data-action="gk-tell" data-key="${kind}">${icon(sheet ? ico : 'friends')}<span><b>${sheet ? name : 'Tell the group'}</b><small>${
+    sheet
+      ? esc(
+          gkWords({ [kind]: gkHave()[kind] })
+            .map(([, t]) => t)
+            .join('. '),
+        )
+      : 'Only the people on this trip see it'
+  }</small></span><i class="gk-knob" aria-hidden="true"></i></button>`;
+}
