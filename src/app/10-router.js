@@ -99,6 +99,7 @@ const LIGHT_PAGES = [
   'budget',
   'duel',
   'whereto',
+  'kinds',
   'note',
   'open',
   'guide',
@@ -272,6 +273,7 @@ function route() {
   else if (parts[0] === 'country') renderCountry(parts[1] || '', params);
   else if (parts[0] === 'weekend') renderWeekend(params);
   else if (parts[0] === 'whereto') renderWhereTo();
+  else if (parts[0] === 'kinds') renderKinds(parts[1] || '');
   else if (parts[0] === 'note') renderNote(parts[1] || '');
   else if (parts[0] === 'open') renderOpen(parts[1] || '');
   else if (parts[0] === 'compare') renderCompare(parts[1] || '');
