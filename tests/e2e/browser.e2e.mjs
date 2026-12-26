@@ -246,8 +246,11 @@ test('leaving, coming back, then "delete now" removes the account', async () => 
 test('signing out ends the session at the service, and no page had an error', async () => {
   const s = await session(owner);
   await go(owner, '#/account');
+  // The page forgets the session first and tells the service right after: wait for its answer too.
+  const told = owner.waitForResponse((r) => r.url().includes('/auth/v1/logout'));
   await owner.click('#app [data-action="acct-signout"]');
   await owner.waitForFunction(() => !localStorage.getItem('tandem-session-v1'));
+  await told;
   // The access token lasts until it expires, as every signed token does; the session's refresh
   // token stops working at once, so the session cannot be carried on.
   const again = await fetch(URL_ + '/auth/v1/token?grant_type=refresh_token', {
