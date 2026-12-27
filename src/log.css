@@ -850,6 +850,7 @@
     align-items: center;
   }
   .tl-page .lg-clock > div {
+    min-width: 0;
     flex-direction: row-reverse;
     justify-content: flex-end;
     align-items: baseline;
@@ -857,9 +858,13 @@
   }
   .tl-page .lg-clock strong {
     font-size: 24px;
+    white-space: nowrap;
   }
   .tl-page .lg-clock .eyebrow {
     white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .tl-saved-where {
     display: none;

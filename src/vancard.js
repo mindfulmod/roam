@@ -69,7 +69,17 @@ function vnRoadHtml(a, b, date, today) {
     `<ul class="lv-list">${rows.map(([ico, t, s]) => `<li>${icon(ico)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></li>`).join('')}</ul><p class="lv-links">${external(mapsDirections([S.stays[a.id] || a, ...vnWay(a, b), S.stays[b.id] || b], 'driving'), 'The way in Maps ↗')} · ${external(VN_ROADS, 'Roads open? ↗')}</p>`,
     'vn-drive',
     today,
-  )}${step('home', 'At the campsite', `About ${lvClock(Math.round(there / 15) * 15)}${dark ? `. Sunset ${lvClock(dark)}` : ''}`, vnNightHtml(b), 'vn-there')}</ol>`;
+  )}${
+    date && x?.end === date
+      ? step('key', 'Give the van back', `By ${lvClock(VN_BACK)}`, vnBackHtml(), 'vn-back')
+      : step(
+          'home',
+          'At the campsite',
+          `About ${lvClock(Math.round(there / 15) * 15)}${dark ? `. Sunset ${lvClock(dark)}` : ''}`,
+          vnNightHtml(b),
+          'vn-there',
+        )
+  }</ol>`;
 }
 // Maps would take the short, steep road over the Crown Range: through Cromwell instead.
 const vnWay = (a, b) =>

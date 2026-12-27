@@ -57,13 +57,23 @@ function saveTopFive(cid) {
     },
   });
 }
+// What a plan is made of beside its cities: it leaves with the last of them, or the next trip would
+// begin with this one's ship.
+const TRIP_KINDS = ['ski', 'wed', 'cruise', 'van', 'walks'];
 function toggleTrip(id, quiet = false) {
   if (!validCity(id)) return;
   const had = inTrip(id),
     at = S.trip.indexOf(id),
     // The last city out ends the plan: it lets go of a trip with friends, and of its dates too
     // once the trip is over, so the next plan does not take them on (trips.js). Undo brings both.
-    was = had && S.trip.length === 1 ? { with: S.with, startDate: S.startDate } : null,
+    was =
+      had && S.trip.length === 1
+        ? {
+            with: S.with,
+            startDate: S.startDate,
+            ...Object.fromEntries(TRIP_KINDS.map((k) => [k, S[k]])),
+          }
+        : null,
     over = was && tpOfPlan()?.now === 'story';
   // On the trip, where you have been stays (src/longtrip.js).
   if (had && S.trip.length > 1 && ltHeld(id)) return;
@@ -75,7 +85,11 @@ function toggleTrip(id, quiet = false) {
   S.trip = had
     ? S.trip.filter((x) => x !== id)
     : [...S.trip.slice(0, spot), id, ...S.trip.slice(spot)];
-  if (was) Object.assign(S, { with: '', startDate: over ? '' : S.startDate });
+  if (was) {
+    const none = planEmpty(S);
+    Object.assign(S, { with: '', startDate: over ? '' : S.startDate });
+    for (const k of TRIP_KINDS) S[k] = none[k];
+  }
   if (!S.days[id]) S.days[id] = C[id].days;
   // The first city added from Help me choose keeps the answers given there: its length and month.
   if (!had && S.trip.length === 1 && location.hash.startsWith('#/choose') && chooseAnswered()) {
@@ -1121,7 +1135,7 @@ function setSaid() {
     S.ski.on && 'Ski days',
     S.wed.on && 'A wedding',
     S.cruise.on && 'A cruise',
-    S.van.on && 'Camper van',
+    S.van.on && S.trip.some(vnKnows) && 'Camper van',
     fdOwn() && 'Food card',
   ].filter(Boolean);
   return said.length ? `<small>${said.join(' · ')}</small>` : '';

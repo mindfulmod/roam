@@ -203,6 +203,20 @@ function cmnNext(today, mins) {
     const next = n >= -1 && st.way.stages[n + 1];
     if (next && (mins >= 15 * 60 || (s && cmnDone(st, s.id, today)))) return line(next, true);
     const back = cmnBack(st);
+    if (
+      back &&
+      n === st.way.stages.length - 1 &&
+      (mins >= 15 * 60 || (s && cmnDone(st, s.id, today)))
+    )
+      return {
+        id: 'walk-' + back.id,
+        rite: `#/journey/${st.id}?step=${back.id}`,
+        title: back.t,
+        ico: back.ico,
+        way: back.s,
+        needs: [],
+        far: true,
+      };
     if (back && n === st.way.stages.length && mins < 20 * 60 && !cmnDone(st, back.id, today))
       return {
         id: 'walk-' + back.id,

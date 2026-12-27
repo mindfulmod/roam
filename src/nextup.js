@@ -633,6 +633,15 @@ function nuPick(dates, now = new Date()) {
             timed && { ...timed, by: timed.by && timed.by - 1440, at: timed.at - 1440 },
           )),
     );
+  // Tomorrow is a day on the road in the van: when to set off (src/van.js).
+  if (!timed && then.to && vnBoth(then.city, then.to))
+    return {
+      id: `drive-${iso}`,
+      title: `Drive to ${then.to.name}`,
+      ico: 'car',
+      far: true,
+      way: `${durationLabel(vnRoad(then.city, then.to).min)} · ${nuLeave(vnLeave(then.city, then.to, iso), 0)}`,
+    };
   // With nothing at a set time before it, tomorrow's first stop.
   return first && (!timed || (nuPlace(timed) !== first.id && timed.at > 1440 + 11 * 60))
     ? {

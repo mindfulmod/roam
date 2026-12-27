@@ -5,7 +5,7 @@ function czPaceHtml() {
   if (!S.cruise.on) return '';
   const z = czOn(),
     warn = czWarn();
-  return `<button type="button" class="kd-pace bz-pace wg-pace" data-action="cz-open">${icon('ship')}<span><b>${esc(S.cruise.ship || 'Your cruise')}</b>${z ? `, ${czNights()} nights${z.day ? ` from ${esc(psDay(z.day))}` : ''}` : ''}</span><small>${z ? 'Change' : 'Add the ports'}</small></button>${
+  return `<button type="button" class="kd-pace bz-pace wg-pace" data-action="cz-open">${icon('ship')}<span><b>${esc(S.cruise.ship || 'Your cruise')}</b>${z ? `, ${czNights()} nights${z.day ? ` from ${esc(psDay(z.day))}` : ''}` : ''}</span><small>${S.cruise.ports.length ? 'Change' : 'Add the ports'}</small></button>${
     warn.length
       ? `<ul class="wg-warn">${warn
           .map(

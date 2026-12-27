@@ -83,7 +83,8 @@ function huNear(e) {
 // { tag, big, sub: [], hot } for one Next up line: the few words above and under its name.
 function huSay(e, mins, here) {
   const far = e.far || e.at >= 1440,
-    starts = e.at == null ? '' : `${nuRide(e) ? 'Leaves' : 'Starts'} at ${lvClock(e.at)}`;
+    starts =
+      e.at == null ? '' : `${e.verb || (nuRide(e) ? 'Leaves' : 'Starts')} at ${lvClock(e.at)}`;
   if (far) {
     const by = e.by ?? (e.leave == null ? null : e.leave + 1440);
     if (e.early)
@@ -133,7 +134,11 @@ function huSay(e, mins, here) {
   if (left == null)
     return e.gate != null
       ? { tag: 'Be at the airport by', big: lvClock(e.gate), sub: [starts], hot: e.gate <= mins }
-      : { tag: nuRide(e) ? 'Leaves in' : 'Starts in', big: huSpan(e.at - mins), sub: [starts] };
+      : {
+          tag: e.verb ? 'There in' : nuRide(e) ? 'Leaves in' : 'Starts in',
+          big: huSpan(e.at - mins),
+          sub: [starts],
+        };
   if (left <= 0)
     return {
       tag: 'Time to go',
