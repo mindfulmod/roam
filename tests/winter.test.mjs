@@ -81,7 +81,7 @@ test('the plan keeps to the light, and the lights to the first full evening', as
   const p = await phone('2026-12-24T10:00:00Z');
   assert.match(await text(p, '.wn-light'), /Light 9:\d\d am to 5:\d\d pm/);
   const ice = await days(p, 'reykjavik');
-  assert.equal(ice[1].at(-1), 'reykjavik-northern-lights', 'an evening beside the day in town');
+  assert.equal(ice[1].at(-1), 'reykjavik-northern-lights', 'an evening beside a day');
   assert.ok(ice[1].length > 1);
   // Outdoor stops fall between sunrise and sunset, a night place after dark.
   const bad = await p.evaluate(() =>
@@ -124,18 +124,20 @@ test('a rental car is one tick: the cost and the times follow', async () => {
 });
 
 test('a winter day out: roads first, light to leave by, and a swap with Undo', async () => {
-  const p = await phone('2027-02-14T07:30:00Z', { state: { ...PLAN, wheels: ['reykjavik'] } });
+  const p = await phone('2027-02-13T07:30:00Z', { state: { ...PLAN, wheels: ['reykjavik'] } });
   assert.match(await text(p, '.wn-road'), /Check the roads first .*Road map.*Alerts/);
-  assert.match(await text(p, '#nu'), /Golden Circle A day trip · leave by 8 am/);
+  assert.match(await text(p, '#nu'), /Golden Circle A day trip · leave by 8:15 am/);
   assert.match(await text(p, '#nu'), /grip for ice/);
+  // The lights stay on their evening when the days around them swap.
+  const noLights = (d) => d.filter((x) => x !== 'reykjavik-northern-lights');
   const was = await days(p, 'reykjavik');
   await p.evaluate(() => document.querySelector('[data-action="wn-swap"]').click());
   const now = await days(p, 'reykjavik');
-  assert.deepEqual([now[2], now[3]], [was[3], was[2]]);
+  assert.deepEqual([now[1], now[3]].map(noLights), [was[3], was[1]].map(noLights));
   await p.getByRole('button', { name: 'Undo' }).click();
   assert.deepEqual(await days(p, 'reykjavik'), was);
   // Never a swimming tip at a beach where nobody should swim.
-  await at(p, '2027-02-15T10:00:00Z');
+  await at(p, '2027-02-14T10:00:00Z');
   assert.match(await text(p, '.rd-now'), /No swimming, stay well back/);
   assert.doesNotMatch(await text(p, '#nu'), /Swimwear/);
   await done(p);

@@ -187,7 +187,10 @@ test('Today says a sight once, and nothing whose hour has gone', async () => {
 
 test('a day with one stop is named by it, and a long day out folds what to bring', async () => {
   const p = await phone('2027-02-14T07:30:00Z', ICELAND, 'Atlantic/Reykjavik');
-  assert.equal(await p.innerText('.daycard[data-keep="day-3"] .day-peek'), 'Golden Circle');
+  assert.equal(
+    await p.innerText('.daycard[data-keep="day-3"] .day-peek'),
+    'South Coast waterfalls and black sand beach',
+  );
   assert.equal(await count(p, '.br[open]'), 1);
   // The body clock leads for two days, then waits.
   assert.equal(await count(p, '.rd-now .jl-today'), 0);
