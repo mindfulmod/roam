@@ -1222,7 +1222,8 @@ for (const id of meta.cityOrder) {
       )
         err(`kids ${k}: ${x}, one short line`);
   }
-  for (const [id, list] of Object.entries(kd.places)) {
+  // teens: what 13 to 17 year olds like, where the build's own pick is not good enough.
+  for (const [id, list] of [...Object.entries(kd.places), ...Object.entries(kd.teens)]) {
     if (!ids.has(id)) {
       err(`kids: no city ${id}`);
       continue;
@@ -2597,6 +2598,36 @@ for (const id of meta.cityOrder) {
       if (part === 'fares' && !(x.title && x.note)) err(`${w}: title and note`);
       if (part === 'help' && !(x.name && x.when && (x.tel || x.form)))
         err(`${w}: name, when, and a phone or form`);
+    }
+}
+// What teenagers pay (data/teen.json, src/teens.js): the last age, both prices, and the operator's page.
+{
+  const tn = await readJson('data/teen.json'),
+    items = new Set(),
+    countries = new Set();
+  for (const id of meta.cityOrder) {
+    const c = await readJson(`data/cities/${id}.json`);
+    countries.add(c.country);
+    for (const p of c.items) items.add(p.id);
+  }
+  const page = (x, w) => /^https:\/\/\S+$/.test(x.url) || err(`${w}: url is an https page`);
+  for (const [id, x] of Object.entries(tn.places)) {
+    const w = `teen ${id}`;
+    if (!items.has(id)) err(`${w}: no place of ours`);
+    if (x.ask ? x.now : !(x.to > 12 && x.to < 18 && x.now && x.was))
+      err(`${w}: either ask, or to (13-17), now and was`);
+    page(x, w);
+  }
+  for (const [part, known] of [
+    ['rides', new Set(meta.cityOrder)],
+    ['trains', countries],
+  ])
+    for (const [k, x] of Object.entries(tn[part])) {
+      const w = `teen ${part} ${k}`;
+      if (!known.has(k)) err(`${w}: not one of ours`);
+      if (!x.rows?.length || (part === 'rides' && !(x.ico && x.name && x.today)))
+        err(`${w}: rows, and for a city ico, name and today`);
+      page(x, w);
     }
 }
 // Ways in with a wheelchair (data/chair.json, src/chair.js): a place of ours, words that fit a phone,

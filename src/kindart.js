@@ -97,6 +97,29 @@ const KIND_ART = {
       0.55,
     ) +
     kaRoad(),
+  // Two on their way: one with headphones and a board, one with a camera up.
+  teens: () =>
+    kaHills +
+    kaSun(196, 40, 18) +
+    kaMan(
+      86,
+      1.02,
+      'var(--orange)',
+      scLine('M-11-72A11 12 0 0 1 11-72', 4.5, 'var(--orange)', scRound) +
+        scFill('M-14-75H-8V-64H-14ZM8-75H14V-64H8Z', 'var(--orange)') +
+        scLine('M12-42L24-26', 6, 'var(--ink)', scRound) +
+        scLine('M27-54V-4', 8, 'var(--ink)', scRound) +
+        '<circle cx="33" cy="-46" r="3.500" fill="var(--orange)"/><circle cx="33" cy="-12" r="3.500" fill="var(--orange)"/>',
+    ) +
+    kaMan(
+      156,
+      0.86,
+      'var(--ink)',
+      scLine('M12-42L30-62', 7, 'var(--ink)', scRound) +
+        scFill('M24-78H40V-60H24Z', 'var(--orange)') +
+        '<circle cx="32" cy="-69" r="4" fill="var(--paper)"/>',
+    ) +
+    kaRoad(),
   // A pram under the moon.
   baby: () =>
     kaHills +

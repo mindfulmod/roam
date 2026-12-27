@@ -127,7 +127,9 @@ function gnApart() {
     const a = JSON.parse(lvGet(gnApartKey()) || 'null');
     if (!a || !Number.isFinite(a.at)) return null;
     const over = nuMins(tlNow()) >= a.at + NU_GRACE || nuDone(tlToday()).includes(gnApartKey());
-    return over ? null : { at: a.at, go: validPlace(a.go) ? a.go : '' };
+    return over
+      ? null
+      : { at: a.at, go: validPlace(a.go) ? a.go : '', meet: validPlace(a.meet) ? a.meet : '' };
   } catch {
     return null;
   }
@@ -137,13 +139,16 @@ function gnApartNext(mins, been, from, here) {
   const a = gnApart();
   if (!a) return null;
   const stay = S.stays[here.id],
-    bed = nuPoint(stay),
+    // With teenagers you meet at a sight, or at the stay (src/teens.js).
+    spot = P[a.meet],
+    bed = nuPoint(spot) || nuPoint(stay),
     p = a.go ? P[a.go] : null,
     start = nuPoint(p) || from,
     back = {
       at: a.at,
       id: gnApartKey(),
-      title: `Back to ${stay?.label || 'the others'}`,
+      title: spot ? `Meet at ${spot.name}` : `Back to ${stay?.label || 'the others'}`,
+      ...(spot && { place: spot.id }),
       ico: 'friends',
       go: bed,
       by: bed && start && start !== bed ? nuFive(nuBy(a.at, start, bed, here)) : null,
@@ -196,19 +201,21 @@ function gnTodayNow() {
 function gnKidPlace(p) {
   if (!S.kids || !p) return false;
   const c = C[p.cityId];
-  return Boolean(c?.kids?.places?.includes(p.id));
+  return S.kids === 'teen' ? tnLikes(p) : Boolean(c?.kids?.places?.includes(p.id));
 }
 function gnKidPill(p) {
   if (kdCarrier(p))
     return `<span class="pill warm gn-kid">${icon('pram')}Carrier, not stroller</span>`;
-  return gnKidPlace(p) ? `<span class="pill gn-kid">${icon('kids')}Kids like it</span>` : '';
+  return gnKidPlace(p)
+    ? `<span class="pill gn-kid">${icon(S.kids === 'teen' ? 'star' : 'kids')}${S.kids === 'teen' ? 'Teens like it' : 'Kids like it'}</span>`
+    : '';
 }
 function gnPlaceHtml(p) {
   const baby = kdBabyNote(p);
   if (baby)
     return `<p class="gn-kidline">${icon('pram')}<span><b>With a baby</b><small>${esc(baby)}</small></span></p>`;
   return gnKidPlace(p)
-    ? `<p class="gn-kidline">${icon('kids')}<span><b>Good with kids</b><small>One of our picks for little ones here</small></span></p>`
+    ? `<p class="gn-kidline">${icon('kids')}<span><b>${S.kids === 'teen' ? 'Good with teenagers' : 'Good with kids'}</b><small>One of our picks ${S.kids === 'teen' ? '' : 'for little ones '}here</small></span></p>`
     : '';
 }
 

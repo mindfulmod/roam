@@ -72,7 +72,7 @@ const RD_DUE = {
 // Things to know, not things to do: they wait in "Good to know", have no tick and are not counted.
 // Papers, official warnings and medicines are never in here.
 const RD_TIPS = new Set(
-  'hol weather sleep room wash body air pollen ride quake senior airport home homescreen calendar planb lights'.split(
+  'hol weather sleep room wash body air pollen ride quake senior teen airport home homescreen calendar planb lights'.split(
     ' ',
   ),
 );
@@ -268,6 +268,9 @@ function rdItems() {
   // Over-65 prices at this trip's sights and on its trains (src/senior.js).
   // Flying with a wheelchair, its space on the trains, the ways in (src/chair.js).
   rows.push(...whReadyRows());
+  // Who still counts as a child, with teenagers along (src/teens.js).
+  const teen = tnReadyRow();
+  if (teen) rows.push(teen);
   const senior = snReadyRow();
   if (senior) rows.push(senior);
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
@@ -813,6 +816,8 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     // Bring, under Next up, already asks for the same things when they are for today.
     put(h < 12 && !brWears(here, d), 'shirt', 'Wear today', etTodayHtml(here, d));
   }
+  put(true, 'train', 'Half fare', tnRideHtml(here, since));
+  if (!travel) put(tnSplitNow(), 'fork', 'Split up', tnSplitHtml());
   put(true, 'wheel', 'Wheelchair', whTodayHtml(here, i));
   if (travel) put(true, 'peak', 'Up high', hiTodayHtml(here, d, i));
   // A timed entry too early to reach from the stay that morning (src/nextup.js).

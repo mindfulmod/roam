@@ -84,6 +84,17 @@ const KINDS = {
     with: 'k=small',
     more: ['with kids'],
   },
+  teens: {
+    label: 'With teenagers',
+    has: [
+      ['clock', 'Later starts'],
+      ['fork', 'Split up, meet again'],
+      ['star', 'Fewer museums'],
+    ],
+    go: ['london 7', 'tokyo 7', 'new-york 5', 'barcelona 5', 'orlando 6', 'reykjavik 5'],
+    with: 'k=teen&p=4',
+    more: ['with teenagers'],
+  },
   baby: {
     label: 'With a baby',
     has: [
@@ -302,7 +313,7 @@ const KINDS = {
 };
 const KIND_ROWS = [
   ['What for?', 'wedding honeymoon surprise work weekend soon'],
-  ['Who’s coming?', 'kids baby parents solo group chair'],
+  ['Who’s coming?', 'kids teens baby parents solo group chair'],
   ['On the move', 'cruise sleeper road islands months van'],
   ['Out there', 'ski safari lights huts parks faith'],
 ];

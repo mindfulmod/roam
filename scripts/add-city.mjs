@@ -173,6 +173,8 @@ export function buildItem(s, city, used) {
   };
   if (s.excursion) item.excursion = true;
   if (s.optional) item.optional = true;
+  // Dear, or a taste of its own: yours to choose, never in a plan by itself.
+  if (s.treat) item.treat = 1;
   if (s.kind === 'eat') {
     need(s, ['cuisine', 'order'], where);
     const areaLike = s.venue === 'food-area';

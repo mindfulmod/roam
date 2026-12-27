@@ -166,3 +166,17 @@
   color: var(--muted);
   font-size: 13px;
 }
+/* An hour apart with teenagers (src/teens.js): one line of advice under the times. */
+.tn-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.tn-tip .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}

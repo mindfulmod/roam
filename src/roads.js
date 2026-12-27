@@ -73,7 +73,7 @@ function roDriveHtml(a, b) {
   const d = roDrive(a, b);
   if (!d) {
     const min = leg(a, b).minutes || 0;
-    return S.kids && min > RO_KIDS_EVERY
+    return S.kids && S.kids !== 'teen' && min > RO_KIDS_EVERY
       ? `<ul class="lv-list"><li>${icon('kids')}<span><b>${esc(roBreaks(min))}</b><small>Every two hours at most, somewhere to run</small></span></li></ul>`
       : '';
   }

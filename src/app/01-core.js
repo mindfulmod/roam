@@ -889,7 +889,7 @@ const defaultState = () => ({
   with: '',
   pace: 'balanced',
   people: 1,
-  // Kids along (src/kids.js): '' none, 'baby' under 2, 'small' 2 to 5, 'big' 6 to 12. Lighter days
+  // Kids along (src/kids.js): '' none, 'baby' under 2, 'small' 2 to 5, 'big' 6 to 12, 'teen' 13 to 17. Lighter days
   // for them. A baby is not one of `people`: no seat, no bed of its own.
   kids: '',
   // Older parents or slower walkers along (src/gentle.js): two things a day and a rest.
@@ -1055,7 +1055,7 @@ function cleanState(s) {
     .slice(-200);
   d.pace = ['relaxed', 'balanced', 'full'].includes(s.pace) ? s.pace : 'balanced';
   d.people = Math.min(20, Math.max(1, Math.round(Number(s.people) || 1)));
-  d.kids = ['baby', 'small', 'big'].includes(s.kids) ? s.kids : '';
+  d.kids = ['baby', 'small', 'big', 'teen'].includes(s.kids) ? s.kids : '';
   d.gentle = s.gentle === true;
   d.chair = s.chair === true;
   d.work = cleanWork(s.work);
