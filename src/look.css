@@ -234,6 +234,9 @@ hr {
   --sk-acc: #c8501f;
   --sk-road: #2a2724;
   --sk-line: #e7764b;
+  /* White walls, and the glass and joints cut into a landmark. */
+  --sk-wall: var(--paper);
+  --sk-pane: var(--paper);
   margin: 18px 0 8px;
   overflow: hidden;
 }
@@ -290,13 +293,16 @@ hr {
   color: var(--sk-shade);
 }
 .sk-tl {
-  color: var(--paper);
+  color: var(--sk-pane);
+}
+.sk-th {
+  color: var(--sk-wall);
 }
 .sk-to {
   color: var(--sk-front);
 }
 .sk-own .sk-to:not(.sk-ln) {
-  fill: var(--paper);
+  fill: var(--sk-wall);
   stroke: currentColor;
   stroke-width: 1.5;
   stroke-linejoin: round;
@@ -342,13 +348,15 @@ hr {
   --sk-back: #3d2d24;
   --sk-water: #6b4a38;
   --sk-mid: #5a3f31;
-  --sk-front: #efebe5;
-  --sk-shade: #b3a093;
-  --sk-gold: #e8b04a;
-  --sk-green: #7fa078;
-  --sk-blue: #7fb0cc;
-  --sk-acc: #ff9466;
+  --sk-front: #e9dfd0;
+  --sk-shade: #a18d7f;
+  --sk-gold: #dba447;
+  --sk-green: #76956f;
+  --sk-blue: #6fa0bd;
+  --sk-acc: #ea7a4d;
   --sk-road: #3d3935;
+  --sk-wall: #75767b;
+  --sk-pane: #2b1d15;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) :is(.skyline-strip, .map-pin.sight) {
@@ -357,13 +365,15 @@ hr {
     --sk-back: #3d2d24;
     --sk-water: #6b4a38;
     --sk-mid: #5a3f31;
-    --sk-front: #efebe5;
-    --sk-shade: #b3a093;
-    --sk-gold: #e8b04a;
-    --sk-green: #7fa078;
-    --sk-blue: #7fb0cc;
-    --sk-acc: #ff9466;
+    --sk-front: #e9dfd0;
+    --sk-shade: #a18d7f;
+    --sk-gold: #dba447;
+    --sk-green: #76956f;
+    --sk-blue: #6fa0bd;
+    --sk-acc: #ea7a4d;
     --sk-road: #3d3935;
+    --sk-wall: #75767b;
+    --sk-pane: #2b1d15;
   }
 }
 

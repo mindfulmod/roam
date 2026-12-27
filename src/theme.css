@@ -20,10 +20,18 @@
   --teal2: #3a2419;
   --line: #302e2c;
   --shadow: 0 16px 45px #0007;
-  --photo-filter: saturate(1.2) contrast(1.04) brightness(0.94);
+  --photo-filter: saturate(1.08) contrast(1.02) brightness(0.9);
   --map-land: #282624;
   --map-water: #161514;
   --map-border: #43403d;
+  /* What a drawing shows only by day, and only in the evening (src/night.css). */
+  --by-day: none;
+  --by-night: inline;
+  --tone-in: 45%;
+  --print-lit: 0.88;
+  --pane: #f2b84f;
+  --po-sky: #3a2419;
+  --po-hill: #1d1a16;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -37,10 +45,17 @@
     --teal2: #3a2419;
     --line: #302e2c;
     --shadow: 0 16px 45px #0007;
-    --photo-filter: saturate(1.2) contrast(1.04) brightness(0.94);
+    --photo-filter: saturate(1.08) contrast(1.02) brightness(0.9);
     --map-land: #282624;
     --map-water: #161514;
     --map-border: #43403d;
+    --by-day: none;
+    --by-night: inline;
+    --tone-in: 45%;
+    --print-lit: 0.88;
+    --pane: #f2b84f;
+    --po-sky: #3a2419;
+    --po-hill: #1d1a16;
   }
 }
 /* The logo's charcoal lane turns paper-white on dark, as in images/brand/logo-dark.svg. */

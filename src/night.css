@@ -1,0 +1,89 @@
+/* The app after sunset. Dark mode is an evening, not the day with darker colours: the drawings keep
+   their shapes, and their sky, sun, windows and streets change over.
+   --by-day and --by-night (src/theme.css) say which of the two a part of a drawing belongs to; the
+   evening's own colours are here, once, whichever way dark mode was turned on. */
+.sk-sun:not(.sk-up),
+.sk-glow {
+  display: var(--by-day, inline);
+}
+.skyline-strip,
+.map-pin.sight {
+  --sk-lamp: #f2b84f;
+  --sk-moon: #f6e7c6;
+  /* The last light over the roofs, from the dark down to the glow on the ground. */
+  --sk-dusk0: #241b17;
+  --sk-dusk1: #30211a;
+  --sk-dusk2: #43291d;
+  --sk-dusk3: #5b3320;
+}
+.sk-dusk0 {
+  fill: var(--sk-dusk0);
+}
+.sk-dusk1 {
+  fill: var(--sk-dusk1);
+}
+.sk-dusk2 {
+  fill: var(--sk-dusk2);
+}
+.sk-dusk3 {
+  fill: var(--sk-dusk3);
+}
+/* Landmarks stand in floodlight: stone and paint a little deeper than their dark-mode tones, white
+   walls in the blue of dusk so the ink on them still shows, and their windows lit. */
+.sk-lit.sk-lit {
+  fill: var(--sk-lamp);
+}
+.sk-moon {
+  fill: var(--sk-moon);
+}
+.sk-night.sk-lamps,
+.sk-halo {
+  fill: var(--sk-lamp);
+}
+.sk-halo {
+  opacity: 0.2;
+}
+/* Over a photo the street keeps its lights and the photo is the sky. */
+:is(.cp-sky, .du-sky) .sk-eve {
+  display: none;
+}
+/* Drawn pictures of places (src/app/02-placeart.js). */
+.pa-glow {
+  fill: #4e2e1f;
+}
+.pa-moon {
+  fill: #f6e7c6;
+}
+.pa-star {
+  fill: #dba447;
+}
+.pa-l0.pa-lit {
+  fill: var(--pane, var(--sk-l0));
+}
+.pa-front.pa-lit {
+  fill: var(--pane, var(--sk-front));
+}
+.sk-post {
+  fill: none;
+  stroke: #8d7b6c;
+  stroke-width: 1.6;
+}
+.sk-iced .sk-lit.sk-lit {
+  fill: var(--sk-snow);
+}
+/* Prints and paper pictures that lie on the page: lit by a lamp, not by noon. */
+.po-stage,
+.ks-page,
+.ks-thing,
+.acct-card {
+  filter: brightness(var(--print-lit, 1));
+}
+/* On paper it is always day. */
+@media print {
+  :root:root:root {
+    --by-day: inline;
+    --by-night: none;
+    --pane: initial;
+    --print-lit: 1;
+  }
+}

@@ -31,6 +31,8 @@ function applyTheme(t = savedTheme()) {
   }
   // Leaflet layers are painted with explicit colours, so redraw the outline in the new palette.
   if (typeof repaintMapTheme === 'function') repaintMapTheme();
+  // Trip posters have an evening of their own (src/posters.js).
+  if (typeof poLight === 'function') poLight();
 }
 function cycleTheme() {
   const order = ['', 'light', 'dark'],

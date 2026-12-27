@@ -435,13 +435,24 @@ const scLine = (d, w, c = 'var(--ink)', more = '') =>
     scLine(d, 17) +
     scLine(d, 5, 'var(--paper)') +
     scLine(d, 2, 'var(--orange)', 'stroke-dasharray="12 10"'),
+  // By day the sun going down behind three lines, in dark mode a moon and two stars.
   scSun = (x, y) =>
-    scFill(`M${x - 24} ${y}a24 24 0 0 1 48 0Z`) +
-    scLine(
-      `M${x - 22} ${y + 5}h44M${x - 17} ${y + 11}h34M${x - 10} ${y + 17}h20`,
-      3,
-      'var(--orange)',
-    ),
+    `<g class="sk-day">${
+      scFill(`M${x - 24} ${y}a24 24 0 0 1 48 0Z`) +
+      scLine(
+        `M${x - 22} ${y + 5}h44M${x - 17} ${y + 11}h34M${x - 10} ${y + 17}h20`,
+        3,
+        'var(--orange)',
+      )
+    }</g><g class="sk-night">${
+      scFill(`M${x + 4} ${y - 22}a22 22 0 1 0 22 28a18 18 0 0 1-22-28Z`) +
+      scLine(
+        `M${x - 46} ${y - 26}v.1M${x + 44} ${y - 34}v.1`,
+        5,
+        'var(--orange)',
+        'stroke-linecap="round"',
+      )
+    }</g>`,
   scFar =
     scFill('M0 162Q90 84 210 128T480 96V162Z', 'var(--orange)', 0.16) +
     scFill('M0 162Q150 116 280 144T480 130V162Z', 'var(--orange)', 0.2),

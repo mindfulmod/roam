@@ -6776,26 +6776,33 @@ a.fact b {
   display: none;
 }
 :root[data-theme='dark'] .nophoto {
-  --sk-l0: #2a211c;
-  --sk-l1: #362820;
-  --sk-back: #3d2d24;
+  --sk-l0: #241b17;
+  --sk-l1: #33241c;
+  --sk-back: #46301f;
   --sk-water: #6b4a38;
   --sk-mid: #5a3f31;
-  --sk-front: #efebe5;
-  --sk-acc: #ff9466;
+  --sk-front: #e9dfd0;
+  --sk-acc: #ea7a4d;
   --sk-road: #3d3935;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .nophoto {
-    --sk-l0: #2a211c;
-    --sk-l1: #362820;
-    --sk-back: #3d2d24;
+    --sk-l0: #241b17;
+    --sk-l1: #33241c;
+    --sk-back: #46301f;
     --sk-water: #6b4a38;
     --sk-mid: #5a3f31;
-    --sk-front: #efebe5;
-    --sk-acc: #ff9466;
+    --sk-front: #e9dfd0;
+    --sk-acc: #ea7a4d;
     --sk-road: #3d3935;
   }
+}
+/* Parts of a drawing that only show in the evening, or only by day (src/night.css). */
+.sk-night {
+  display: var(--by-night, none);
+}
+.sk-day {
+  display: var(--by-day, inline);
 }
 .pa-sky,
 .pa-l0 {
@@ -9148,7 +9155,7 @@ html[data-slide] .nav a[data-nav='trip'] {
 /* Loading placeholders: the shape of the page in soft grey with a road rolling by, shown while a
    city's details download. Photos also sit on the same grey until they paint. */
 img.photo {
-  background-color: var(--line);
+  background-color: color-mix(in srgb, var(--tone, var(--line)) var(--tone-in, 100%), #1a1613);
   background-image: var(--waiting);
   background-size: cover;
   background-position: center;

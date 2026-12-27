@@ -873,6 +873,12 @@ const laneDotsLook = {
     if (!this._drawing || layer._empty()) return;
     const ctx = this._ctx,
       { x, y } = layer._point;
+    if (o.glow) {
+      // In dark mode every town gives off a little light, so far out the world shows its busy coasts.
+      // Inside the dot's own bounds, or a redraw of one dot would cut its neighbour's.
+      const g = r + 4;
+      ctx.drawImage((dotGlow ||= dotGlowPic()), x - g, y - g, 2 * g, 2 * g);
+    }
     ctx.beginPath();
     dotPath(ctx, o.shape, x, y, w);
     this._fillStroke(ctx, layer);
@@ -884,6 +890,23 @@ const laneDotsLook = {
     ctx.fill();
   },
 };
+let dotGlow = null;
+function dotGlowPic() {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 48;
+  const g = cv.getContext('2d'),
+    fade = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+  for (const [at, a] of [
+    [0, 0.42],
+    [0.45, 0.22],
+    [0.75, 0.06],
+    [1, 0],
+  ])
+    fade.addColorStop(at, `rgb(242 170 79 / ${a})`);
+  g.fillStyle = fade;
+  g.fillRect(0, 0, 48, 48);
+  return cv;
+}
 function dotPath(ctx, shape, x, y, w) {
   if (shape === 'eat') return ctx.arc(x, y, w, 0, Math.PI * 2);
   const top = y - w * 1.1,
@@ -913,6 +936,7 @@ function dotStyle(p, isCity, focused = false) {
       hole: themeColor('--paper', '#f7f4ee'),
       ring: themeColor('--ink', '#22201d'),
       phone: isMobile(),
+      dark: isDark(),
     }),
     on = focused || saved(p.id) || (isCity && S.trip.includes(p.id)),
     // A city on your trip is a dark stone among the orange ones.
@@ -931,6 +955,7 @@ function dotStyle(p, isCity, focused = false) {
     fillOpacity: 1,
     shape: isCity ? 'see' : p.kind,
     hole: on ? '' : k.hole,
+    glow: isCity && k.dark,
   };
 }
 // Marks one pin as saved or focused, whether it is a numbered pin or a canvas dot.
