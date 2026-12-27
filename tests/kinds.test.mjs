@@ -84,6 +84,7 @@ test('a tap makes it that kind of trip', async () => {
     work: () => S.work.on,
     soon: () => rdDates().first > tlToday(),
     kids: () => S.kids === 'small',
+    teens: () => S.kids === 'teen' && S.people === 4,
     baby: () => S.kids === 'baby',
     parents: () => S.gentle,
     solo: () => S.people === 1,

@@ -26,7 +26,7 @@ function rsQueasyHtml(rides) {
       ['eye', 'Close your eyes, breathe slowly', ''],
       ['drop', 'Small sips of water', ''],
       ['walk', 'Once off, walk a little', 'It usually passes soon'],
-      S.kids && ['kids', 'Kids: talk, sing, play music', 'Not screens'],
+      S.kids && S.kids !== 'teen' && ['kids', 'Kids: talk, sing, play music', 'Not screens'],
     ].filter(Boolean),
   );
   return `${rides.length ? `<h3 class="dl-h">${icon('route')}On this trip</h3><ul class="ez-rows rs-rows">${rides.map(rsRow).join('')}</ul>` : ''}<h3 class="dl-h">${icon('clock')}Before</h3>${before}<h3 class="dl-h">${icon('ship')}On board</h3>${on}<details class="lv-fold" data-keep="rs-feel"><summary>${icon('tummy')}Feeling queasy?${icon('down')}</summary>${feel}</details>`;

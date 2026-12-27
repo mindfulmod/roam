@@ -38,6 +38,29 @@ for (const c of cities)
 // Each city's drawn skyline recipe (src/skyline.js draws it); it travels with the city's details.
 const skylines = await readJson('data/skylines.json');
 const landmarks = await readJson('data/landmarks.json');
+// Sights teenagers tend to like where data/kids.json has no list of its own (src/teens.js): things to
+// do, high views, nothing about drinking or gambling. Five at most, the liveliest first.
+const NOT_TEEN =
+  /\b(casinos?|clubs?|bars?|pubs?|wines?|winery|beers?|brewery|distillery|whisk\w+|nightlife|red light|cabaret|tastings?|sake|cocktails?|rum|gin|port|burlesque|massages?|spa|hammam|opera|slavery|genocide|killing|memorial|concentration|cemetery|cellars?)\b/i;
+function teenSights(c) {
+  const score = (p) => {
+    const t = (x) => (p.experienceTypes || []).includes(x);
+    return (
+      (t('Adventure') + t('Entertainment')) * 3 +
+      t('Technology') * 2 +
+      t('Viewpoint') +
+      (3 - p.priority) * 0.8 -
+      t('Spiritual') * 3 -
+      t('History') * 0.7
+    );
+  };
+  return c.items
+    .filter((p) => p.kind === 'see' && score(p) >= 2.6 && !NOT_TEEN.test(`${p.name} ${p.summary}`))
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, 5)
+    .map((p) => p.id);
+}
+
 for (const c of cities) {
   if (!skylines[c.id]) continue;
   c.skyline = skylines[c.id];
@@ -85,6 +108,7 @@ const guide = await readJson('data/guide.json'),
   beach = await readJson('data/beach.json'),
   traps = await readJson('data/traps.json'),
   senior = await readJson('data/senior.json'),
+  teen = await readJson('data/teen.json'),
   chair = await readJson('data/chair.json'),
   spots = await readJson('data/spots.json'),
   reach = await readJson('data/reach.json'),
@@ -212,7 +236,8 @@ for (const c of cities) {
   if (dv) c.drive = { ...dv, ...(drive.cities[c.id] || {}) };
   // With kids (data/kids.json, src/kids.js): the country's lines and the city's sights for kids.
   const kd = kids.countries[c.country];
-  if (kd) c.kids = { ...kd, places: kids.places[c.id] || [] };
+  if (kd)
+    c.kids = { ...kd, places: kids.places[c.id] || [], teens: kids.teens[c.id] || teenSights(c) };
   // With a baby (data/baby.json, src/baby.js): the city's lines over the country's.
   const by = { ...baby.countries[c.country], ...baby.cities[c.id] };
   delete by.sources;
@@ -348,6 +373,9 @@ for (const c of cities)
 // Over-65 prices (data/senior.json, src/senior.js): said on the place sheet too.
 for (const c of cities)
   for (const it of c.items) if (senior.places[it.id]) it.senior = senior.places[it.id];
+// What 11 to 17 year olds pay (data/teen.json, src/teens.js).
+for (const c of cities)
+  for (const it of c.items) if (teen.places[it.id]) it.teen = teen.places[it.id];
 // Small things to spot (data/spots.json, src/spots.js): with the city's details.
 for (const c of cities) if (spots.cities[c.id]) c.spots = spots.cities[c.id];
 // Published travel times to places out of town (data/reach.json, src/around.js).
@@ -1399,6 +1427,8 @@ const lateConsts = {
     `const WAY_WORDS = ${JSON.stringify(wayWords)};`,
     // Rail cards and station help for older travellers (src/senior.js).
     `const SENIOR = ${JSON.stringify({ checked: senior.checked, fares: senior.fares, help: senior.help, parks: senior.parks })};`,
+    // Who pays the child price on the way around, with teenagers (src/teens.js).
+    `const TEEN = ${JSON.stringify({ checked: teen.checked, rides: teen.rides, trains: teen.trains })};`,
     // Trains and flying with a wheelchair (src/chair.js).
     `const CHAIR = ${JSON.stringify({ checked: chair.checked, trains: chair.trains, air: chair.air })};`,
     // Usual daytime highs, a letter a month (code minus 65 is °C), for "Somewhere warm"

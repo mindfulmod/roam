@@ -218,7 +218,7 @@ function cnUse() {
     if (wishSlow) gnSet(true);
     if (wishKids.said) {
       S.kids = wishKids.kids;
-      S.people = Math.max(2, S.people);
+      S.people = Math.max(2 + (wishKids.n || 0), S.people);
     }
   }
   persist();

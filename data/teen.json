@@ -1,0 +1,100 @@
+{
+  "checked": "Dec 2026",
+  "note": "What 11 to 17 year olds pay, only where the operator's own page says so (src/teens.js). to: the last age at the lower price; now and was: that price and the adult one; over: what the older ones pay. An `ask` is something to know that is not a price. Shown when teenagers are along. Recheck once a year, and after 1 April for London fares.",
+  "places": {
+    "london-tower-of-london": {
+      "to": 17,
+      "now": "£19",
+      "was": "£38",
+      "note": "ID may be asked for from 16",
+      "url": "https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/"
+    },
+    "london-westminster-abbey": {
+      "to": 17,
+      "now": "£14",
+      "was": "£32",
+      "url": "https://www.westminster-abbey.org/visit-us/prices-and-entry-times"
+    },
+    "london-st-pauls-cathedral": {
+      "to": 17,
+      "now": "£10.50",
+      "was": "£27",
+      "note": "17 is their limit for groups; not said for single tickets",
+      "url": "https://www.stpauls.co.uk/tickets"
+    },
+    "london-buckingham-palace": {
+      "to": 17,
+      "now": "£17.50",
+      "was": "£35",
+      "note": "State Rooms, 8 July to 26 September 2027",
+      "url": "https://www.rct.uk/visit/buckingham-palace"
+    },
+    "london-south-bank-and-tower-bridge": {
+      "to": 15,
+      "now": "£5.70",
+      "was": "£11.40",
+      "over": "£8.60 with a student ID",
+      "note": "Inside Tower Bridge",
+      "url": "https://www.towerbridge.org.uk/your-visit/visitor-information"
+    },
+    "london-war-rooms": {
+      "to": 15,
+      "now": "£17",
+      "was": "£34",
+      "over": "a student price with ID",
+      "url": "https://www.iwm.org.uk/visits/churchill-war-rooms"
+    },
+    "london-greenwich": {
+      "to": 15,
+      "now": "£11",
+      "was": "£22",
+      "over": "£16.50 as a student",
+      "note": "On board the Cutty Sark",
+      "url": "https://www.rmg.co.uk/cutty-sark/plan-your-visit"
+    },
+    "london-hyde-park": {
+      "to": 15,
+      "now": "£6.95",
+      "was": "£13.95",
+      "note": "An hour in a boat, afternoons",
+      "url": "https://sportsandleisure.royalparks.org.uk/hyde-park/boating"
+    },
+    "london-harry-potter-studio": {
+      "to": 15,
+      "now": "£48",
+      "was": "£61",
+      "url": "https://www.wbstudiotour.co.uk/tickets/"
+    },
+    "london-sky-garden": {
+      "ask": "Under 16s can’t go in after 6 pm on weekdays",
+      "note": "Free, with an adult",
+      "url": "https://skygarden.london/booking"
+    },
+    "london-o2-climb": {
+      "ask": "Under 18s climb with an adult",
+      "note": "One adult for up to five",
+      "url": "https://www.upattheo2.co.uk/faqs/essential-info"
+    }
+  },
+  "rides": {
+    "london": {
+      "ico": "train",
+      "name": "Tube and buses",
+      "today": "11 to 15: half fare. Ask station staff to set it",
+      "rows": [
+        ["11 to 15", "Half fare for up to 14 days. Ask staff for the Young Visitor discount"],
+        ["16 and 17", "Adult fare, or half with a £20 photocard ordered weeks ahead"]
+      ],
+      "url": "https://tfl.gov.uk/travel-information/visiting-london/getting-around-london/best-ways-for-visitors-to-pay"
+    }
+  },
+  "trains": {
+    "United Kingdom": {
+      "rows": [
+        ["Up to 15", "Half price"],
+        ["16 and 17", "Adult price"]
+      ],
+      "url": "https://www.westmidlandsrailway.co.uk/tickets-discounts/discounts/child-train-tickets"
+    }
+  }
+}

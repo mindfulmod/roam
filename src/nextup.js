@@ -70,8 +70,9 @@ function nuAbout(p, day = tlToday()) {
       r === 2 && !/lunch|midday/i.test(p.bestTime || '')
       ? 600
       : DY_ABOUT[r];
+  // Teenagers sleep in: nothing before ten that has no ticket (src/teens.js).
   // Short winter days and winter opening hours (src/winter.js).
-  return bzAfter(wnAbout(p, about, day), day);
+  return bzAfter(wnAbout(p, S.kids === 'teen' ? Math.max(about, 600) : about, day), day);
 }
 // "About 9 am · leave by 8:30 am", for a first stop with no time of its own: { about, leave }.
 // `until` is the next thing with a time, which the stop must not run into.
@@ -84,7 +85,11 @@ function nuFirst(p, from, here, until = Infinity, day = tlToday()) {
   }
   // Far out of town the road is the morning: when to set off, not a guess at when you get there.
   if (from && nuPoint(p) && nuFar(from, p, here) && timeRank(p) <= 2) {
-    const set = wnSetOff(here, day, timeRank(p) === 0 && !S.gentle ? 420 : 480);
+    const set = wnSetOff(
+      here,
+      day,
+      S.kids === 'teen' ? 540 : timeRank(p) === 0 && !S.gentle ? 420 : 480,
+    );
     return until < set + 2 * mvLeg(from, p, here).min + 60 ? {} : { leave: set, trip: true };
   }
   // The morning after a night out for the lights starts late.

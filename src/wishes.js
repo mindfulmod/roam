@@ -467,6 +467,15 @@ const KN_ALL = {
       },
     ],
     [
+      /^(?:(?:a )?(?:family )?(?:trips?|holidays?|vacations?|travel(?:l?ing)?|where to go|places to go|ideas)? ?(?:with|for) )?(?:my |our |two |2 )*(?:teens?|teenagers?|teenaged? (?:kids?|children))$/,
+      {
+        id: 'teens',
+        pic: 'london',
+        label: 'A trip with teenagers',
+        sub: 'Later starts, fewer museums, time apart',
+      },
+    ],
+    [
       /^(?:a )?(?:work|business)(?: (?:trips?|travel))?$/,
       {
         id: 'work',
@@ -631,12 +640,13 @@ function searchAsk(q) {
   };
   // "With a 10 month old": a child along, not a trip of ten months.
   const aged = lmKids(` ${q} `);
-  let t = askSafari(/ olds? /.test(` ${q} `) && aged.kids ? aged.rest : ` ${q} `),
+  const along = aged.kids && (aged.kids === 'teen' || / olds? /.test(` ${q} `));
+  let t = askSafari(along ? aged.rest : ` ${q} `),
     season = '';
   const take = (re, f) => {
     t = t.replace(re, (...m) => (f(...m), ' '));
   };
-  if (/ olds? /.test(` ${q} `) && aged.kids) out.ideas.push('kids');
+  if (along) out.ideas.push('kids');
   take(/ (?:surprise me|surprise|anywhere|no idea|i don t know|don t know|idk) /, () => {
     out.surprise = true;
   });

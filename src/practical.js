@@ -407,11 +407,14 @@ function prTiles(c) {
   // Hazy air (src/air.js): smoke, smog and dust seasons, and what helps on a hazy day.
   add('air', 'days', 'Hazy air', airHtml(c), aqFact(c), icon('cloud'));
   // With kids: a sight kids enjoy as the picture; jumps to the tired legs card for prams.
-  const kid = (c.kids?.places || []).map((id) => P[id]).find((p) => p && PHOTO[p.id]);
+  const teens = S.kids === 'teen',
+    kid = ((teens && c.kids?.teens) || c.kids?.places || [])
+      .map((id) => P[id])
+      .find((p) => p && PHOTO[p.id]);
   add(
     'kids',
     'eat',
-    'With kids',
+    teens ? 'With teenagers' : 'With kids',
     kidsHtml(
       c,
       t.some((x) => x.key === 'legs'),

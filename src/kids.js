@@ -14,6 +14,7 @@
 //   Kids' papers row in Ready to go, and a few kid things in the packing list.
 // - If you get split up: three habits, and the Something wrong? card.
 //
+// - 13 to 17 is a teenager (S.kids 'teen'): the card, papers and packing change; see src/teens.js.
 // - Under 2 is a baby (S.kids 'baby'): slow days, papers and an early vaccine to ask about, what to
 //   ask airline and stay for, a baby bag. The rest is a sheet of its own (src/baby.js).
 //
@@ -38,6 +39,17 @@ const KD_APART = [
   ['phone', 'Your number on them: a wristband or a pocket card'],
   ['pin', 'A meeting spot at every big place'],
 ];
+// With teenagers (src/teens.js): their own searches, and habits for an hour apart.
+const KD_FIND_TEEN = [
+  ['food', 'Food hall', 'food hall'],
+  ['bag', 'Vintage shops', 'vintage clothes shop'],
+  ['star', 'Arcade', 'games arcade'],
+];
+const KD_APART_TEEN = [
+  ['pin', 'A place and a time to meet, set before you part'],
+  ['phone', 'Phones charged, with data that works here'],
+  ['home', 'A photo of the hotel’s address on theirs'],
+];
 
 // Three small faces, as many full as kids are easy there.
 function kdFaces(n) {
@@ -48,7 +60,7 @@ function kdSetHtml(c) {
   if (!S.trip.includes(c.id)) return '';
   const b = (v, label) =>
     `<button type="button" class="kd-set" data-action="kd-set" data-v="${v}" aria-pressed="${S.kids === v}">${label}</button>`;
-  return `<div class="kd-along" role="group" aria-label="Kids on this trip"><span>${icon('calendar')}Kids along?</span>${b('baby', 'Under 2')}${b('small', '2 to 5')}${b('big', '6 to 12')}</div>`;
+  return `<div class="kd-along" role="group" aria-label="Kids on this trip"><span>${icon('calendar')}Kids along?</span>${b('baby', 'Under 2')}${b('small', '2 to 5')}${b('big', '6 to 12')}${b('teen', '13 to 17')}</div>`;
 }
 
 // The baby sheet, one tap away: `there` puts the city first.
@@ -62,13 +74,14 @@ const kdCarrier = (p) =>
 function kidsHtml(c, legs) {
   const k = c.kids;
   if (!k) return '';
-  const pics = (k.places || [])
-    .map((id) => P[id])
-    .filter(Boolean)
-    .slice(0, 4);
+  const teen = S.kids === 'teen',
+    pics = ((teen && k.teens) || k.places || [])
+      .map((id) => P[id])
+      .filter(Boolean)
+      .slice(0, 4);
   const facts = [
     ['food', 'Food', k.eat],
-    ['drop', 'Loos', k.loo],
+    !teen && ['drop', 'Loos', k.loo],
     k.fare && ['train', 'Fares', k.fare],
   ]
     .filter(Boolean)
@@ -78,7 +91,7 @@ function kidsHtml(c, legs) {
     )
     .join('');
   const tiles = pics.length
-    ? `<h4 class="mv-sub">Good with kids here</h4><ul class="so-pics kd-pics">${pics
+    ? `<h4 class="mv-sub">Good with ${teen ? 'teenagers' : 'kids'} here</h4><ul class="so-pics kd-pics">${pics
         .map(
           (p) =>
             `<li><button type="button" class="so-pic" data-action="place" data-id="${p.id}"><span class="so-ph">${visualTag(p.id, '', true, true)}</span><b>${esc(p.name)}</b></button></li>`,
@@ -87,12 +100,14 @@ function kidsHtml(c, legs) {
     : '';
   const q = (w) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${w} ${c.name} ${c.country}`)}`;
-  const find = KD_FIND.map(
-    ([ico, label, w]) =>
-      `<a class="so-meet" href="${esc(q(w))}" target="_blank" rel="noopener noreferrer">${icon(ico)}<span>${esc(label)}</span></a>`,
-  ).join('');
-  const apart = `<details class="kd-apart"><summary>${icon('friends')}<span>If you get split up</span>${icon('down')}</summary><ul>${KD_APART.map(([ico, t]) => `<li>${icon(ico)}<span>${esc(t)}</span></li>`).join('')}</ul><div class="fd-actions"><button type="button" class="btn small light" data-action="help" data-id="${c.id}">${icon('shield')} Something wrong?</button></div></details>`;
-  return `<section class="kidscard" id="qg-kids" aria-labelledby="kd-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('kids')}</span><div><h3 id="kd-h-${c.id}">With kids</h3><p>Little ones along</p></div></header><p class="so-eat kd-wel kd-n${k.wel}">${kdFaces(k.wel)}<span class="so-eat-t"><b>${esc(KD_WEL[k.wel][0])}</b><small>${esc(k.note)}</small></span></p><ul class="kd-facts">${facts}</ul>${kdSetHtml(c)}<div class="fd-actions">${kdBabyBtn(c, 'Bringing a baby?')}</div>${tiles}<h4 class="mv-sub">Find near you</h4><div class="so-meets">${find}</div>${apart}${legs ? `<div class="fd-actions"><button type="button" class="btn small light" data-action="qg-jump" data-id="${c.id}" data-key="legs">${icon('walk')} Prams and steps</button></div>` : ''}<p class="mv-fine">Checked ${esc(KD_CHECKED)} · ${external('https://en.wikivoyage.org/wiki/Travelling_with_children', 'Wikivoyage ↗')}</p></section>`;
+  const find = (teen ? KD_FIND_TEEN : KD_FIND)
+    .map(
+      ([ico, label, w]) =>
+        `<a class="so-meet" href="${esc(q(w))}" target="_blank" rel="noopener noreferrer">${icon(ico)}<span>${esc(label)}</span></a>`,
+    )
+    .join('');
+  const apart = `<details class="kd-apart"><summary>${icon('friends')}<span>If you get split up</span>${icon('down')}</summary><ul>${(teen ? KD_APART_TEEN : KD_APART).map(([ico, t]) => `<li>${icon(ico)}<span>${esc(t)}</span></li>`).join('')}</ul><div class="fd-actions"><button type="button" class="btn small light" data-action="help" data-id="${c.id}">${icon('shield')} Something wrong?</button></div></details>`;
+  return `<section class="kidscard" id="qg-kids" aria-labelledby="kd-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('kids')}</span><div><h3 id="kd-h-${c.id}">With ${teen ? 'teenagers' : 'kids'}</h3><p>${teen ? '13 to 17' : 'Little ones along'}</p></div></header><p class="so-eat kd-wel kd-n${k.wel}">${kdFaces(k.wel)}<span class="so-eat-t"><b>${esc(KD_WEL[k.wel][0])}</b><small>${esc(k.note)}</small></span></p><ul class="kd-facts">${facts}</ul>${kdSetHtml(c)}${teen ? '' : `<div class="fd-actions">${kdBabyBtn(c, 'Bringing a baby?')}</div>`}${tiles}<h4 class="mv-sub">Find near you</h4><div class="so-meets">${find}</div>${apart}${legs && !teen ? `<div class="fd-actions"><button type="button" class="btn small light" data-action="qg-jump" data-id="${c.id}" data-key="legs">${icon('walk')} Prams and steps</button></div>` : ''}<p class="mv-fine">Checked ${esc(KD_CHECKED)} · ${external('https://en.wikivoyage.org/wiki/Travelling_with_children', 'Wikivoyage ↗')}</p></section>`;
 }
 
 // Ready to go (src/ready.js): each child's papers, when kids are along.
@@ -107,6 +122,15 @@ function kdReadyRow() {
       title: 'Kids’ papers',
       short: 'Their health cards',
       more: `<p>No passports needed inside ${esc(enHome())}.</p><p>Flying with a child under 2 on your lap? Bring something with their birth date.</p>`,
+    };
+  // Canada: from 16 it is an adult's passport, and a letter still helps up to 18 (canada.ca, travel.gc.ca).
+  if (S.kids === 'teen')
+    return {
+      id: 'kids',
+      ico: 'passport',
+      title: 'Teenagers’ papers',
+      short: 'A passport each, and any visa',
+      more: `${enOurs() ? '<p>From 16 it is an adult passport, with their own form. Under 16, a parent applies.</p>' : '<p>Each needs their own passport.</p>'}<p>One parent staying home, or a friend along? Bring a signed consent letter${enOurs() ? ', until they are 19' : ''}.</p><p>${external('https://travel.gc.ca/travelling/children/consent-letter', 'Consent letter, travel.gc.ca ↗')}</p>`,
     };
   return {
     id: 'kids',
@@ -198,6 +222,16 @@ function kdPackRows() {
         why: [],
       },
     ];
+  if (S.kids === 'teen')
+    return [
+      { id: 'kt-power', ico: 'plug', title: 'A power bank and a cable each', why: [] },
+      {
+        id: 'kt-card',
+        ico: 'wallet',
+        title: 'A bank card of their own that works abroad',
+        why: [],
+      },
+    ];
   return [
     { id: 'kd-snacks', ico: 'food', title: 'Snacks that don’t squash or spill', why: [] },
     { id: 'kd-change', ico: 'shirt', title: 'Wipes and a spare set of clothes in reach', why: [] },
@@ -214,8 +248,10 @@ document.addEventListener('click', (e) => {
   toast(
     S.kids === 'baby'
       ? 'Slow days in your plan, with a nap in between.'
-      : S.kids
-        ? 'Lighter days in your plan, made for kids.'
-        : 'Days back to your usual pace.',
+      : S.kids === 'teen'
+        ? 'Later starts, and one museum a day at most.'
+        : S.kids
+          ? 'Lighter days in your plan, made for kids.'
+          : 'Days back to your usual pace.',
   );
 });

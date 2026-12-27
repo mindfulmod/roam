@@ -349,7 +349,19 @@ function plannedHours(items) {
   );
 }
 // Kids along (Trip settings, src/kids.js): hours off each day and the line above the days.
-const KD_HOURS = { '': 0, baby: 2, small: 2, big: 1 };
+const KD_HOURS = { '': 0, baby: 2, small: 2, big: 1, teen: 0 };
+// Older kids and teenagers (src/teens.js): one quiet sight a day, a museum, a church or a palace. What
+// teenagers like (data/kids.json teens, or by kind in the build) is never counted as one.
+const tnLikes = (p) => Boolean(C[p.cityId]?.kids?.teens?.includes(p.id));
+const TN_QUIET = new Set(['History', 'Art', 'Architecture', 'Spiritual']);
+const tnQuiet = (p) =>
+  p.kind === 'see' &&
+  p.roof !== 'out' &&
+  !tnLikes(p) &&
+  (/museum|galler|cathedral|basilica/i.test(p.name) ||
+    Boolean(p.experienceTypes?.length && p.experienceTypes.every((t) => TN_QUIET.has(t))));
+const tnMuseums = (items) =>
+  (S.kids === 'big' || S.kids === 'teen') && items.filter(tnQuiet).length > 1;
 // Little ones who nap.
 const kdNaps = () => S.kids === 'baby' || S.kids === 'small';
 const KD_SET = [
@@ -357,11 +369,13 @@ const KD_SET = [
   ['baby', 'A baby, under 2'],
   ['small', '2 to 5'],
   ['big', '6 to 12'],
+  ['teen', '13 to 17'],
 ];
 const KD_PACE = {
   baby: 'Slow days for a baby: two things at most, a nap in between, home by evening',
   small: 'Lighter days for little ones: two big things, a rest after lunch',
   big: 'Days an hour shorter, with time to run around',
+  teen: 'From about 10, one museum a day at most, time to split up',
 };
 // A city's days: the ones set by hand or shared with the group (S.agreed, src/dayplan.js) as they
 // were set, the rest filled in from what is saved and not on a set day yet.
@@ -555,7 +569,10 @@ function cityAutoNow(c, days, skip) {
     );
   // One real climb a day is plenty for older legs (data/legs.json): the castle or the steep quarter.
   const climb = (p) => p.legs?.[0] === 2,
-    steep = (items) => gentle && items.filter(climb).length > 1;
+    steep = (items) => (gentle && items.filter(climb).length > 1) || tnMuseums(items),
+    tooMuch = (p, items) => (tnMuseums(items) ? tnQuiet(p) : climb(p)),
+    // What teenagers like stands beside the sights nobody leaves out.
+    rankOf = (p) => (S.kids === 'teen' && tnLikes(p) ? 1 : p.priority);
   let chosen = c.items.map((p) => P[p.id]).filter((p) => saved(p.id));
   // A saved park is one day's plan, not the start of a list of your own.
   const manual = chosen.some((p) => !fwIs(p)),
@@ -620,16 +637,23 @@ function cityAutoNow(c, days, skip) {
     let left = [...local];
     while (left.length) {
       left.sort(
-        (a, b) => sight(a) - sight(b) || a.priority - b.priority || nth.get(a.id) - nth.get(b.id),
+        (a, b) => sight(a) - sight(b) || rankOf(a) - rankOf(b) || nth.get(a.id) - nth.get(b.id),
       );
       let items = [left.shift()];
       while (items.length < maxStops && left.length) {
         const prev = items.at(-1),
-          far = (p) => hav(prev, p) + (p.priority - 1) * 1.2 + sight(p) * 0.6;
+          far = (p) => hav(prev, p) + (rankOf(p) - 1) * 1.2 + sight(p) * 0.6;
         left.sort((a, b) => far(a) - far(b));
         const j = left.findIndex(
           (p) =>
-            hav(prev, p) < 5 && plannedHours(byTime([...items, p])) <= cap && !steep([...items, p]),
+            hav(prev, p) < 5 &&
+            plannedHours(byTime([...items, p])) <= cap &&
+            !steep([...items, p]) &&
+            // Two lunches are one too many; a lunch and a dinner are fine.
+            !(
+              p.kind === 'eat' &&
+              items.some((x) => x.kind === 'eat' && Math.max(timeRank(x), timeRank(p)) < 4)
+            ),
         );
         if (j < 0) break;
         items = byTime([...items, left.splice(j, 1)[0]]);
@@ -644,8 +668,14 @@ function cityAutoNow(c, days, skip) {
     // Landing after a big time jump: the lightest of these days goes first, not the Colosseum.
     if (c.id === S.trip[0] && jlEase()) {
       const load = (g) =>
-          plannedHours(g.items) + (g.items.some((p) => RD_MUST.has(p.reservation)) ? 9 : 0),
-        light = groups.slice(0, days).sort((a, b) => load(a) - load(b))[0];
+          plannedHours(g.items) +
+          (g.items.some((p) => RD_MUST.has(p.reservation)) ? 9 : 0) +
+          // Nor out at the edge of town.
+          (hav(c, g.items[0]) > 6 ? 5 : 0),
+        near = groups.slice(0, days),
+        // A day with something to see, not two meals.
+        seen = near.filter((g) => g.items.some((p) => !sight(p))),
+        light = (seen.length ? seen : near).sort((a, b) => load(a) - load(b))[0];
       if (light) groups = [light, ...groups.filter((g) => g !== light)];
     }
     for (const p of chosen.filter((p) => !local.includes(p)))
@@ -662,7 +692,7 @@ function cityAutoNow(c, days, skip) {
     // town, for up to half the days; the rest of those come after town's sights, and a day of only
     // meals goes last. The day you arrive stays in town.
     const [first, ...rest] = groups,
-      rank = (p) => p.priority * 500 + nth.get(p.id),
+      rank = (p) => rankOf(p) * 500 + nth.get(p.id),
       best = (g) => Math.min(...g.items.map((p) => (sight(p) ? 9e3 : rank(p)))),
       away = (g) => !local.includes(g.items[0]),
       trips = rest
@@ -701,7 +731,7 @@ function cityAutoNow(c, days, skip) {
         (p.priority || 9);
       const worst = [...items].sort((a, b) => weight(b) - weight(a));
       while (keep.length > 1 && (keep.length > most || plannedHours(keep) > hrs || steep(keep))) {
-        const drop = worst.splice(steep(keep) ? worst.findIndex(climb) : 0, 1)[0];
+        const drop = worst.splice(steep(keep) ? worst.findIndex((p) => tooMuch(p, keep)) : 0, 1)[0];
         keep.splice(keep.indexOf(drop), 1);
         extras.push(drop);
       }
@@ -1114,7 +1144,7 @@ function tripCityCard(id, i) {
 function setSaid() {
   const said = [
     !S.startDate && 'No dates yet',
-    S.kids && (S.kids === 'baby' ? 'A baby along' : 'Kids along'),
+    S.kids && ({ baby: 'A baby along', teen: 'Teenagers along' }[S.kids] || 'Kids along'),
     S.gentle && 'Gentle days',
     S.chair && 'Wheelchair',
     S.work.on && 'Work trip',

@@ -220,6 +220,8 @@ function fePick(pool, win, c, date, held = []) {
     const next = feOrder([...items, p]);
     // One real climb a day on a gentle trip, as in cityAuto.
     if (gnAlong() && next.filter((x) => x.legs?.[0] === 2).length > 1) continue;
+    // Nor two museums with teenagers.
+    if (tnMuseums(next)) continue;
     if (plannedHours(next) <= cap && feFits(next, win)) items = next;
   }
   return items;

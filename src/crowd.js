@@ -112,6 +112,8 @@ function crTodayHtml(items, date, timed = {}) {
         crEarly(p) &&
         !crShutOn(p, date) &&
         !timed[p.id] &&
+        // Nor teenagers at opening (src/teens.js).
+        S.kids !== 'teen' &&
         !(p.crowd.calm === 'early' && (S.gentle || new Date().getHours() >= 8)),
     );
   return (

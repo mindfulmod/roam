@@ -186,19 +186,53 @@ const LM_WED_NEAR = {
   santorini: 'oia|imerovigli',
 };
 // "With a baby", "with our 10 month old", "with two kids": who is along, for the plan's pace
-// (S.kids), and the words without it. No age given is planned for the youngest who can walk.
+// (S.kids), how many, and the words without it. No age given is planned for the youngest who can walk.
 const LM_KIDS = new RegExp(
   ` (?:(?:with|and|plus|my|our|the|a|an) )*(?:(\\d{1,2}|${ASK_NUM.join('|')}) (month|mo|week|year|yr)s? olds?(?: baby| infant| toddler| child| kid| son| daughter| girl| boy)?|(baby|babies|infants?|newborn)|(?:(?:one|two|three|small|young|little|[123]) )*(toddlers?|kids?|child|children))(?= )`,
 );
+// "With teenagers", "two teens"; and more than one age: "a 13 and a 16 year old", "kids 8 and 11".
+const LM_TEENS = new RegExp(
+    ` (?:(?:with|and|plus|my|our|the|a|an) )*(?:(\\d|${ASK_NUM.join('|')}) )?(?:teens?|teenagers?|teenaged? (?:kids?|children|sons?|daughters?|boys?|girls?))(?: (?:aged? )?(\\d{1,2})(?: and (\\d{1,2}))?(?= (?!days?|nights?|weeks?)))?(?= )`,
+  ),
+  LM_KIN = '(?:kids?|child|children|sons?|daughters?|boys?|girls?)',
+  LM_AGES = new RegExp(
+    ` (?:(?:with|plus|my|our|the|a|an|two|2|aged?|ages|${LM_KIN}) )*(\\d{1,2})(?: (?:year|yr)s? olds?)?(?: ${LM_KIN})?(?: and)?(?: (?:a|an|my|our))? (\\d{1,2})(?: (?:year|yr)s? olds?)?(?: ${LM_KIN})?(?= )`,
+  );
+const lmBand = (age) =>
+  age < 2 ? 'baby' : age < 6 ? 'small' : age < 13 ? 'big' : age < 18 ? 'teen' : '';
+// `n`: how many of them, for the party; two for "kids". A baby takes no seat, so it is not counted.
 function lmKids(t) {
+  const two = t.match(LM_AGES);
+  if (two && /old|age|kid|child|son|daughter|boy|girl/.test(two[0]) && two[1] < 18 && two[2] < 18)
+    // The days suit the youngest.
+    return {
+      kids: lmBand(Math.min(two[1], two[2])),
+      n: [two[1], two[2]].filter((x) => x > 1).length,
+      rest: t.replace(LM_AGES, ' '),
+      said: true,
+    };
+  const teen = t.match(LM_TEENS);
+  if (teen)
+    return {
+      kids: 'teen',
+      n:
+        Number(teen[1]) ||
+        ASK_NUM.indexOf(teen[1]) + 1 ||
+        (/ (?:teen|teenager|teenaged? (?:kid|son|daughter|boy|girl))(?: |$)/.test(teen[0]) ? 1 : 2),
+      rest: t.replace(LM_TEENS, ' '),
+      said: true,
+    };
   const m = t.match(LM_KIDS);
-  if (!m) return { kids: '', rest: t, said: false };
+  if (!m) return { kids: '', n: 0, rest: t, said: false };
   const n = Number(m[1]) || ASK_NUM.indexOf(m[1]) + 1,
     years = m[2] ? (/^y/.test(m[2]) ? n : 0) : m[3] ? 0 : 3,
     // "18 month old" is a baby, "30 month old" is not.
-    age = m[2]?.startsWith('mo') ? Math.floor(n / 12) : years;
+    age = m[2]?.startsWith('mo') ? Math.floor(n / 12) : years,
+    many = m[0].match(/ (one|two|three|[123]) /)?.[1],
+    one = / (?:kid|child|toddler)$/.test(m[0]);
   return {
-    kids: age < 2 ? 'baby' : age < 6 ? 'small' : age < 13 ? 'big' : '',
+    kids: lmBand(age),
+    n: age < 2 ? 0 : m[2] ? 1 : Number(many) || ASK_NUM.indexOf(many) + 1 || (one ? 1 : 2),
     rest: t.replace(LM_KIDS, ' '),
     // An age or a baby was said, not only "kids".
     said: !/^(kids?|child|children)$/.test(m[4] || ''),
@@ -213,7 +247,7 @@ function lmAsk(q) {
     !/\d|day|week|night|tomorrow|today|tonight/.test(q) &&
     !LM_WORK.test(` ${q} `) &&
     !LM_SKI.test(` ${q} `) &&
-    !LM_KIDS.test(` ${q} `) &&
+    lmKids(` ${q} `).rest === ` ${q} ` &&
     !LM_WED.test(` ${q} `) &&
     !LM_SLOW.test(` ${q} `)
   )
@@ -264,7 +298,7 @@ function lmAsk(q) {
   take(LM_WORK, () => (work = true));
   take(LM_SLOW, () => (slow = true));
   // Before the length: "a 10 month old" is not ten months away.
-  const { kids, rest } = lmKids(t);
+  const { kids, n: young, rest } = lmKids(t);
   t = rest;
   if (skis) {
     if (!swOf(c)) return null;
@@ -312,11 +346,16 @@ function lmAsk(q) {
       on = tpShift(on, (6 - new Date(on + 'T12:00:00Z').getUTCDay() + 7) % 7);
     });
   take(ASK_PEOPLE, (_, a, b) => (people = num(a || b)));
+  // "Family of four" counts everyone; "two adults" does not count the children.
+  const all = people;
   take(new RegExp(` ${N} (?:adults?|parents|grown ups?)(?= )`), (_, n) => (people = num(n) || 1));
+  if (young && !people && / (?:me|i) and /.test(` ${q} `)) people = 1;
   take(
     / with (?:a|my) (?:friend|partner|husband|wife|girlfriend|boyfriend)(?= )/,
     () => (people = 2),
   );
+  if (young && !all) people = (people || 2) + young;
+  if (young) take(/ things to do(?= )/, () => {});
   while (LM_FILL.test(t)) t = t.replace(LM_FILL, ' ');
   if (t.trim() || !(on || days || work || kids || ski || wed || slow) || days > 30 || people > 12)
     return null;
@@ -355,11 +394,13 @@ function lmAsk(q) {
           ? 'Evenings and free days planned around work'
           : kids === 'baby'
             ? 'Slow days with a baby, easy to change'
-            : kids
-              ? 'Lighter days with kids, easy to change'
-              : slow
-                ? 'Gentle days with a rest after lunch, easy to change'
-                : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
+            : kids === 'teen'
+              ? `Later starts${people ? `, for ${people} of you` : ''}, easy to change`
+              : kids
+                ? `Lighter days with kids${people ? `, for ${people} of you` : ''}, easy to change`
+                : slow
+                  ? 'Gentle days with a rest after lunch, easy to change'
+                  : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
   };
 }
 function lmGo(id) {
