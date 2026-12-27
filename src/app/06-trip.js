@@ -671,7 +671,7 @@ function cityAutoNow(c, days, skip) {
           plannedHours(g.items) +
           (g.items.some((p) => RD_MUST.has(p.reservation)) ? 9 : 0) +
           // Nor out at the edge of town.
-          (hav(c, g.items[0]) > 6 ? 5 : 0),
+          (hav(c, g.items[0]) > 8 ? 5 : 0),
         near = groups.slice(0, days),
         // A day with something to see, not two meals.
         seen = near.filter((g) => g.items.some((p) => !sight(p))),

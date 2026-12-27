@@ -88,9 +88,10 @@
   height: 18px;
 }
 .kd-set {
-  flex: 1;
+  flex: 1 0 auto;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 6px;
+  white-space: nowrap;
   border: 1px solid var(--line);
   border-image: var(--edge-plate);
   border-radius: var(--r-plate);

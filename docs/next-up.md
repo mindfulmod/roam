@@ -226,6 +226,21 @@ Help me choose, or asking for it in plain words ("my elderly parents"), turns it
 - "With a 10 month old" in the search is `lmKids()` in `src/soon.js`, read before lengths and dates.
 - Nothing here gives medical advice: the vaccine row repeats travel.gc.ca and sends you to a doctor.
 
+## With teenagers
+
+`S.kids` is `'teen'` (13 to 17). Teenagers count in `S.people`: a full seat and an adult's cost.
+
+- **Days**: one quiet sight a day (`tnQuiet`: museums, churches), also for 6 to 12. What teenagers like comes
+  first: `teens` in `data/kids.json`, else the build's own guess (`teenSights()` in `scripts/build.mjs`).
+- **Mornings**: the first stop is at ten or later, a day trip leaves at nine, and "go early to beat the
+  crowds" is not said.
+- **Split up for a bit** (`tnPartSheet` in `src/apartsheet.js`): where and when to meet, on one phone, from
+  11 am to 6 pm. A shared trip opens the group's own way instead (`src/split.js`).
+- **Child prices** (`data/teen.json`): the age limit and both prices, only from the operator's own page. Only
+  London and trains in the UK so far. Ages are never asked for, and nothing comes off the trip's cost. Read
+  them again every year.
+- `treat: 1` on a place: good, but dear or far out. It is offered and never put in a plan by itself.
+
 ## A trip with a wheelchair
 
 For a traveller who uses a wheelchair (`src/chair.js`, `S.chair`). Asking in plain words ("Paris with a

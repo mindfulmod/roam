@@ -79,10 +79,11 @@ function kidsHtml(c, legs) {
       .map((id) => P[id])
       .filter(Boolean)
       .slice(0, 4);
+  const rides = teen && TEEN.rides[c.id];
   const facts = [
     ['food', 'Food', k.eat],
     !teen && ['drop', 'Loos', k.loo],
-    k.fare && ['train', 'Fares', k.fare],
+    (rides?.today || k.fare) && ['train', 'Fares', rides?.today || k.fare],
   ]
     .filter(Boolean)
     .map(

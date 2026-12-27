@@ -53,6 +53,8 @@ function gnPartSet() {
   lvSet(gnApartKey(), JSON.stringify(gnForm));
   closeModal();
   brDraw();
+  // Set once: Next up has it now.
+  $('[data-action="tn-part"]')?.remove();
 }
 // Plain words for someone without the app.
 function gnPartWords() {
