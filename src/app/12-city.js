@@ -15,26 +15,24 @@ function bestLabel(c, m = budgetMonth()) {
 function cityPrice(c) {
   return budgetOrigin() ? pick(cityCost(c).total) / S.people : null;
 }
-function cityCard(c) {
+// In a row that ranks cities the card carries its number, and the visitors where that is the measure.
+const cityCardRanked = (c) => cityCard(c, cityRanking(c));
+function cityCard(c, rank) {
   const best = bestLabel(c),
     price = cityPrice(c),
     cmp = compareIds.includes(c.id);
-  return `<article class="citycard" data-action="city" data-id="${c.id}"><div class="cityimage">${photoTag(c.id, '', true, true)}${cityAdd(c.id, true)}${best ? `<span class="city-rankpill bestmark">${icon('sun')} ${best}</span>` : ''}</div><div class="citybody"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span><p>${esc(c.tagline)}</p><div class="cardfoot"><span class="cardprice">${price !== null ? `<b>≈ ${cash(price)}</b><small>${B().days} days${S.people > 1 ? ', each' : ''}</small>` : `<span class="cp-days" title="Days to see it well">${icon('calendar')}<b>${c.days} days</b></span>`}</span><button class="cmpbtn ${cmp ? 'on' : ''}" data-action="cmp" data-id="${c.id}" aria-pressed="${cmp}">${icon(cmp ? 'check' : 'plus')} Compare</button></div></div></article>`;
-}
-// The tier label, with a short form for narrow photo tiles where the long one meets the heart.
-function tierPill(p) {
-  const t = tier(p);
-  return t.key === 'maybe'
-    ? `<span class="rp-l">${t.label}</span><span class="rp-s">Spare time</span>`
-    : t.label;
+  return `<article class="citycard" data-action="city" data-id="${c.id}"><div class="cityimage">${photoTag(c.id, '', true, true)}${cityAdd(c.id, true)}${rank?.rank ? `<span class="t5n">${rank.rank}</span>` : best ? `<span class="city-rankpill bestmark">${icon('sun')} ${best}</span>` : ''}</div><div class="citybody"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span>${rank?.short ? `<span class="whymark">${icon('friends')}${rank.short}</span>` : ''}<p>${esc(c.tagline)}</p><div class="cardfoot"><span class="cardprice">${price !== null ? `<b>≈ ${cash(price)}</b><small>${B().days} days${S.people > 1 ? ', each' : ''}</small>` : `<span class="cp-days" title="Days to see it well">${icon('calendar')}<b>${c.days} days</b></span>`}</span><button class="cmpbtn ${cmp ? 'on' : ''}" data-action="cmp" data-id="${c.id}" aria-pressed="${cmp}">${icon(cmp ? 'check' : 'plus')} Compare</button></div></div></article>`;
 }
 // `extra` goes on the photo (Saved's distance from you). Called as .map(placeCard) it gets an index.
-function placeCard(p, extra = '') {
-  const d = fromStay(p);
-  return `<article class="placecard" data-action="place" data-id="${p.id}"><div class="placeimage">${visualTag(p.id, '', true, 'tile')}${saveButton(p.id)}${visualBadge(p.id)}${photoCount(p.id)}${typeof extra === 'string' ? extra : ''}<span class="pc-time">${icon('clock')}${hoursTag(p.duration)}</span><span class="place-rankpill t-${tier(p).key}">${tierPill(p)}</span></div><div class="placebody"><h3><button type="button" class="cardlink" aria-label="Details for ${esc(p.name)}">${esc(p.name)}</button></h3>${wkCardPill(p)}${p.michelin ? `<div class="michelin-line">${michelinPill(p)}</div>` : ''}<p>${esc(p.summary)}</p>${p.mustOrder?.length ? `<p class="must-order"><strong>Try:</strong> ${esc(p.mustOrder.slice(0, 3).join(' · '))}</p>` : ''}${p.kind === 'eat' ? `<div class="actions dietlabels">${dietaryLabels(p)}</div>` : ''}<div class="placemeta"><span class="pm-bits"><span class="pm">${icon('pin')}${esc(p.area)}</span><span class="pm">${icon('clock')}${hoursTag(p.duration)}</span><span class="pm">${icon('coin')}${priceLabel(p)}</span>${d !== null ? `<span class="pm near-label">${icon('route')}${distanceText(d)}</span>` : ''}</span></div></div></article>`;
+// A city's own list says where a sight stands and why, in place of the tag (`why`).
+function placeCard(p, extra = '', why = false) {
+  const d = fromStay(p),
+    n = why === true && placeSort === 'popularity' && popularityRank(p),
+    mark = why === true ? whyMark(p) : '';
+  return `<article class="placecard" data-action="place" data-id="${p.id}"><div class="placeimage">${visualTag(p.id, '', true, 'tile')}${saveButton(p.id)}${visualBadge(p.id)}${photoCount(p.id)}${typeof extra === 'string' ? extra : ''}<span class="pc-time">${icon('clock')}${hoursTag(p.duration)}</span>${n ? `<span class="t5n">${n}</span>` : why === true ? '' : `<span class="place-rankpill t-${tier(p).key}">${tier(p).label}</span>`}</div><div class="placebody"><h3><button type="button" class="cardlink" aria-label="Details for ${esc(p.name)}">${esc(p.name)}</button></h3>${mark}${wkCardPill(p)}${p.michelin ? `<div class="michelin-line">${michelinPill(p)}</div>` : ''}<p>${esc(p.summary)}</p>${p.mustOrder?.length ? `<p class="must-order"><strong>Try:</strong> ${esc(p.mustOrder.slice(0, 3).join(' · '))}</p>` : ''}${p.kind === 'eat' ? `<div class="actions dietlabels">${dietaryLabels(p)}</div>` : ''}<div class="placemeta"><span class="pm-bits"><span class="pm">${icon('pin')}${esc(p.area)}</span><span class="pm">${icon('clock')}${hoursTag(p.duration)}</span><span class="pm">${icon('coin')}${priceLabel(p)}</span>${d !== null ? `<span class="pm near-label">${icon('route')}${distanceText(d)}</span>` : ''}</span></div></div></article>`;
 }
 function rankingRows(items) {
-  return `<div class="ranking-list">${items.map((p) => `<article class="ranking-row"><div class="ranking-number">${popularityRank(p) ? '#' + popularityRank(p) : '—'}</div><button class="ranking-thumb" data-action="place" data-id="${p.id}" aria-label="View ${esc(p.name)}">${visualTag(p.id)}</button><div class="ranking-main"><button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button>${wkCardPill(p)}<div class="typechips">${typeChips(p)}</div><small class="rankwhy">${esc(rankReason(p))}</small><small>${esc(rankCategory(p))} · ${esc(p.area)}${fromStay(p) !== null ? ' · ' + distanceText(fromStay(p)) + ' from stay' : ''}</small></div><div class="ranking-stat">${p.signals?.wikipedia?.views > 0 ? `<strong>${compact(p.signals.wikipedia.views)}</strong><small>Wikipedia readers</small>` : rating(p)}</div><button class="btn light small" data-action="place" data-id="${p.id}">Why go? ${icon('arrow')}</button>${saveButton(p.id)}</article>`).join('')}</div>`;
+  return `<div class="ranking-list">${items.map((p) => `<article class="ranking-row"><div class="ranking-number">${popularityRank(p) ? `<span class="t5n">${popularityRank(p)}</span>` : ''}</div><button class="ranking-thumb" data-action="place" data-id="${p.id}" aria-label="View ${esc(p.name)}">${visualTag(p.id)}</button><div class="ranking-main"><button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button>${whyMark(p)}${wkCardPill(p)}<small>${esc(p.area)}${fromStay(p) !== null ? ' · ' + distanceText(fromStay(p)) + ' from stay' : ''}</small></div>${saveButton(p.id)}</article>`).join('')}</div>`;
 }
 function cityResults(c) {
   const places = getCityPlaces(c);
@@ -43,7 +41,7 @@ function cityResults(c) {
     (places.close ? closeNote(placeQuery) : '') +
     (placeView === 'ranking'
       ? rankingRows(places)
-      : `<div class="placegrid pics">${places.map(placeCard).join('')}</div>`)
+      : `<div class="placegrid pics">${places.map((p) => placeCard(p, '', true)).join('')}</div>`)
   );
 }
 function noFilterMatch() {
@@ -112,11 +110,16 @@ function stayPanel(c, compact = false) {
   return `<section class="stay-panel ${compact ? 'compact' : ''}"><div class="stay-heading">${icon('pin')}<div><h3>${s ? 'Start from ' + esc(s.label) : 'Where are you staying?'}</h3>${s ? (s.address ? `<p>${esc(s.address)}</p>` : '') : '<p>Add a hotel, address or map pin to see what is close by.</p>'}</div><button class="btn ${s ? 'light' : 'small'}" data-action="edit-stay" data-id="${c.id}">${s ? 'Change stay' : 'Add your stay'}</button></div>${s && !compact ? `<div class="nearby-preview"><span class="eyebrow">Close to your door</span><div class="nearby-options">${near.map((p) => `<button data-action="place" data-id="${p.id}"><span>${esc(p.name)}</span><strong>${distanceText(hav(s, p))}</strong></button>`).join('')}</div><button class="inline-link" data-action="nearby-first" data-id="${c.id}">Show nearby places first ${icon('arrow')}</button><span class="muted"> As the crow flies. Maps has the real way, step-free too.</span></div>` : ''}</section>`;
 }
 const SORT_LABELS = {
-  popularity: 'Most popular',
+  popularity: 'Best known',
   recommended: 'First-visit picks',
   nearby: 'Closest to my stay',
   cost: 'Lowest cost',
 };
+// Food and shops carry no figures, so their list never claims to be the most popular first.
+const sortWords = () =>
+  placeSort === 'popularity' && (cityFilter === 'shop' || FOOD_FILTERS.includes(cityFilter))
+    ? 'Our picks'
+    : `${SORT_LABELS[placeSort] || SORT_LABELS.popularity} first`;
 function activeFilterCount() {
   return (
     (experienceFilter !== 'all') +
@@ -134,7 +137,7 @@ function resultLine(c) {
     n = found.length;
   // Nothing found, or close spellings: the list itself says so, a count and order would not help.
   if (placeQuery.trim() && (!n || found.close)) return '';
-  return `${n} place${n === 1 ? '' : 's'} · ${SORT_LABELS[placeSort] || 'Most popular'} first <button class="inline-link" data-action="ranking-method">How ranks work</button>`;
+  return `${n} place${n === 1 ? '' : 's'} · ${sortWords()} <button class="inline-link" data-action="ranking-method">How ranks work</button>`;
 }
 function openFilters() {
   const c = C[activeCityId];

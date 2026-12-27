@@ -17,11 +17,12 @@ const cnPair = (name) =>
   countryNames().get(plain(name)) ? null : name.split(' and ').map((n) => countryOf(n));
 const cnIsRegion = (name) => !CITIES.some((c) => c.country === name);
 const cnLevel = (name) => Math.max(...(cnPair(name) || [name]).map((n) => ADVISED[n] || 0));
-// Best known first: the published tourism index where there is one, then readers. A region is the
+// Best known first: the first fifty of the published tourism index, then readers (further down it
+// weighs airports and trade: Thessaloniki stands in it, Santorini does not). A region is the
 // cities on its routes, then others close to them in the same countries.
 function cnCities(name) {
   const pair = cnPair(name),
-    rank = (c) => c.popularity?.tourism?.rank ?? 1e4,
+    rank = (c) => (c.popularity?.tourism?.rank <= 50 ? c.popularity.tourism.rank : 1e4),
     sort = (l) => l.sort((a, b) => rank(a) - rank(b) || cityReaders(b) - cityReaders(a));
   if (pair) return sort(pair.flatMap(cnCities));
   const own = CITIES.filter((c) => c.country === name),

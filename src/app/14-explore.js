@@ -97,7 +97,9 @@ function renderExplore() {
         : `${top}<div class="home-quick${tile ? '' : ' one'}"><a class="hq hq-choose" href="#/choose"><i>${icon('compass')}</i><span><strong>Help me choose</strong><small>Match my trip</small></span></a>${tile}</div>`;
   // Other ways to choose: under the month's ideas, and at the foot while you are on a trip.
   const on = back?.ph.k === 'on',
-    ways = fresh ? '' : `<div class="home-more">${kindsLink()}${weekendLink()}${whereToLink()}</div>`;
+    ways = fresh
+      ? ''
+      : `<div class="home-more">${kindsLink()}${weekendLink()}${whereToLink()}</div>`;
   // A picture of somewhere to dream about says where it is, and opens it.
   const where =
     hero.h1 === 'Where to next?' && validCity(hero.pic)
@@ -110,7 +112,7 @@ function renderExplore() {
       fresh ? (hsBringHtml() || '') + again + homeStart(tile) : again
     }${choosePill()}<div class="chips region-chips" id="region-chips">${['All', ...REGIONS].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick pill-pick">${icon('sliders')}<select id="browse-sort" aria-label="Order of cities">${[
       ['fresh', 'Fresh ideas'],
-      ['tourism', 'Most loved'],
+      ['tourism', 'Top cities'],
       ['arrivals', 'Most visited'],
       ['personal', 'Japan first'],
     ]
@@ -171,7 +173,7 @@ function browseOrder(list) {
 function cityTopFive(c) {
   const top = topFive(c.id);
   if (!top.length) return '';
-  return `<section class="topfive"><div class="rowhead"><h2>Top 5 in ${esc(c.name)}</h2>${top.some((p) => !saved(p.id)) ? `<button class="inline-link" data-action="save-top5" data-id="${c.id}">${icon('heart')}Save all five</button>` : ''}</div><div class="t5row">${top.map((p, i) => `<article class="t5card" data-action="place" data-id="${p.id}">${visualTag(p.id, '', true, true)}${saveButton(p.id)}<span class="t5n">${i + 1}</span><strong><button type="button" class="cardlink">${esc(p.name)}</button></strong></article>`).join('')}</div></section>`;
+  return `<section class="topfive"><div class="rowhead"><h2>Top 5 in ${esc(c.name)}</h2>${top.some((p) => !saved(p.id)) ? `<button class="inline-link" data-action="save-top5" data-id="${c.id}">${icon('heart')}Save all five</button>` : ''}</div><div class="t5row">${top.map((p, i) => `<article class="t5card" data-action="place" data-id="${p.id}">${visualTag(p.id, '', true, true)}${saveButton(p.id)}<span class="t5n">${i + 1}</span><strong><button type="button" class="cardlink">${esc(p.name)}</button></strong>${whyMark(p)}</article>`).join('')}</div></section>`;
 }
 // Days needed, flight time and daily spend as tiles, then the twelve-month strip.
 function cityGlance(c) {
@@ -243,7 +245,7 @@ function renderBrowse() {
     const m = budgetMonth(),
       best = m ? list.filter((c) => bestIn(c, m)) : [],
       quiet = best.filter((c) => 'LS'.includes(COSTS.seasons?.[c.id]?.[m - 1] || 'H'));
-    // Today's six first; the famous ones are one pick away, under Most loved.
+    // Today's six first; the famous ones are one pick away, under Top cities.
     const fresh = browseSort === 'fresh' ? freshRow() : '';
     el.innerHTML =
       fresh +
@@ -259,9 +261,10 @@ function renderBrowse() {
         : browseSort === 'personal'
           ? cityRow('Japan first', list.slice(0, 10))
           : cityRow(
-              browseSort === 'arrivals' ? 'Most visited in the world' : 'Most loved worldwide',
+              browseSort === 'arrivals' ? 'Most visited in the world' : 'Top cities worldwide',
               top,
               `<button class="inline-link" data-action="ranking-method">Why this order?</button>`,
+              cityCardRanked,
             ));
     return;
   }

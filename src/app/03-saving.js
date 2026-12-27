@@ -58,11 +58,6 @@ function external(url, text, cls = '') {
   text = text.replace(/ ↗/, '\u00a0↗');
   return `<a ${cls ? `class="${cls}"` : ''} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 }
-function rating(p) {
-  return p.michelin
-    ? '<span class="muted nowrap">MICHELIN Guide</span>'
-    : '<span class="muted nowrap">Curated pick</span>';
-}
 // One short message above the tab bar. `action` adds a single button (Undo, or the next step).
 function toast(t, action, ms = 3500) {
   $('.toast')?.remove();

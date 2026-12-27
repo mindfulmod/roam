@@ -10,7 +10,6 @@
 /* A stand-in photo keeps its label; the short form fits a narrow tile. The time chip on the
    photo only shows on tiles. */
 .photo-context .pc-s,
-.place-rankpill .rp-s,
 .pc-time {
   display: none;
 }
@@ -23,10 +22,10 @@
   .pics .placecard {
     border-radius: 14px;
     /* Tiles off screen skip layout and paint, so a long list scrolls like a short one. The size
-       is close to a real tile (square photo, two lines of name, price), so the scroll bar and a
+       is close to a real tile (square photo, two lines of name, the reason, price), so the scroll bar and a
        return to the page land where they should. */
     content-visibility: auto;
-    contain-intrinsic-size: auto 250px;
+    contain-intrinsic-size: auto 275px;
   }
   .pics .placeimage {
     height: auto;
@@ -102,20 +101,9 @@
   .pics .placecard .placebody::after {
     right: -9px;
   }
-  .pics .place-rankpill {
+  .pics .placeimage .t5n {
     left: 6px;
     top: 6px;
-    padding: 2px 8px 2px 19px;
-  }
-  /* "If you have time" ran under the heart on a 360px phone; the tile says "Spare time". */
-  .pics .place-rankpill .rp-s {
-    display: inline;
-  }
-  .pics .place-rankpill:has(.rp-s) .rp-l {
-    display: none;
-  }
-  .pics .place-rankpill::before {
-    left: 8px;
   }
   .pics .placeimage .iconbtn {
     right: 4px;
@@ -169,10 +157,6 @@
   }
   .map-card.pics .map-popup .actions {
     margin: 10px 14px 14px;
-  }
-  .map-card.pics .mc-photo .place-rankpill {
-    left: 10px;
-    top: 10px;
   }
   /* Previous / next sit in the bottom corners, under the thumb and clear of the close button
      in the top corner (on a short photo the middle ones touched it). The count and a stand-in

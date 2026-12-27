@@ -1164,6 +1164,7 @@ const CSS_FILES = [
   ['src/posters.css', 'late'],
   ['src/year.css', 'town'],
   ['src/pics.css', false],
+  ['src/why.css', 'town'],
   ['src/ideas.css', false],
   ['src/ready.css', 'town'],
   ['src/snap.css', 'late'],

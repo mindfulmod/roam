@@ -117,7 +117,7 @@ test('trip city picker opens on what you liked, then a part of the world at a ti
   await page.getByRole('button', { name: /Choose my own cities/ }).click();
   await page.waitForSelector('#choose-city-list .compactcity');
   const heads = await names(page, '#choose-city-list .compact-head');
-  assert.deepEqual(heads, ['From what you liked', 'Most loved first']);
+  assert.deepEqual(heads, ['From what you liked', 'Top cities first']);
   const rows = await names(page, '#choose-city-list .compactcity h4');
   assert.deepEqual(rows.slice(0, 2), ['Lisbon', 'Kyoto']);
   assert.equal(rows.filter((r) => r === 'Kyoto').length, 1, 'a liked city is not listed twice');
@@ -128,7 +128,7 @@ test('trip city picker opens on what you liked, then a part of the world at a ti
   assert.ok(!asia.includes('Lisbon'));
   assert.deepEqual(await names(page, '#choose-city-list .compact-head'), [
     'From what you liked',
-    'Asia, most loved first',
+    'Asia, top cities first',
   ]);
   await page.fill('#choose-city-search', 'paris');
   await page.waitForTimeout(120);

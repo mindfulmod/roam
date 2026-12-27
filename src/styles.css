@@ -3148,34 +3148,9 @@ small {
   text-align: left;
   line-height: 1.4;
 }
-.ranking-main .typechips {
-  margin: 6px 0;
-}
 .ranking-main > small {
   font-size: 13px;
   color: var(--muted);
-}
-.ranking-stat {
-  width: 100px;
-  text-align: right;
-  flex-shrink: 0;
-}
-.ranking-stat > strong {
-  display: block;
-  font-size: 17px;
-  color: var(--teal);
-}
-.ranking-stat > small {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin: 3px 0;
-}
-.ranking-stat .rating {
-  font-size: 13px;
-}
-.ranking-stat .rating .muted {
-  display: none;
 }
 .why-go {
   background: var(--k-ecf1e8-s);
@@ -3762,20 +3737,7 @@ small {
   .ranking-main > .inline-link {
     font-size: 13px;
   }
-  .ranking-main > .typechips .typechip {
-    font-size: 13px;
-    padding: 3px 5px;
-  }
   .ranking-main > small {
-    font-size: 13px;
-  }
-  .ranking-stat {
-    width: 58px;
-  }
-  .ranking-stat > strong {
-    font-size: 14px;
-  }
-  .ranking-stat > small {
     font-size: 13px;
   }
   .ranking-row > .iconbtn {
@@ -3967,20 +3929,6 @@ small {
 }
 
 /* Popularity: why a place ranks where it does */
-.rankwhy {
-  margin: 2px 0 8px;
-  color: var(--teal);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-small.rankwhy {
-  display: block;
-  margin: 2px 0;
-}
-.rank-reason .rank-headline {
-  margin-bottom: 12px;
-}
 .signals {
   display: grid;
   gap: 12px;
@@ -5443,13 +5391,7 @@ button.fact b {
 .placecard .placebody h3 {
   margin: 0 0 3px;
 }
-.placecard .rankwhy {
-  font-size: 13px;
-  color: var(--teal);
-  font-weight: 600;
-  margin: 0 0 6px;
-}
-.placecard .placebody > p:not(.rankwhy):not(.must-order) {
+.placecard .placebody > p:not(.must-order) {
   font-size: 13px;
   margin: 0 0 8px;
   display: -webkit-box;
@@ -7739,62 +7681,6 @@ a.fact b {
   line-height: 1.5;
   margin: 10px 0 12px;
 }
-.tierword {
-  color: var(--teal);
-  margin-right: 4px;
-}
-.srcchips {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 8px;
-}
-.srcchip {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--line);
-  border-image: var(--edge-plate);
-  border-radius: var(--r-plate);
-  background: var(--k-fff-s);
-  padding: 10px 12px;
-  color: var(--ink);
-  text-decoration: none;
-  min-width: 0;
-}
-a.srcchip:hover {
-  border-color: var(--teal);
-  border-image: var(--edge-hot);
-}
-.srcchip > span {
-  flex: 1;
-  min-width: 0;
-}
-.srcchip strong,
-.srcchip small {
-  display: block;
-}
-.srcchip strong {
-  font-size: 14px;
-}
-.srcchip small {
-  font-size: 13px;
-  color: var(--muted);
-}
-.srcchip > .icon {
-  color: var(--teal);
-}
-.src-logo {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  color: #fff;
-  background: var(--k-67625b-s);
-}
 .readmore {
   border-top: 1px solid var(--line);
   border-image: var(--row-t);
@@ -8858,7 +8744,6 @@ a.srcchip:hover {
 .pickcard,
 .t5card,
 .startercard,
-.srcchip,
 .rc-place,
 .loopstrip a,
 .minicart {
@@ -8880,7 +8765,6 @@ a.srcchip:hover {
 .placecard:active,
 .pickcard:active,
 .t5card:active,
-.srcchip:active,
 .rc-place:active,
 .loopstrip a:active,
 .minicart:active {

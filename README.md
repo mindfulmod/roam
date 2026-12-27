@@ -106,26 +106,30 @@ Every push to `main` builds the hosted version and publishes it to GitHub Pages
 
 ## Popularity rankings
 
-A place's rank is computed in `src/app/11-ranking.js` (see `SIGNALS` and `poolStats`). Each source becomes a
-percentile among the same kind of place in the same city, and the rank is the weighted average of
-those percentiles. Cards show the one-line reason, and the place popup shows each source with its number,
-position and link.
+A sight's rank is computed in `src/app/11-ranking.js` (see `RANK_WEIGHT` and `poolStats`) from three parts,
+each measured against the other sights of the same city:
 
-| Source                            | Where it lives             | How it is refreshed                                                                                               |
-| --------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Tripadvisor link                  | `review.url` on each place | By hand. A plain link only: ratings and review counts are not stored, because Tripadvisor's terms do not allow it |
-| Wikipedia readers, last 12 months | `signals.wikipedia`        | `node scripts/refresh-signals.mjs`                                                                                |
-| Google Maps reviews               | `signals.google`           | Same script, when `GOOGLE_MAPS_API_KEY` is set                                                                    |
+| Part         | Weight | Where it lives           | How it is refreshed                                                             |
+| ------------ | ------ | ------------------------ | ------------------------------------------------------------------------------- |
+| Our own pick | 0.45   | `priority` on each place | By hand                                                                         |
+| Read about   | 0.3    | `signals.wikipedia`      | Wikipedia readers over 12 months; a month counts at most twice the middle month |
+| Known abroad | 0.25   | `signals.languages`      | In how many languages Wikipedia has the sight (Wikidata)                        |
 
-`.github/workflows/refresh-signals.yml` runs the script every Monday, commits any changes to `main` and
-redeploys. To include Google, add a `GOOGLE_MAPS_API_KEY` repository secret (Places API (New) enabled).
+A day trip out of town stands a little lower. A sight with no article of its own stands among the sights of
+the same priority. `signals.heritage` (UNESCO World Heritage, from Wikidata) is a reason we show, not a part
+of the score. Cards show one drawn reason (`rankWhy`), and the place sheet shows the three parts and what
+they are made of. Food and shops have no rank: MICHELIN places first, then our own order.
+
+`.github/workflows/refresh-signals.yml` runs `scripts/refresh-signals.mjs` every Monday, commits any changes
+and redeploys. Do not add Google ratings or Tripadvisor numbers: their terms do not allow it. A Tripadvisor
+link (`review.url`) is a plain link only.
 
 ### MICHELIN Guide
 
 Restaurants in the MICHELIN Guide carry a `michelin` object (`distinction`, `stars`, `label`, `url`,
 `checked`). It is a quality award from inspectors, not a popularity count, so it is shown next to the
-rank (card pill, a row in "Why it ranks here", a MICHELIN Guide food filter) and never mixed into the
-percentiles. Unranked MICHELIN places sort after ranked places and before other editorial picks. Prices
+name (card pill, the place sheet, a MICHELIN Guide food filter) and is never turned into a score. MICHELIN
+places come first in a food list, before our other picks. Prices
 for these restaurants are per-person planning estimates from the guide's price band, and each city lists
 its MICHELIN selection page under Sources. Distinctions change every year, so re-check them against the
 guide when the new selections come out.
@@ -165,7 +169,7 @@ layout without changing behaviour; both builds render the same as the original.
 | `10-router.js`        | Which screen a link opens                                                                 |
 | `11-ranking.js`       | Why a place ranks where it does: sources, popularity, dietary notes, stays                |
 | `12-city.js`          | City cards and the City page, with filters and shopping                                   |
-| `13-place.js`         | The Place page and "Why it ranks here"                                                    |
+| `13-place.js`         | The Place page and why it has its number                                                  |
 | `14-explore.js`       | The home page: vibes, surprise me, browsing and months                                    |
 | `15-stay.js`          | Adding where you are staying                                                              |
 | `16-events.js`        | Taps, typing and keys, and starting the app                                               |

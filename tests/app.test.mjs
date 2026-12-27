@@ -1773,7 +1773,7 @@ test('the phone map card steps to the next place by arrow or swipe', async () =>
   await page.context().close();
 });
 
-test('phone place tiles: two-line names, short tier label, stand-in label on the map card', async () => {
+test('phone place tiles: two-line names, why it ranks, stand-in label on the map card', async () => {
   const page = await openApp(browser, origin, {
     hash: '#/city/washington-dc',
     viewport: { width: 360, height: 740 },
@@ -1789,21 +1789,17 @@ test('phone place tiles: two-line names, short tier label, stand-in label on the
     lines.every((n) => n <= 2),
     `name lines: ${lines}`,
   );
-  // "If you have time" is "Spare time" on a tile, so it clears the heart.
-  const pill = page.locator('.pics .place-rankpill:has(.rp-s)').first();
-  if (await pill.count()) {
-    // Tiles off screen are not laid out (content-visibility), so bring this one in first.
-    await pill.scrollIntoViewIfNeeded();
-    assert.deepEqual(
-      await pill.evaluate((e) => [...e.children].map((x) => getComputedStyle(x).display)),
-      ['none', 'inline'],
-    );
-    const [a, b] = await Promise.all([
-      pill.boundingBox(),
-      pill.locator('xpath=../button[contains(@class,"iconbtn")]').boundingBox(),
-    ]);
-    assert.ok(a.x + a.width <= b.x, 'tier label runs under the heart');
-  }
+  // Each tile says in a few words, on one line, why the sight ranks.
+  const marks = await page.$$eval('.pics .placecard', (l) =>
+    l.slice(0, 4).map((c) => {
+      const m = c.querySelector('.whymark');
+      return [m.textContent, Math.round(m.getBoundingClientRect().height)];
+    }),
+  );
+  assert.ok(
+    marks.every(([t, h]) => t.length > 4 && h <= 22),
+    JSON.stringify(marks),
+  );
   await go(page, '#/map/arusha');
   await page.waitForFunction(() => typeof mapOrder !== 'undefined' && mapOrder.length > 1);
   // Any place still shown by a stand-in: real photos keep replacing them.
