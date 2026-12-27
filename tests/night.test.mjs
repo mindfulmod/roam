@@ -29,11 +29,17 @@ test('a skyline lights its windows after dark and puts them out by day', async (
   assert.equal(await seen(page, S + '.sk-moon'), 1);
   assert.ok(await seen(page, S + '.sk-lit'));
   assert.equal(await seen(page, S + '.sk-sun'), 0);
-  // Pinned to light on a dark phone, and the other way round.
-  await page.evaluate(() => applyTheme('light'));
+  // Pinned to light on a dark phone, and the other way round. Saved as the theme button does:
+  // the app goes back to the saved choice whenever the phone's own setting changes.
+  const pin = (t) =>
+    page.evaluate((x) => {
+      localStorage.setItem(THEME_KEY, x);
+      applyTheme();
+    }, t);
+  await pin('light');
   assert.equal(await seen(page, S + '.sk-night'), 0);
   await light(page, false);
-  await page.evaluate(() => applyTheme('dark'));
+  await pin('dark');
   assert.equal(await seen(page, S + '.sk-moon'), 1);
   // A printed page is always the day's.
   await page.emulateMedia({ media: 'print' });
