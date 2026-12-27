@@ -1,0 +1,46 @@
+/* The van sheet (src/vansheet.js); its lists are the ski sheet's. */
+.vn-sheet h3 {
+  margin: 18px 0 4px;
+}
+.vn-ends li > span > small {
+  font-size: 13px;
+}
+.vn-bed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.vn-bed input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--teal-fill);
+}
+.vn-stops summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  align-items: baseline;
+}
+.vn-stops summary small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.vn-tip {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+}
+.vn-tip small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.vn-sheet .sw-book a {
+  margin-right: 16px;
+}

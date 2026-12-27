@@ -418,6 +418,8 @@ const TAP_OPENS = [
   'dy-idea',
   'nn-open', // what now?
   'cz-open', // the cruise
+  'vn-open', // the camper van
+  'vn-fix',
   'cz-fix',
   'cz-late', // missed the ship
   'gk-open', // what you tell the group
@@ -901,6 +903,8 @@ const defaultState = () => ({
   // A wedding on the trip (src/bigday.js): a date that never moves with the trip's.
   wed: { on: false },
   cruise: { on: false },
+  // A camper van (src/van.js).
+  van: { on: false },
   // A surprise for someone (src/app/09-hush.js): who for, and what is kept with it while put away.
   hush: { on: false },
   lodging: {},
@@ -974,6 +978,7 @@ const PLAN_FIELDS = {
     ski: { on: false, first: 0, none: 0, days: {} },
     wed: { on: false },
     cruise: { on: false },
+    van: { on: false },
     hush: { on: false },
     saveup: defaultSaveup(),
   },
@@ -1057,6 +1062,7 @@ function cleanState(s) {
   d.wed = cleanWed(s.wed);
   // Checked in full by src/cruise.js, as soon as it is here.
   d.cruise = cleanCruise(s.cruise) || (s.cruise?.on === true ? s.cruise : { on: false });
+  d.van = cleanVan(s.van);
   // null on a plan from before this was kept: the walk's own notes say then.
   d.walks = Array.isArray(s.walks)
     ? s.walks.filter((x) => /^[a-z]{2,12}$/.test(x)).slice(0, 12)
@@ -1119,6 +1125,7 @@ function planEmpty(s) {
     ski: { on: false, first: 0, none: 0, days: {} },
     wed: { on: false },
     cruise: { on: false },
+    van: { on: false },
     hush: { on: false },
     saveup: defaultSaveup(),
   };
@@ -1198,6 +1205,13 @@ function cleanSki(k) {
         ]),
     ),
   };
+}
+// A camper van: the first and the last night in a bed or not.
+// (A function, as the others: the plan is cleaned before the lines below it have run.)
+function cleanVan(v) {
+  return v?.on === true
+    ? { on: true, bed: v.bed !== false, last: v.last === true }
+    : { on: false };
 }
 // The wedding: its name, day and hours, the way back, and where it is.
 function cleanWed(w) {

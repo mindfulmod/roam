@@ -68,7 +68,7 @@ const tvKit = (c) => {
 const tvShow = (a, b) =>
   Boolean(tvLeg(a, b)) || !/flight|plane|connections|via/i.test(leg(a, b).mode);
 const tvLeg = (a, b) =>
-  czHop(a, b)
+  czHop(a, b) || (a?.moves?.[b?.id]?.van && !vnBoth(a, b))
     ? null
     : (a && b && nightRide(a, b)?.pick && a.nights?.[b.id]) || a?.moves?.[b.id] || null;
 // A leg with published sailings (src/boats.js), the boats of one day, and how long yours is at sea.
@@ -134,7 +134,8 @@ const tvGate = (a, b) =>
     // Help onto the train with a wheelchair starts earlier than the gate shuts (src/chair.js).
     (S.chair && CHAIR.trains[`${a.id}>${b.id}`]?.gate) || 0,
   );
-const tvIcon = (a, b) => TV_ICON[tvBy(a, b)] || 'train';
+const tvIcon = (a, b) =>
+  tvDrive(a, b) && vnBoth(a, b) ? 'camper' : TV_ICON[tvBy(a, b)] || 'train';
 const tvWord = (a, b) =>
   nightRide(a, b)
     ? nightRide(a, b).line.split(',')[0].toLowerCase()
@@ -252,7 +253,10 @@ function tvRoadHtml(a, b, date, today = false) {
     minutes = sea
       ? [sea, sea]
       : l
-        ? l.min
+        ? // With the drive on the other side, each way has its own length.
+          l.cars
+          ? Array(2).fill(l.sail[a.id][0][1])
+          : l.min
         : leg(a, b).minutes
           ? [leg(a, b).minutes, leg(a, b).minutes]
           : null,
@@ -287,17 +291,22 @@ function tvRoadHtml(a, b, date, today = false) {
                 ? 3
                 : 2
               : 4;
+  // In a camper van: the campsite, not check-in (src/vancard.js).
+  const van = vnBoth(a, b);
+  if (van && car) return vnRoadHtml(a, b, date, today);
   const scenic = roDrive(a, b);
   const stops = [
     [
       'key',
-      'Check out',
-      scenic
-        ? `Set off by ${lvClock(roLeave(scenic))} for the stops`
-        : leave != null && !night && leave < 480
-          ? 'Pay the evening before; ask for breakfast to go'
-          : `By ${leave != null && !night && leave < k.out * 60 ? lvClock(leave) : rmHour(k.out)}${car ? '' : ' · the desk keeps your bags'}`,
-      car ? tvCarBags() : tvBagsHtml(a, b),
+      van ? 'Leave the campsite' : 'Check out',
+      van
+        ? 'Gas bottles off before you board'
+        : scenic
+          ? `Set off by ${lvClock(roLeave(scenic))} for the stops`
+          : leave != null && !night && leave < 480
+            ? 'Pay the evening before; ask for breakfast to go'
+            : `By ${leave != null && !night && leave < k.out * 60 ? lvClock(leave) : rmHour(k.out)}${car ? '' : ' · the desk keeps your bags'}`,
+      car ? tvCarBags() : van ? '' : tvBagsHtml(a, b),
     ],
     night && ['sun', 'The day is yours', `In ${shortName(a)}, without the bags`, left],
     at != null && [
@@ -340,20 +349,22 @@ function tvRoadHtml(a, b, date, today = false) {
           `Ask for a shower and breakfast · check in from ${rmHour(kin.in)}`,
           '',
         ]
-      : [
-          'home',
-          'Check in',
-          `${b.safari ? 'Your camp meets the plane · from' : 'From'} ${rmHour(kin.in)}${
-            b.safari || gap == null
-              ? ''
-              : gap >= 60
-                ? ` · ${Math.floor(gap / 60)} h free: drop bags, then lunch`
-                : gap > 0
-                  ? ' · drop bags, then a short walk'
-                  : ' · straight in'
-          }`,
-          today ? rmTodayHtml(b) : '',
-        ],
+      : van
+        ? ['home', 'At the campsite', 'Before dark, if you can', vnNightHtml(b)]
+        : [
+            'home',
+            'Check in',
+            `${b.safari ? 'Your camp meets the plane · from' : 'From'} ${rmHour(kin.in)}${
+              b.safari || gap == null
+                ? ''
+                : gap >= 60
+                  ? ` · ${Math.floor(gap / 60)} h free: drop bags, then lunch`
+                  : gap > 0
+                    ? ' · drop bags, then a short walk'
+                    : ' · straight in'
+            }`,
+            today ? rmTodayHtml(b) : '',
+          ],
   ].filter(Boolean);
   // No train time yet: a train that lands an hour before check-in leaves room to drop bags and eat.
   let hint = '';

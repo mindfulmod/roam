@@ -89,6 +89,7 @@ test('a tap makes it that kind of trip', async () => {
     solo: () => S.people === 1,
     group: () => S.people === 8,
     chair: () => S.chair,
+    van: () => S.van.on,
     cruise: () => S.cruise.on && Boolean(S.cruise.p),
     sleeper: () => Boolean(nightRide(C[S.trip[0]], C[S.trip[1]])),
     ski: () => S.ski.on && Boolean(swOf(C[S.trip[0]])),
@@ -111,8 +112,11 @@ test('a tap makes it that kind of trip', async () => {
     for (const [i, [g]] of plans.entries()) {
       await page.evaluate(([id, i]) => lmGo(knStart(KINDS[id], KINDS[id].go[i]).plan), [id, i]);
       assert.ok(await page.evaluate(is[id]), `${id}: ${g}`);
-      const left = await page.evaluate(() => S.trip);
-      assert.deepEqual(left, g.replace(/ \d+/g, '').split(' '), `${id}: ${g}`);
+      const [left, asked] = await page.evaluate(
+        (g) => [S.trip, g.startsWith('van ') ? vnPlan(g.slice(4), 0).ids : null],
+        g,
+      );
+      assert.deepEqual(left, asked || g.replace(/ \d+/g, '').split(' '), `${id}: ${g}`);
     }
   }
   assert.deepEqual(page.errors, []);
@@ -151,6 +155,22 @@ test('a wedding, a cruise, work or a surprise goes onto the trip there is', asyn
     assert.deepEqual(page.errors, []);
     await page.context().close();
   }
+});
+
+test('a camper van is offered to a trip in New Zealand, and to no other', async () => {
+  const nz = { ...TRIP, trip: ['auckland', 'rotorua'], days: { auckland: 4, rotorua: 3 } };
+  const page = await openApp(browser, origin, { hash: '#/kinds/van', state: nz });
+  await ready(page);
+  await page.locator('.kn-mine').click();
+  await page.waitForSelector('.modal');
+  assert.match(await page.innerText('.modal'), /camper van/i);
+  assert.deepEqual(await page.evaluate(() => S.trip), nz.trip);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+  const rome = await openApp(browser, origin, { hash: '#/kinds/van', state: TRIP });
+  await ready(rome);
+  assert.equal(await rome.locator('.kn-mine').count(), 0);
+  await rome.context().close();
 });
 
 test('a surprise started here asks at once who it is for', async () => {

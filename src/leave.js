@@ -88,7 +88,7 @@ function lvRides(c) {
   // A town with no airport of its own: the drive to one (src/roads.js).
   if (!c.arrive) return roReturn(roRides(c));
   // A rental car goes to the airport with you, and half an hour goes to handing it back.
-  const drop = wnRents(c) ? 30 : 0,
+  const drop = vnIn(c.id) && !S.van.last ? 60 : wnRents(c) ? 30 : 0,
     wheels = mvWheels(c);
   const rides = (c.arrive.hubs || [])
     .filter((h) => h.kind === 'air')
@@ -100,7 +100,7 @@ function lvRides(c) {
       if (taxi)
         return {
           hub,
-          way: { by: 'car', line: 'Your rental car' },
+          way: { by: 'car', line: vnIn(c.id) ? 'By van, and give it back' : 'Your rental car' },
           min: taxi.min.map((m) => m + drop),
         };
       // On a road trip the car you came in is the way to the plane, not the shuttle beside it.
@@ -276,7 +276,9 @@ function lvTodayHtml(c, dates) {
   const stops = [
     czAt(d)
       ? ['ship', 'Off the ship', 'Collect your cases on the quay']
-      : ['key', 'Check out', out],
+      : vnBackToday(d)
+        ? ['camper', 'Empty the tanks, fill up', 'Take your things out while it is quiet']
+        : ['key', 'Check out', out],
     [
       r ? AR_ICON[r.way.by] || 'route' : 'route',
       `<span class="lv-by">${esc(lvLeaveText(c, d))}</span>`,

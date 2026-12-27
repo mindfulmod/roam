@@ -263,7 +263,7 @@ function pkList() {
     why: r.why.length < stops.length ? r.why : [],
   }));
   // Safari camps on the trip: bag, colours, binoculars (src/safari.js).
-  theirs.push(...srPackRows(stops), ...swPackRows(stops));
+  theirs.push(...srPackRows(stops), ...swPackRows(stops), ...vnPackRows());
   const mine = [...theirs, ...local],
     keep = Math.max(theirs.length, PK_NOTES);
   const always = [

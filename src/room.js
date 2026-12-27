@@ -197,7 +197,8 @@ function rmFact(c) {
 const rmTripCities = () => [...new Set(S.trip)].map((id) => C[id]).filter((c) => c && rmInfo(c));
 
 function rmReadyRow() {
-  const all = rmTripCities().filter((c) => !ltOpenStop(c.id));
+  // A campsite has no front desk hours to know (src/van.js).
+  const all = rmTripCities().filter((c) => !ltOpenStop(c.id) && !vnIn(c.id));
   if (!all.length) return null;
   const set = all.filter((c) => rmDoor(c.id)),
     taxed = all.filter((c) => rmInfo(c).tax),
@@ -230,7 +231,7 @@ function rmReadyRow() {
 // The day you reach a city: when check-in opens, and the door code one tap away.
 function rmTodayHtml(here) {
   const x = rmInfo(here);
-  if (!x) return '';
+  if (!x || vnTonight(tlToday()) || (vnIn(here.id) && !rmDoor(here.id))) return '';
   const d = rmDoor(here.id),
     tax = rmTax(x);
   const b = d?.at ? `Check in: ${d.at}` : `Check in from ${rmHour(x.in)}`;

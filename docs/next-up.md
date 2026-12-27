@@ -297,6 +297,28 @@ route (`ways.cruise`) without the fare, and never in a shared link.
 - **Look again every spring**: port shuttles, minutes, Greece's landing fee, nightly charges, coaches, piers on
   the lines' own islands, the example weeks.
 
+## A camper van
+
+The van is the hotel, so the plan is about roads and where it may stand at night (`src/van.js`,
+`src/vancard.js`, `src/vansheet.js`, `data/van.json`; tests in `tests/vantrip.test.mjs`). `S.van` says
+whether the first and the last night are in a bed; it goes with the group's route (`ways.van`), never in a
+shared link. Only New Zealand has been checked. Search "camper van", or tap "Going by camper van?" over
+the days.
+
+- **Roads** (`COSTS.van.legs`): the build finds the quickest way between every two cities over the roads in
+  `data/van.json`, each with its source. Never the Crown Range: rental firms forbid it. A day of more than
+  eight hours' driving is said, with where to sleep halfway. Without a van the same roads replace "Train
+  or bus" where nothing better is stored.
+- **The ferry** is a leg in `data/moves.json` like any boat, with `cars`: on the Wellington side each boat's
+  minutes hold the drive after it, on the other side `ride` is the drive before it. A leg with `van` is
+  only taken in a van.
+- **Nights**: each city's council rule with its page. `unsure` = we could not read it (Christchurch, Franz Josef, Bay of
+  Islands), and the app says so. A campsite is always the sure choice.
+- **Warnings** (`vnWarn`): where vans start and end, Britz and maui's shortest hire, 25 December, a flight
+  home before the depot can take the van back. At most one tap each to fix.
+- **Recheck each spring**: ferry times (`sail` ends 30 April 2027), council rules, one-way fees, the green
+  warrant.
+
 ## A ski week
 
 For friends of different levels in a town with lifts (`src/ski.js`, `src/skisheet.js`, `data/ski.json`;
