@@ -144,12 +144,14 @@ function vnCost(stops, people, month) {
 }
 
 // ---------------------------------------------------------------- the day on the road
-// When to set off: there an hour before dark with a break every two hours, between seven and ten.
+// When to set off: there an hour before dark with a break every two hours, between seven and ten. On the
+// day the van goes back, earlier: the depot shuts long before dark.
 function vnLeave(a, b, date) {
   const min = vnRoad(a, b)?.min || 0,
     dark = (date && slMins(b, slSun(date, b.lat, b.lon, 90.833, false))) || 18 * 60,
-    by = dark - 60 - min - Math.floor(min / 120) * 30;
-  return Math.max(420, Math.min(600, Math.floor(by / 30) * 30));
+    ends = Boolean(date && vnSpan()?.end === date),
+    by = Math.min(dark - 60, ends ? VN_BACK - 30 : 1440) - min - Math.floor(min / 120) * 30;
+  return Math.max(ends ? 360 : 420, Math.min(600, Math.floor(by / 30) * 30));
 }
 
 // ---------------------------------------------------------------- what does not fit

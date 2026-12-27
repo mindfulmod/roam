@@ -181,21 +181,55 @@ function czSheetHtml() {
 }
 // Its last city, put right after the one it sails from: a day there, then home. Sailing back to where
 // the trip began, that is the last night of it.
+let czAdded = null; // what the last "Ends in" put in the trip: { id } or { back }
+// Another end: the city the last one brought along leaves again, unless something was planned there.
+function czEndUndo() {
+  const x = czAdded;
+  czAdded = null;
+  if (x?.back && S.back === x.back) S.back = '';
+  const id = x?.id;
+  if (
+    !id ||
+    S.trip.length < 2 ||
+    !S.trip.includes(id) ||
+    S.days[id] !== 1 ||
+    S.stays[id] ||
+    S.agreed[id] ||
+    S.saved.some((p) => P[p]?.cityId === id)
+  )
+    return;
+  S.trip = S.trip.filter((t) => t !== id);
+}
 function czEndFit() {
   const at = czEndAt(),
     { city, end } = S.cruise,
     c = czPort(end)?.c || [];
   if (at < 0 || czTo() || c.includes(city)) return;
   const id = S.trip.find((x) => c.includes(x)) || c[0];
-  if (id === S.trip[0]) return void (S.back = id);
-  if (!S.trip.includes(id)) S.days = { ...S.days, [id]: 1 };
+  if (id === S.trip[0]) {
+    if (S.back !== id) czAdded = { back: id };
+    return void (S.back = id);
+  }
+  if (!S.trip.includes(id)) {
+    S.days = { ...S.days, [id]: 1 };
+    czAdded = { id };
+  }
   const rest = S.trip.filter((x) => x !== id);
   S.trip = [...rest.slice(0, at), id, ...rest.slice(at)];
 }
 // The trip made to hold the cruise: a night in port before it, and the day it comes home.
 function czFit() {
-  const z = S.cruise,
-    begun = S.startDate && tlToday() >= S.startDate;
+  const begun = S.startDate && tlToday() >= S.startDate,
+    away = begun ? '' : czAway();
+  // The city it sails from comes into the trip, after what is planned.
+  if (away) {
+    if (!S.trip.includes(away)) {
+      S.days = { ...S.days, [away]: 1 };
+      S.trip = [...S.trip, away];
+    }
+    S.cruise = { ...S.cruise, city: away };
+  }
+  const z = S.cruise;
   if (!z.ports.length || !S.trip.includes(z.city) || begun) return;
   czEndFit();
   // Ending in another city, the stay it sails from ends with it.
@@ -229,6 +263,7 @@ function czRedraw() {
 function czKeep(patch) {
   const was = S.cruise;
   S.cruise = cleanCruise({ ...S.cruise, ...patch, on: true });
+  if (was.on && was.end !== S.cruise.end) czEndUndo();
   // The first ports, or the first day: the trip makes room. After that it only says what is off.
   if (
     (!was.ports.length && S.cruise.ports.length) ||
@@ -236,11 +271,14 @@ function czKeep(patch) {
     (was.on && was.end !== S.cruise.end)
   )
     czFit();
-  loadCities(tripCities()).then(() => {
+  // Kept before anything is fetched: with no signal the ports' details may never come.
+  persist();
+  const draw = () => {
     czRedraw();
     const list = $('.cz-list');
     if (list && !list.contains(document.activeElement)) list.innerHTML = czListHtml();
-  });
+  };
+  loadCities(tripCities()).then(draw, draw);
 }
 function czOpenSheet() {
   if (!S.cruise.on) {
@@ -262,7 +300,7 @@ const czWeeksOf = (city) => {
   const p = S.cruise.p,
     own = COSTS.cruise.weeks.filter((w) => COSTS.ports[w.days[0][0]].c[0] === city),
     round = COSTS.cruise.weeks[0];
-  return own.length || !round.days.some((x) => x[0] === p) ? own : [round];
+  return own.length || !p || !round.days.some((x) => x[0] === p) ? own : [round];
 };
 function czWeek(week) {
   const end = czEndOf(week);
@@ -348,10 +386,11 @@ document.addEventListener('click', (e) => {
   } else if (a === 'cz-fix') {
     const z = S.cruise,
       first = S.trip[0];
+    // Days set by hand, ski days and walks keep their dates (src/bigsheet.js).
+    if (b.dataset.id === 'sooner' && S.startDate) return wgPutRight('sooner');
     if (b.dataset.id === 'sooner') {
       S.days = { ...S.days, [first]: tfDays(first) + 1 };
-      if (S.startDate) S.startDate = tpShift(S.startDate, -1);
-      else z.gap++;
+      S.cruise = { ...z, gap: z.gap + 1 };
     } else if (b.dataset.id === 'longer') S.days = { ...S.days, [z.city]: tfDays(z.city) + 1 };
     else czFit();
     persist();

@@ -297,6 +297,17 @@ route (`ways.cruise`) without the fare, and never in a shared link.
 - **Look again every spring**: port shuttles, minutes, Greece's landing fee, nightly charges, coaches, piers on
   the lines' own islands, the example weeks.
 
+Rules learnt the hard way (`tests/newkinds.test.mjs`):
+
+- The ports' cities are kept for no signal with the trip's own (`portCities`). One that never loaded is
+  left out (`portsSkip`) and never keeps the trip page shut.
+- What is changed in the sheet is kept first, and the ports' details are fetched after.
+- `gap` follows the dates (`czSync`), so a trip on hold still sails on the same day of the stay.
+- When the trip isn't in the city it sails from, `czAway` names it and one tap adds it.
+- An event of the ship says what it does (`verb`): "Gets in", "Be on board", never "Leaves".
+- A trip sent as a link takes the ship, the van, night trains and ski days along (`shareWays`), never the
+  fare or a wedding.
+
 ## A camper van
 
 The van is the hotel, so the plan is about roads and where it may stand at night (`src/van.js`,

@@ -41,6 +41,14 @@ async function unpackShare(code) {
   if (!raw) throw Error('Unknown link format');
   return JSON.parse(new TextDecoder().decode(raw));
 }
+// How it is travelled: the ship and its ports (not what it cost), the camper van, night trains, ski days.
+// Without them a week at sea would open as eight days in Barcelona. The wedding stays private.
+function shareWays() {
+  const { nights, wheels, ski, cruise, van } = plWaysOfPhone() || {},
+    w = { nights, wheels, ski, cruise, van };
+  return Object.values(w).some(Boolean) ? w : undefined;
+}
+const SHARE_WAYS = ['nights', 'wheels', 'ski', 'cruise', 'van'];
 function tripPayload() {
   const days = {};
   for (const id of S.trip) days[id] = S.days[id] || C[id].days;
@@ -52,7 +60,19 @@ function tripPayload() {
     sd: S.startDate || undefined,
     p: S.people > 1 ? S.people : undefined,
     b: backOf(S) || undefined,
+    w: shareWays(),
     pc: S.pace !== 'balanced' ? S.pace : undefined,
+  };
+}
+function sharedWays(w) {
+  if (!w || typeof w !== 'object') return {};
+  const on = (v) => (v && typeof v === 'object' ? { ...v, on: true } : undefined);
+  return {
+    nights: w.nights,
+    wheels: w.wheels,
+    ski: on(w.ski),
+    cruise: on(w.cruise),
+    van: on(w.van),
   };
 }
 // Back to a clean, validated plan; anything unknown is dropped.
@@ -66,6 +86,8 @@ function cleanShared(x) {
     people: x.p,
     pace: x.pc,
     back: x.b,
+    walks: [],
+    ...sharedWays(x.w),
   });
   if (!st.trip.length) throw Error('This trip link has no destinations');
   return st;
@@ -91,7 +113,9 @@ function tripTitle(ids) {
 }
 function tripLength(st) {
   return (
-    st.trip.reduce((t, id) => t + (st.days[id] || C[id].days), 0) + Math.max(0, st.trip.length - 1)
+    st.trip.reduce((t, id) => t + (st.days[id] || C[id].days), 0) +
+    Math.max(0, st.trip.length - 1) +
+    (backOf(st) ? 2 : 0)
   );
 }
 function shortDate(d) {
@@ -163,6 +187,8 @@ async function renderShared(code) {
   }
   await loadCore().catch(() => {});
   if (location.hash !== at) return;
+  // Checked in full only now that the code for it is here (cleanState).
+  sharedTrip.cruise = cleanCruise(sharedTrip.cruise) || { on: false };
   const st = sharedTrip,
     start = st.startDate ? new Date(st.startDate + 'T12:00:00') : null,
     total = tripLength(st);
@@ -182,6 +208,8 @@ async function renderShared(code) {
     `${st.trip.length} stop${st.trip.length > 1 ? 's' : ''}`,
     start ? `from ${shortDate(start)}` : '',
     st.people > 1 ? `${st.people} travellers` : '',
+    st.cruise.on ? 'a cruise' : '',
+    st.van.on ? 'by camper van' : '',
   ].filter(Boolean);
   $('#app').innerHTML =
     `<div class="wrap shared-page"><section class="shared-hero">${coreDone ? poTag(poSpec({ key: 'shared', cities: poPlanCities(st.trip, st.days), from: st.startDate, more: st.people }), 'land', photoTag(st.trip[0], '', false)) : photoTag(st.trip[0], '', false)}<div class="shared-hero-copy">${landHtml(st.trip.map((id) => C[id].country))}<span class="eyebrow">A trip shared with you</span><h1>${esc(tripTitle(st.trip))}</h1><p>${meta.join(' · ')}</p><div class="actions"><button class="btn" data-action="shared-take">${icon('plus')} Make this my trip</button><a class="btn light" href="#/map">${icon('map')} Browse the map</a></div></div></section><div class="trip-layout"><section class="shared-stops">${stops}</section><aside>${sharedCost(st)}</aside></div>${footer()}</div>`;
@@ -196,6 +224,10 @@ function sharedCost(st) {
     people: S.people,
     lodging: S.lodging,
     extra: S.extra,
+    walks: S.walks,
+    wed: S.wed,
+    work: S.work,
+    ...Object.fromEntries(SHARE_WAYS.map((k) => [k, S[k]])),
   };
   try {
     Object.assign(S, {
@@ -206,6 +238,10 @@ function sharedCost(st) {
       people: st.people,
       lodging: {},
       extra: {},
+      walks: [],
+      wed: { on: false },
+      work: { on: false, days: {}, pays: [] },
+      ...Object.fromEntries(SHARE_WAYS.map((k) => [k, st[k]])),
     });
     return tripReceipt();
   } finally {
@@ -229,6 +265,9 @@ function takeSharedTrip(mode) {
   S.trip = add ? [...new Set([...S.trip, ...st.trip])] : [...st.trip];
   Object.assign(S.days, st.days);
   S.saved = [...new Set([...S.saved, ...st.saved])];
+  S.nights = [...new Set([...S.nights, ...st.nights])];
+  S.wheels = [...new Set([...S.wheels, ...st.wheels])];
+  for (const k of ['ski', 'cruise', 'van']) if (st[k].on && (!add || !S[k].on)) S[k] = st[k];
   if (!add) {
     S.startDate = st.startDate;
     S.back = st.back;

@@ -97,7 +97,9 @@ function hrSay(e, mins, here, today) {
       at &&
       (e.ticket?.kind === 'stay'
         ? `Check-in is at ${at}`
-        : `It ${nuRide(e) ? 'leaves' : 'starts'} at ${at}`),
+        : e.verb
+          ? `${/^Be/.test(e.verb) ? e.verb : `It ${e.verb.toLowerCase()}`} at ${at}`
+          : `It ${nuRide(e) ? 'leaves' : 'starts'} at ${at}`),
     first = [],
     then = [];
   if (far) {
@@ -142,7 +144,7 @@ function hrSay(e, mins, here, today) {
     then.push(e.set ? 'Add its time, and I can tell you when to leave' : hrWay(e.way));
   } else if (e.at <= mins) {
     first.push(`Now: ${name}`);
-    then.push(`It ${nuRide(e) ? 'was due to leave' : 'started'} at ${at}`);
+    then.push(e.verb ? starts : `It ${nuRide(e) ? 'was due to leave' : 'started'} at ${at}`);
   } else {
     // From where you stand, when the big view knows it.
     const soon = huSooner(e, here),

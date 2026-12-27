@@ -625,6 +625,7 @@ function withCities(ids, then, wait) {
     () => location.hash === at && then(),
     () => {
       if (location.hash !== at) return;
+      if (/^#\/(trip|now)\b/.test(at) && portsSkip()) return then();
       if (wait) $('#app').innerHTML = loadFailed();
       else loadToast('That city’s details didn’t load. Check your connection and try again.');
     },
@@ -1065,7 +1066,7 @@ function cleanState(s) {
   d.van = cleanVan(s.van);
   // null on a plan from before this was kept: the walk's own notes say then.
   d.walks = Array.isArray(s.walks)
-    ? s.walks.filter((x) => /^[a-z]{2,12}$/.test(x)).slice(0, 12)
+    ? s.walks.filter((x) => /^[a-z][a-z0-9]{1,11}$/.test(x)).slice(0, 12)
     : d.trip.length
       ? null
       : [];
@@ -1209,9 +1210,7 @@ function cleanSki(k) {
 // A camper van: the first and the last night in a bed or not.
 // (A function, as the others: the plan is cleaned before the lines below it have run.)
 function cleanVan(v) {
-  return v?.on === true
-    ? { on: true, bed: v.bed !== false, last: v.last === true }
-    : { on: false };
+  return v?.on === true ? { on: true, bed: v.bed !== false, last: v.last === true } : { on: false };
 }
 // The wedding: its name, day and hours, the way back, and where it is.
 function cleanWed(w) {
@@ -1230,12 +1229,21 @@ function cleanWed(w) {
   };
 }
 // The trip's cities, and those a ship on it calls at: what a page about the trip needs loaded.
-const tripCities = () => [
-  ...S.trip,
-  ...(S.cruise.on && Array.isArray(S.cruise.ports) ? S.cruise.ports : [])
+const portCities = () =>
+  (S.cruise.on && Array.isArray(S.cruise.ports) ? S.cruise.ports : [])
     .map((x) => x?.go || COSTS.ports?.[x?.p]?.c[0] || COSTS.ports?.[x?.p]?.like)
-    .filter(validCity),
-];
+    .filter(validCity);
+// A port's city that didn't load (no signal at sea) never keeps the trip itself shut: it is left out
+// until there is signal again.
+const portsLost = new Set();
+const tripCities = () => [...S.trip, ...portCities().filter((id) => !portsLost.has(id))];
+function portsSkip() {
+  if (!S.trip.filter(validCity).every(cityReady)) return false;
+  const lost = portCities().filter((id) => !cityReady(id) && !portsLost.has(id));
+  lost.forEach((id) => portsLost.add(id));
+  return lost.length > 0;
+}
+window.addEventListener('online', () => portsLost.clear());
 // The surprise: who it is for and from, whose passport, what goes in the note, and what was saved
 // for it while it is put away.
 function cleanHush(h) {
@@ -1292,6 +1300,7 @@ function stateWas(k) {
 }
 function persist() {
   stateTake();
+  if (typeof czSync === 'function') czSync();
   chMoved(stateRaw);
   if (typeof lmDated === 'function') lmDated(stateWas('startDate'));
   const text = JSON.stringify(S);

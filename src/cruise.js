@@ -73,7 +73,23 @@ const czTime = (t) => (t ? nuMins(t) : null);
 // Which day of the stay it sails on, from 0.
 const czFrom = () =>
   S.startDate && S.cruise.day ? tpDays(tkFirstDay(S.cruise.city), S.cruise.day) : S.cruise.gap;
+// While there are dates, `gap` follows them: on hold, the ship still sails on the same day of the stay.
+function czSync() {
+  const z = S.cruise;
+  if (!z.on || !z.day || !S.startDate || !S.trip.includes(z.city)) return;
+  const gap = tpDays(tkFirstDay(z.city), z.day);
+  if (gap >= 0 && gap <= 30 && gap !== z.gap) S.cruise = { ...z, gap };
+}
 const czNights = () => S.cruise.ports.length + 1;
+// The city it sails from, when the trip isn't there: it was taken out, or the booking pasted in names a
+// port nowhere near. '' when all is well.
+function czAway() {
+  const z = S.cruise,
+    c = czPort(z.p)?.c || [];
+  if (!z.on || !z.ports.length) return '';
+  if (!S.trip.includes(z.city)) return S.trip.find((id) => c.includes(id)) || c[0] || z.city;
+  return !c.length || c.includes(z.city) ? '' : S.trip.find((id) => c.includes(id)) || c[0];
+}
 // Where a cruise ends in another city: that city, once it comes next in the trip.
 const czTo = () => {
   const z = czOn(),
@@ -135,7 +151,7 @@ function czDay(k) {
   return {
     ...base,
     kind: 'port',
-    name: x.n || port?.n || shortName(here) || 'Port',
+    name: x.n || port?.n || (here && shortName(here)) || 'A port',
     city: here || home,
     // Nowhere in the app knows this port: its words and numbers are not ours to give.
     lost: !here,
@@ -276,6 +292,7 @@ function czEvents(day) {
         at,
         title: `Board ${z.ship || 'the ship'}`,
         ico: 'ship',
+        verb: 'Boards',
         id: 'cz-on',
         by: at - (ride ?? CZ_GUESS) - CZ_SPARE,
         way: d.ride
@@ -295,6 +312,7 @@ function czEvents(day) {
         at: d.at,
         title: 'Off the ship',
         ico: 'ship',
+        verb: 'Gets in',
         id: 'cz-off',
         way: d.ride?.say,
         needs: czNeeds('off'),
@@ -305,6 +323,7 @@ function czEvents(day) {
       at: d.back,
       title: 'Back on board',
       ico: 'ship',
+      verb: 'Be on board',
       id: 'cz-back',
       by: d.by,
       near: d.back - d.by + CZ_NEAR,
@@ -331,15 +350,29 @@ function czNextSay(d) {
 // Before the ship is in, once you are back on it, and all day at sea; null while you are ashore.
 function czNow(today, mins) {
   const d = czAt(today);
-  if (!d || d.kind === 'off') return null;
-  const done = nuDone(today),
-    aboard = {
-      id: `cz-night-${today}`,
-      title: 'On board',
-      ico: 'ship',
-      way: czNextSay(d),
-      quiet: true,
-    };
+  if (!d) return null;
+  const done = nuDone(today);
+  // Off in a port far from its city: the way there is what comes next.
+  if (d.kind === 'off')
+    return d.ride?.say &&
+      mins < d.at + 240 &&
+      !done.includes('cz-ride') &&
+      (mins >= d.at || done.includes('cz-off'))
+      ? {
+          id: 'cz-ride',
+          title: `To ${shortName(d.city)}`,
+          ico: 'bus',
+          way: d.ride.say,
+          needs: czNeeds('off'),
+        }
+      : null;
+  const aboard = {
+    id: `cz-night-${today}`,
+    title: 'On board',
+    ico: 'ship',
+    way: czNextSay(d),
+    quiet: true,
+  };
   if (d.kind === 'sea') return { ...aboard, title: czTitle(d) };
   if (d.kind === 'on') return done.includes('cz-on') || mins >= d.to ? aboard : null;
   if (done.includes('cz-back') || mins >= d.to) return aboard;
@@ -348,6 +381,7 @@ function czNow(today, mins) {
       at: d.at,
       title: `${d.name}`,
       ico: 'ship',
+      verb: 'Gets in',
       id: `cz-in-${today}`,
       needs: czNeeds('port'),
     };
@@ -378,7 +412,15 @@ function czWhere(date) {
 // ---------------------------------------------------------------- what doesn't fit
 // [{ say, fix? }], what matters most first. `fix` is 'fit', 'sooner' or 'longer'.
 function czWarn() {
-  const z = czOn();
+  const away = czAway(),
+    z = czOn();
+  if (away)
+    return [
+      {
+        say: `It sails from ${czPort(S.cruise.p)?.n || shortName(C[away])}. ${S.trip.includes(away) ? 'Plan it from' : 'Add'} ${shortName(C[away])}`,
+        ...(!(S.startDate && tlToday() >= S.startDate) && { fix: 'fit' }),
+      },
+    ];
   if (!z) return [];
   const out = [],
     from = czFrom(),

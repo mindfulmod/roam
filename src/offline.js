@@ -13,7 +13,8 @@ function offTripIds() {
   if (!DATA.detail || !S.trip.length) return [];
   const d = typeof rdDates === 'function' ? rdDates() : null;
   if (d && d.today > d.last) return [];
-  return S.trip.filter(validCity);
+  // The places a ship calls at too: at sea there is seldom a signal (src/cruise.js).
+  return [...new Set([...S.trip, ...portCities()])].filter(validCity);
 }
 // What a trip needs: its city files, and photos for its cities, planned stops, saved places and
 // each city's top places (one modest width each; the helper stands it in for the others).

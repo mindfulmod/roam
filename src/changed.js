@@ -260,6 +260,7 @@ function chKeep(was) {
     keep[k] = BY_CITY.includes(k)
       ? Object.fromEntries(was.trip.filter((id) => was[k]?.[id]).map((id) => [id, was[k][id]]))
       : (was[k] ?? '');
+  if (was.cruise?.on) keep.gap = was.cruise.gap;
   // Tapping a day off, one at a time, is one change.
   const last = list[0],
     steps = (a, b) =>
@@ -301,6 +302,9 @@ function chUndo(i = 0) {
       agreed: { ...agreed, ...S.agreed },
       stays: { ...stays, ...S.stays },
     });
+    // With no dates, the day it sails is counted from the start of the stay.
+    if (!S.startDate && S.cruise.on && Number.isInteger(u.was.gap))
+      S.cruise = { ...S.cruise, gap: u.was.gap };
     for (const x of slid) {
       const [id, by] = x.slid;
       if (x.was.agreed?.[id]) S.agreed[id] = x.was.agreed[id];
