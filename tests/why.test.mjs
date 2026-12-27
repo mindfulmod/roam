@@ -17,6 +17,7 @@ after(async () => {
 test('the sights people travel for come first', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/tokyo' });
   await page.waitForSelector('.topfive .t5card');
+  await page.evaluate(() => loadPlaces());
   const top = (id, n) =>
     page.evaluate(
       ([id, n]) =>
@@ -60,7 +61,7 @@ test('a sight says why in a few words, and its sheet shows what counts', async (
   await page.click('#city-places .placecard .cardlink');
   await page.waitForSelector('.rank-reason .rw');
   const text = await page.innerText('.rank-reason');
-  assert.match(text, /Why it’s no. 1 in Kyoto/);
+  assert.match(text, /Why it’s no\.\s1 in Kyoto/);
   assert.match(text, /Read about/);
   assert.match(text, /languages/);
   assert.match(text, /First visit/);

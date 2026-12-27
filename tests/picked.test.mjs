@@ -62,7 +62,7 @@ for (const dark of [false, true])
 
 test('the open place is the ringed pin on the map', async () => {
   const page = await openApp(browser, origin, { hash: '#/map/kyoto' });
-  await page.waitForSelector('.map-pin');
+  await page.waitForSelector('.map-pin >> visible=true');
   await page.evaluate(() => showMapCard(mapOrder[14]));
   const pin = page.locator('.map-pin.focused');
   assert.equal(await pin.count(), 1);
